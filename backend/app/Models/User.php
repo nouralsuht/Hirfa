@@ -51,6 +51,32 @@ class User extends Authenticatable
         ];
     }
 
+    /**
+     * The frontend page this user should be sent to after login.
+     */
+    public function redirectPath()
+    {
+        if ($this->role === 'admin') {
+            return '/admin/dashboard';
+        }
+
+        if ($this->role === 'instructor') {
+            $approvalStatus = $this->instructorProfile?->approval_status;
+
+            if ($approvalStatus === 'approved') {
+                return '/instructor/dashboard';
+            }
+
+            if ($approvalStatus === 'rejected') {
+                return '/instructor/rejected';
+            }
+
+            return '/instructor/pending';
+        }
+
+        return '/student/dashboard';
+    }
+
     public function instructorProfile()
     {
         return $this->hasOne(InstructorProfile::class);
