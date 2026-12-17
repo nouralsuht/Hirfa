@@ -10,7 +10,7 @@ return new class extends Migration {
      */
     public function up(): void
     {
-        Schema::create('submission', function (Blueprint $table) {
+        Schema::create('submissions', function (Blueprint $table) {
             $table->id();
 
             $table->foreignId('project_id')
@@ -48,6 +48,6 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        Schema::dropIfExists('submission');
+        Schema::dropIfExists('submissions');
     }
 };
