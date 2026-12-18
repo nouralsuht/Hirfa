@@ -17,4 +17,12 @@ class Category extends Model
     {
         return $this->hasMany(Course::class);
     }
+
+    /**
+     * All enrollments in the courses of this category.
+     */
+    public function enrollments()
+    {
+        return $this->hasManyThrough(Enrollment::class, Course::class);
+    }
 }

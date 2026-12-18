@@ -109,6 +109,18 @@ class User extends Authenticatable
         return $this->hasMany(Enrollment::class, 'student_id');
     }
 
+    /**
+     * The student's enrollment in a course, or null when they are not enrolled.
+     * A cancelled enrollment does not count.
+     */
+    public function enrollmentFor(Course $course)
+    {
+        return $this->enrollments()
+            ->where('course_id', $course->id)
+            ->where('status', '!=', 'cancelled')
+            ->first();
+    }
+
     public function quizAttempts()
     {
         return $this->hasMany(QuizAttempt::class, 'student_id');

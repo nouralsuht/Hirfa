@@ -49,11 +49,23 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        if (! Auth::attempt([
-            ...$this->only('email', 'password'),
-            'role' => $this->input('role'),
-            'status' => 'active',
-        ], $this->boolean('remember'))) {
+        // Admins have no login tab of their own, so they may sign in from the
+        // student or instructor form. Everyone else must use their own form.
+        $signedIn = false;
+
+        foreach (array_unique([$this->input('role'), 'admin']) as $role) {
+            $signedIn = Auth::attempt([
+                ...$this->only('email', 'password'),
+                'role' => $role,
+                'status' => 'active',
+            ], $this->boolean('remember'));
+
+            if ($signedIn) {
+                break;
+            }
+        }
+
+        if (! $signedIn) {
             RateLimiter::hit($this->throttleKey());
 
             throw ValidationException::withMessages([

@@ -13,7 +13,13 @@ class QuizAnswer extends Model
         'answer_text',
         'is_correct',
         'points_earned',
+        'feedback',
         'ai_feedback',
+    ];
+
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_correct' => 'boolean',
     ];
 
     public function quizAttempt()

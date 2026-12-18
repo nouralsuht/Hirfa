@@ -16,6 +16,11 @@ class Material extends Model
         'is_required',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_required' => 'boolean',
+    ];
+
     public function course()
     {
         return $this->belongsTo(Course::class);

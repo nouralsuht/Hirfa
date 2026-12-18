@@ -36,6 +36,31 @@ class Course extends Model
         return $this->hasMany(Section::class);
     }
 
+    /**
+     * All lessons of the course (a course has sections, a section has lessons).
+     */
+    public function lessons()
+    {
+        return $this->hasManyThrough(Lesson::class, Section::class);
+    }
+
+    /**
+     * The lessons in the order the student should follow them:
+     * section by section, and lesson by lesson inside each section.
+     */
+    public function orderedLessons()
+    {
+        $lessons = collect();
+
+        foreach ($this->sections()->orderBy('position_order')->get() as $section) {
+            foreach ($section->lessons()->orderBy('order')->get() as $lesson) {
+                $lessons->push($lesson);
+            }
+        }
+
+        return $lessons;
+    }
+
     public function materials()
     {
         return $this->hasMany(Material::class);
