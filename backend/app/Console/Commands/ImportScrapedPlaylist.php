@@ -53,6 +53,16 @@ class ImportScrapedPlaylist extends Command
             return self::FAILURE;
         }
 
+        $categorySlug = $playlist['category_slug'] ?? 'crochet';
+        $categoryName = $playlist['category_name'] ?? 'Crochet';
+        if (! is_string($categorySlug) || ! preg_match('/^[a-z0-9-]+$/', $categorySlug)
+            || ! is_string($categoryName) || trim($categoryName) === '' || strlen($categoryName) > 255
+            || (isset($playlist['description']) && ! is_string($playlist['description']))) {
+            $this->error('The playlist category or description is invalid.');
+
+            return self::FAILURE;
+        }
+
         $lessons = [];
         $usedOrders = [];
         $duplicates = 0;
@@ -62,8 +72,12 @@ class ImportScrapedPlaylist extends Command
             $title = $item['title'] ?? null;
             if (! is_string($videoId) || ! preg_match('/^[A-Za-z0-9_-]{11}$/', $videoId)
                 || ! is_int($order) || $order < 1
-                || ! is_string($title) || trim($title) === '' || strlen($title) > 255) {
-                $this->error('A lesson has an invalid video ID, order, or title.');
+                || ! is_string($title) || trim($title) === '' || strlen($title) > 255
+                || (isset($item['description']) && ! is_string($item['description']))
+                || (isset($item['duration']) && (! is_int($item['duration']) || $item['duration'] < 0))
+                || (isset($item['thumbnail']) && (! is_string($item['thumbnail'])
+                    || ! str_starts_with($item['thumbnail'], 'https://i.ytimg.com/vi/'.$videoId.'/')))) {
+                $this->error('A lesson has invalid metadata.');
 
                 return self::FAILURE;
             }
@@ -78,7 +92,13 @@ class ImportScrapedPlaylist extends Command
                 return self::FAILURE;
             }
             $usedOrders[$order] = true;
-            $lessons[$videoId] = ['title' => trim($title), 'order' => $order];
+            $lessons[$videoId] = [
+                'title' => trim($title),
+                'order' => $order,
+                'description' => $item['description'] ?? null,
+                'duration' => $item['duration'] ?? null,
+                'thumbnail' => $item['thumbnail'] ?? null,
+            ];
         }
 
         uasort($lessons, fn ($first, $second) => $first['order'] <=> $second['order']);
@@ -90,15 +110,18 @@ class ImportScrapedPlaylist extends Command
         }
 
         $created = 0;
-        DB::transaction(function () use ($playlist, $instructor, $lessons, $firstVideoId, &$created): void {
-            $category = Category::firstOrCreate(['slug' => 'crochet'], ['name' => 'Crochet']);
+        DB::transaction(function () use ($playlist, $instructor, $lessons, $firstVideoId, $categorySlug, $categoryName, &$created): void {
+            $category = Category::firstOrCreate(['slug' => $categorySlug], ['name' => $categoryName]);
             $course = Course::firstOrCreate(
                 ['slug' => 'youtube-playlist-'.strtolower($playlist['playlist_id'])],
                 [
                     'instructor_id' => $instructor->id,
                     'category_id' => $category->id,
                     'title' => $playlist['title'],
-                    'description' => 'Imported from the '.($playlist['channel'] ?? 'YouTube').' crochet playlist.',
+                    'description' => ! empty($playlist['description'])
+                        ? $playlist['description']
+                        : 'Imported from the '.($playlist['channel'] ?? 'YouTube').' playlist.',
+                    'thumbnail' => $lessons[$firstVideoId]['thumbnail'],
                     'preview_video' => 'https://www.youtube.com/watch?v='.$firstVideoId,
                     'price' => 0,
                     'level' => 'beginner',
@@ -108,6 +131,13 @@ class ImportScrapedPlaylist extends Command
             if ($course->instructor_id !== $instructor->id) {
                 throw new \RuntimeException('This playlist already belongs to a different instructor.');
             }
+            if (! empty($playlist['description'])) {
+                $course->description = $playlist['description'];
+            }
+            if ($lessons[$firstVideoId]['thumbnail']) {
+                $course->thumbnail = $lessons[$firstVideoId]['thumbnail'];
+            }
+            $course->save();
             $section = $course->sections()->firstOrCreate(
                 ['position_order' => 1],
                 ['title' => 'Playlist lessons'],
@@ -123,6 +153,15 @@ class ImportScrapedPlaylist extends Command
                 }
                 $lesson->title = $lessonData['title'];
                 $lesson->order = $lessonData['order'];
+                if ($lessonData['description'] !== null) {
+                    $lesson->description = $lessonData['description'];
+                }
+                if ($lessonData['duration'] !== null) {
+                    $lesson->duration = $lessonData['duration'];
+                }
+                if ($lessonData['thumbnail'] !== null) {
+                    $lesson->thumbnail = $lessonData['thumbnail'];
+                }
                 $lesson->save();
             }
         });

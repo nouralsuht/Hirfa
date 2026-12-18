@@ -40,4 +40,32 @@ class ImportScrapedPlaylistTest extends TestCase
         $this->assertDatabaseCount('lessons', 24);
         $this->assertSame($originalIds, Lesson::query()->orderBy('order')->pluck('id')->all());
     }
+
+    public function test_import_saves_video_metadata_and_updates_without_duplicates(): void
+    {
+        $instructor = User::factory()->create(['role' => 'instructor']);
+        $arguments = [
+            'file' => 'database/imports/youtube_PL92V10d6rdFDQn6a89faPDJvknkWJSA-T.json',
+            '--instructor' => $instructor->email,
+        ];
+
+        $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
+        $course = Course::query()->firstOrFail();
+        $this->assertSame('candle-making', $course->category->slug);
+        $this->assertNotEmpty($course->description);
+        $this->assertStringStartsWith('https://i.ytimg.com/vi/', $course->thumbnail);
+        $this->assertSame(14, $course->sections()->firstOrFail()->lessons()->count());
+
+        $lesson = Lesson::query()->orderBy('order')->firstOrFail();
+        $this->assertSame(1, $lesson->order);
+        $this->assertNotEmpty($lesson->description);
+        $this->assertGreaterThan(0, $lesson->duration);
+        $this->assertStringStartsWith('https://i.ytimg.com/vi/', $lesson->thumbnail);
+        $lessonId = $lesson->id;
+
+        $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
+        $this->assertDatabaseCount('courses', 1);
+        $this->assertDatabaseCount('lessons', 14);
+        $this->assertSame($lessonId, Lesson::query()->orderBy('order')->firstOrFail()->id);
+    }
 }
