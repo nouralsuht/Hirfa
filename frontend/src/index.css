@@ -34,3 +34,27 @@ button:focus-visible, input:focus-visible { outline: 3px solid #bd7944; outline-
 .dashboard header { display: flex; justify-content: space-between; align-items: center; }
 .dashboard-card { margin: 14vh auto 0; max-width: 690px; background: #fffdf9; border: 1px solid #e4d8ca; border-radius: 14px; padding: 3rem; }
 @media (max-width: 700px) { .login-page { grid-template-columns: 1fr; } .login-brand { min-height: 150px; padding: 1.5rem 8%; } .login-brand p { font-size: 1.8rem; margin: 1rem 0 0; } .login-card { margin: 2rem auto; } .dashboard-card { margin-top: 8vh; padding: 2rem; } }
+
+.form-field { display: grid; gap: .4rem; }
+.form-field label { margin-top: .65rem; }
+a { color: #88532f; }
+.content-page { min-height: 100vh; max-width: 950px; margin: auto; padding: 2rem; }
+.content-card { background: #fffdf9; border: 1px solid #e4d8ca; border-radius: 14px; padding: clamp(1.5rem, 4vw, 3rem); margin: 2rem 0; }
+.content-card h1 { font: 3rem/1.1 'Instrument Serif', serif; }
+.content-card h2 { font: 2rem/1.1 'Instrument Serif', serif; }
+.application-page .dashboard { min-height: auto; }
+.application-page .dashboard-card { margin-top: 3rem; }
+.application-content { max-width: 900px; margin: auto; padding: 0 2rem 3rem; }
+.application-form, .review-actions { display: grid; gap: 1rem; }
+.application-form label, .review-actions label { display: grid; gap: .4rem; font-weight: 600; }
+.application-form .remember { display: flex; align-items: center; font-weight: 400; }
+.application-form input:not([type=checkbox]), .application-form textarea, .review-actions textarea, select { width: 100%; border: 1px solid #d5c8b9; border-radius: 7px; background: white; padding: .75rem; }
+.application-form textarea, .review-actions textarea { min-height: 110px; }
+.application-form input[type=file] { background: #f8f3ea; }
+.application-list { list-style: none; padding: 0; }
+.application-list li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #e4d8ca; padding: 1rem 0; }
+.review-actions { margin-top: 2rem; }
+.review-actions button { justify-self: start; padding: .7rem 1rem; }
+.pagination { display: flex; align-items: center; gap: 1rem; }
+.pagination button { border: 1px solid #88532f; border-radius: 6px; background: transparent; padding: .5rem .8rem; }
+@media (max-width: 700px) { .application-list li { flex-direction: column; } .application-content { padding: 0 1rem 2rem; } }

@@ -12,7 +12,7 @@ class InstructorApplicationController extends Controller
 {
     public function show(Request $request)
     {
-        return $request->user()->instructorProfile->load('documents');
+        return $request->user()->instructorProfile->load(['documents', 'user:id,name,phone']);
     }
 
     public function store(Request $request)

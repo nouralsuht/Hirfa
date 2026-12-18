@@ -23,6 +23,11 @@ export const login = createAsyncThunk('auth/login', async (credentials, { reject
   catch (error) { return rejectWithValue(failure(error)) }
 })
 
+export const register = createAsyncThunk('auth/register', async (details, { rejectWithValue }) => {
+  try { return await authService.register(details) }
+  catch (error) { return rejectWithValue(failure(error)) }
+})
+
 export const fetchCurrentUser = createAsyncThunk('auth/currentUser', async (_, { rejectWithValue }) => {
   try { return await authService.currentUser() }
   catch (error) { return rejectWithValue(failure(error)) }
@@ -85,6 +90,25 @@ const authSlice = createSlice({
         state.isLoading = false
       })
       .addCase(login.rejected, (state, action) => {
+        if (state.requestId !== action.meta.requestId) return
+        state.error = action.payload?.message
+        state.validationErrors = action.payload?.validationErrors || {}
+        state.isLoading = false
+      })
+      .addCase(register.pending, (state, action) => {
+        state.requestId = action.meta.requestId
+        state.isLoading = true
+        state.error = null
+        state.validationErrors = {}
+      })
+      .addCase(register.fulfilled, (state, action) => {
+        if (state.requestId !== action.meta.requestId) return
+        state.user = action.payload.user
+        state.redirectTo = destinationFor(action.payload.user)
+        state.isInitialized = true
+        state.isLoading = false
+      })
+      .addCase(register.rejected, (state, action) => {
         if (state.requestId !== action.meta.requestId) return
         state.error = action.payload?.message
         state.validationErrors = action.payload?.validationErrors || {}

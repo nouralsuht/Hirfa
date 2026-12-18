@@ -6,6 +6,11 @@ export const authService = {
     const { data } = await api.post('/login', credentials)
     return data
   },
+  async register(details) {
+    await api.get('/sanctum/csrf-cookie')
+    const { data } = await api.post('/register', details)
+    return data
+  },
   async currentUser() {
     const { data } = await api.get('/api/user')
     return data

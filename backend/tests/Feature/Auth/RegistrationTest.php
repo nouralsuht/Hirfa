@@ -24,6 +24,7 @@ class RegistrationTest extends TestCase
         $response->assertCreated();
         $response->assertJson(['redirect_to' => '/student/dashboard']);
         $this->assertDatabaseHas('users', ['email' => 'test@example.com', 'role' => 'student', 'status' => 'active']);
+        $this->assertNotNull(\App\Models\User::where('email', 'test@example.com')->firstOrFail()->terms_accepted_at);
         $this->assertDatabaseCount('instructor_profiles', 0);
     }
 
@@ -56,5 +57,21 @@ class RegistrationTest extends TestCase
 
         $response->assertJsonValidationErrors('role');
         $this->assertDatabaseCount('users', 0);
+    }
+
+    public function test_terms_are_required_and_email_must_be_unique(): void
+    {
+        $details = [
+            'name' => 'Test User', 'email' => 'test@example.com',
+            'password' => 'password', 'password_confirmation' => 'password',
+            'role' => 'student',
+        ];
+
+        $this->postJson('/register', $details)->assertJsonValidationErrors('accept_terms');
+        $this->assertDatabaseCount('users', 0);
+        $this->postJson('/register', [...$details, 'accept_terms' => true])->assertCreated();
+        $this->post('/logout')->assertNoContent();
+        $this->postJson('/register', [...$details, 'accept_terms' => true])->assertJsonValidationErrors('email');
+        $this->assertDatabaseCount('users', 1);
     }
 }

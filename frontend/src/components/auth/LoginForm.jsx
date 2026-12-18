@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { clearAuthError, login } from '../../features/auth/authSlice'
 import { destinationFor } from '../../features/auth/authSelectors'
 
@@ -34,6 +35,7 @@ export default function LoginForm({ role, title, description }) {
         {error && <p className="form-error" role="alert">{validationErrors.email?.[0] || error}</p>}
         <button className="primary-button" type="submit" disabled={isLoading}>{isLoading ? 'Signing in…' : 'Sign in'}</button>
       </form>
+      {role !== 'admin' && <p>New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>}
     </section>
   </main>
 }

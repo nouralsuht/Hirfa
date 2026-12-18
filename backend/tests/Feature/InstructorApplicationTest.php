@@ -34,6 +34,7 @@ class InstructorApplicationTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
 
         $this->actingAs($instructor)->postJson('/api/instructor/application', $this->application())->assertCreated();
+        $this->assertNotNull($profile->fresh()->instructor_terms_accepted_at);
         $this->assertDatabaseCount('instructor_documents', 3);
         $this->actingAs($instructor)->postJson('/api/instructor/application', $this->application())->assertUnprocessable();
         $this->actingAs($admin)->getJson('/api/admin/instructor-applications')->assertOk()->assertJsonCount(1, 'data');
@@ -42,7 +43,19 @@ class InstructorApplicationTest extends TestCase
         $this->actingAs($instructor)->postJson('/api/instructor/application', $this->application())->assertCreated();
         $this->assertDatabaseCount('instructor_documents', 3);
         $this->actingAs($admin)->postJson("/api/admin/instructor-applications/{$profile->id}/approve")->assertOk();
+        $this->actingAs($instructor)->postJson('/api/instructor/application', $this->application())->assertUnprocessable();
         $this->actingAs($instructor)->getJson('/api/user')->assertJsonPath('redirect_to', '/instructor/dashboard');
+    }
+
+    public function test_students_cannot_submit_and_instructors_cannot_review(): void
+    {
+        Storage::fake('local');
+        $student = User::factory()->create(['role' => 'student']);
+        $instructor = User::factory()->create(['role' => 'instructor']);
+        $instructor->instructorProfile()->create(['specialization' => '']);
+
+        $this->actingAs($student)->postJson('/api/instructor/application', $this->application())->assertForbidden();
+        $this->actingAs($instructor)->getJson('/api/admin/instructor-applications')->assertForbidden();
     }
 
     public function test_only_owner_or_admin_can_download_documents(): void
