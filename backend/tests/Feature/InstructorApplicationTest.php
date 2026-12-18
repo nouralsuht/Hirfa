@@ -58,6 +58,34 @@ class InstructorApplicationTest extends TestCase
         $this->actingAs($instructor)->getJson('/api/admin/instructor-applications')->assertForbidden();
     }
 
+    public function test_resubmission_keeps_documents_that_are_not_replaced(): void
+    {
+        Storage::fake('local');
+        $instructor = User::factory()->create(['role' => 'instructor']);
+        $profile = $instructor->instructorProfile()->create(['specialization' => '']);
+        $admin = User::factory()->create(['role' => 'admin']);
+
+        $this->actingAs($instructor)->postJson('/api/instructor/application', $this->application())->assertCreated();
+        $originalDocuments = $profile->documents()->get()->keyBy('kind');
+        $this->actingAs($admin)->postJson("/api/admin/instructor-applications/{$profile->id}/reject", [
+            'rejection_reason' => 'Please update your supporting certificate.',
+        ])->assertOk();
+
+        $updatedApplication = $this->application();
+        unset($updatedApplication['cv'], $updatedApplication['work_images']);
+        $updatedApplication['certificates'] = [UploadedFile::fake()->create('updated-certificate.pdf', 50, 'application/pdf')];
+        $this->actingAs($instructor)->postJson('/api/instructor/application', $updatedApplication)->assertCreated();
+
+        $documents = $profile->documents()->get()->keyBy('kind');
+        $this->assertCount(3, $documents);
+        $this->assertSame($originalDocuments['cv']->id, $documents['cv']->id);
+        $this->assertSame($originalDocuments['work_image']->id, $documents['work_image']->id);
+        $this->assertNotSame($originalDocuments['certificate']->id, $documents['certificate']->id);
+        Storage::disk('local')->assertExists($documents['cv']->path);
+        Storage::disk('local')->assertExists($documents['work_image']->path);
+        Storage::disk('local')->assertMissing($originalDocuments['certificate']->path);
+    }
+
     public function test_only_owner_or_admin_can_download_documents(): void
     {
         Storage::fake('local');

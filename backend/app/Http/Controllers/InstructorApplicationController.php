@@ -17,6 +17,11 @@ class InstructorApplicationController extends Controller
 
     public function store(Request $request)
     {
+        $profile = $request->user()->instructorProfile;
+        $hasCv = $profile->documents()->where('kind', 'cv')->exists();
+        $hasCertificates = $profile->documents()->where('kind', 'certificate')->exists();
+        $hasWorkImages = $profile->documents()->where('kind', 'work_image')->exists();
+
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'phone' => ['required', 'string', 'max:30'],
@@ -26,16 +31,15 @@ class InstructorApplicationController extends Controller
             'bio' => ['required', 'string', 'min:30', 'max:5000'],
             'teaching_experience' => ['required', 'string', 'max:5000'],
             'portfolio_url' => ['nullable', 'url', 'max:255'],
-            'cv' => ['required', 'file', 'mimes:pdf', 'max:5120'],
-            'certificates' => ['required', 'array', 'min:1', 'max:5'],
+            'cv' => [$hasCv ? 'sometimes' : 'required', 'file', 'mimes:pdf', 'max:5120'],
+            'certificates' => [$hasCertificates ? 'sometimes' : 'required', 'array', 'min:1', 'max:5'],
             'certificates.*' => ['file', 'mimes:pdf,jpg,jpeg,png', 'max:5120'],
-            'work_images' => ['required', 'array', 'min:1', 'max:5'],
+            'work_images' => [$hasWorkImages ? 'sometimes' : 'required', 'array', 'min:1', 'max:5'],
             'work_images.*' => ['image', 'mimes:jpg,jpeg,png', 'max:5120'],
             'accept_instructor_terms' => ['required', 'accepted'],
             'confirm_accuracy' => ['required', 'accepted'],
         ]);
 
-        $profile = $request->user()->instructorProfile;
         if ($profile->approval_status === 'approved' || ($profile->submitted_at && $profile->approval_status !== 'rejected')) {
             throw ValidationException::withMessages(['application' => 'An application is already under review or approved.']);
         }
@@ -48,9 +52,6 @@ class InstructorApplicationController extends Controller
                 if ($locked->approval_status === 'approved' || ($locked->submitted_at && $locked->approval_status !== 'rejected')) {
                     throw ValidationException::withMessages(['application' => 'An application is already under review or approved.']);
                 }
-
-                $oldPaths = $locked->documents()->pluck('path')->all();
-                $locked->documents()->delete();
 
                 $request->user()->update(['name' => $data['name'], 'phone' => $data['phone']]);
                 $locked->update([
@@ -69,7 +70,14 @@ class InstructorApplicationController extends Controller
                     'accuracy_confirmed_at' => now(),
                 ]);
 
-                foreach (['cv' => [$request->file('cv')], 'certificate' => $request->file('certificates'), 'work_image' => $request->file('work_images')] as $kind => $files) {
+                foreach (['cv' => 'cv', 'certificates' => 'certificate', 'work_images' => 'work_image'] as $field => $kind) {
+                    if (! $request->hasFile($field)) {
+                        continue;
+                    }
+
+                    $oldPaths = array_merge($oldPaths, $locked->documents()->where('kind', $kind)->pluck('path')->all());
+                    $locked->documents()->where('kind', $kind)->delete();
+                    $files = $field === 'cv' ? [$request->file('cv')] : $request->file($field);
                     foreach ($files as $file) {
                         $path = $file->store('instructor-applications/'.$locked->id, 'local');
                         $storedPaths[] = $path;
