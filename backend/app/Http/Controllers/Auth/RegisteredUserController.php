@@ -53,9 +53,10 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
+            'user' => $user->authPayload(),
             'redirect_to' => $user->redirectPath(),
         ], 201);
     }

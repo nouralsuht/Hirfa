@@ -77,6 +77,17 @@ class User extends Authenticatable
         return '/student/dashboard';
     }
 
+    public function authPayload(): array
+    {
+        $payload = $this->only(['id', 'name', 'email', 'role', 'status']);
+
+        if ($this->role === 'instructor') {
+            $payload['approval_status'] = $this->instructorProfile?->approval_status;
+        }
+
+        return $payload;
+    }
+
     public function instructorProfile()
     {
         return $this->hasOne(InstructorProfile::class);

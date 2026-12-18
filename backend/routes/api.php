@@ -8,7 +8,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
     Route::get('/user', function (Request $request) {
         return [
-            'user' => $request->user(),
+            'user' => $request->user()->authPayload(),
             'redirect_to' => $request->user()->redirectPath(),
         ];
     });
