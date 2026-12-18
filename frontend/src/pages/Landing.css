@@ -1,0 +1,241 @@
+/* shared */
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 16px;
+}
+
+.section-head {
+  margin-bottom: 44px;
+}
+
+.section-head h2,
+.teach h2 {
+  font-size: clamp(34px, 4.4vw, 54px);
+  color: var(--maroon);
+  letter-spacing: -0.5px;
+}
+
+/* hero */
+.hero {
+  padding: 40px 0 90px;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.hero h1 {
+  font-size: clamp(46px, 6.4vw, 88px);
+  color: var(--maroon);
+  letter-spacing: -1.5px;
+  line-height: 1.02;
+}
+
+.hero-lead {
+  margin-top: 26px;
+  max-width: 480px;
+  font-size: 19px;
+  color: var(--muted);
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+/* crafts */
+.crafts {
+  padding: 30px 0 100px;
+}
+
+.crafts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.craft-card {
+  min-height: 190px;
+  padding: 28px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.craft-card h3 {
+  font-size: 28px;
+}
+
+.craft-card p {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.craft-terracotta {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.craft-sand {
+  background: var(--sand);
+  color: var(--maroon);
+}
+
+.craft-olive {
+  background: var(--olive);
+  color: var(--cream);
+}
+
+.craft-rose {
+  background: var(--rose);
+  color: var(--maroon);
+}
+
+.craft-maroon {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+/* how it works */
+.steps {
+  padding: 100px 0;
+  background: var(--sand);
+}
+
+.steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+}
+
+.step {
+  border-top: 1.5px solid var(--maroon);
+  padding-top: 24px;
+}
+
+.step-number {
+  display: block;
+  font-family: var(--serif);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--terracotta);
+  margin-bottom: 18px;
+}
+
+.step h3 {
+  font-size: 26px;
+  color: var(--maroon);
+  margin-bottom: 10px;
+}
+
+.step p {
+  color: var(--muted);
+}
+
+/* teach */
+.teach {
+  padding: 100px 0;
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.teach-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: end;
+}
+
+.teach .eyebrow {
+  color: var(--sand);
+}
+
+.teach h2 {
+  color: var(--cream);
+}
+
+.teach-text p {
+  font-size: 19px;
+  margin-bottom: 28px;
+}
+
+/* footer */
+.footer {
+  background: var(--ink);
+  color: var(--sand);
+  padding: 44px 0;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer-logo {
+  font-family: var(--serif);
+  font-size: 28px;
+  color: var(--cream);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  font-size: 15px;
+}
+
+.footer-links a:hover {
+  color: var(--cream);
+}
+
+.footer-copy {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* smaller screens */
+@media (max-width: 900px) {
+  .hero-inner,
+  .teach-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-art {
+    max-width: 460px;
+  }
+
+  .crafts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .crafts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .craft-card {
+    min-height: 150px;
+  }
+}

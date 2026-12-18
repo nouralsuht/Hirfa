@@ -1,0 +1,9 @@
+.yarn3d {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  cursor: pointer;
+}
+
+.yarn3d canvas {
+  display: block;
+}
