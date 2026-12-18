@@ -27,7 +27,7 @@ class RegisteredUserController extends Controller
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'role' => ['required', 'in:student,instructor'],
-            'specialization' => ['required_if:role,instructor', 'nullable', 'string', 'max:255'],
+            'accept_terms' => ['required', 'accepted'],
         ]);
 
         // A transaction makes sure we never save an instructor without a profile.
@@ -38,11 +38,12 @@ class RegisteredUserController extends Controller
                 'password' => Hash::make($request->string('password')),
                 'role' => $request->role,
                 'status' => 'active',
+                'terms_accepted_at' => now(),
             ]);
 
             if ($user->role === 'instructor') {
                 $user->instructorProfile()->create([
-                    'specialization' => $request->specialization,
+                    'specialization' => '',
                     'approval_status' => 'pending',
                 ]);
             }
@@ -53,9 +54,10 @@ class RegisteredUserController extends Controller
         event(new Registered($user));
 
         Auth::login($user);
+        $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
+            'user' => $user->authPayload(),
             'redirect_to' => $user->redirectPath(),
         ], 201);
     }

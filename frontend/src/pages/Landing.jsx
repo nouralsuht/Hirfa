@@ -29,7 +29,7 @@ const steps = [
 
 function Landing() {
   return (
-    <>
+    <div className="landing">
       <Navbar />
 
       <main>
@@ -126,7 +126,7 @@ function Landing() {
           <p className="footer-copy">© 2026 Hirfa</p>
         </div>
       </footer>
-    </>
+    </div>
   )
 }
 

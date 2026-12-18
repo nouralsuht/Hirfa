@@ -16,6 +16,11 @@ class InstructorProfile extends Model
         'rejection_reason',
         'approved_by',
         'approved_at',
+        'city',
+        'teaching_experience',
+        'submitted_at',
+        'instructor_terms_accepted_at',
+        'accuracy_confirmed_at',
     ];
 
     public function user()
@@ -26,5 +31,10 @@ class InstructorProfile extends Model
     public function approver()
     {
         return $this->belongsTo(User::class, 'approved_by');
+    }
+
+    public function documents()
+    {
+        return $this->hasMany(InstructorDocument::class);
     }
 }

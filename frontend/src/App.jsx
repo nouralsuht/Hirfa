@@ -1,14 +1,14 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
-import Landing from './pages/Landing'
+import { useEffect } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
+import { BrowserRouter } from 'react-router-dom'
+import { fetchCurrentUser } from './features/auth/authSlice'
+import AppRoutes from './routes/AppRoutes'
 
-function App() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Landing />} />
-      </Routes>
-    </BrowserRouter>
-  )
+export default function App() {
+  const dispatch = useDispatch()
+  const { isInitialized, error, user } = useSelector((state) => state.auth)
+  useEffect(() => { dispatch(fetchCurrentUser()) }, [dispatch])
+  if (!isInitialized) return <main className="center-page" role="status">Loading your session…</main>
+  if (error && !user) return <main className="center-page"><h1>Connection unavailable</h1><p>{error}</p><button onClick={() => dispatch(fetchCurrentUser())}>Try again</button></main>
+  return <BrowserRouter><AppRoutes /></BrowserRouter>
 }
-
-export default App

@@ -26,6 +26,7 @@ class User extends Authenticatable
         'phone',
         'profile_image',
         'status',
+        'terms_accepted_at',
     ];
 
     /**
@@ -61,7 +62,7 @@ class User extends Authenticatable
         }
 
         if ($this->role === 'instructor') {
-            $approvalStatus = $this->instructorProfile?->approval_status;
+            $approvalStatus = $this->instructorProfile()->value('approval_status');
 
             if ($approvalStatus === 'approved') {
                 return '/instructor/dashboard';
@@ -75,6 +76,17 @@ class User extends Authenticatable
         }
 
         return '/student/dashboard';
+    }
+
+    public function authPayload(): array
+    {
+        $payload = $this->only(['id', 'name', 'email', 'role', 'status']);
+
+        if ($this->role === 'instructor') {
+            $payload['approval_status'] = $this->instructorProfile()->value('approval_status');
+        }
+
+        return $payload;
     }
 
     public function instructorProfile()

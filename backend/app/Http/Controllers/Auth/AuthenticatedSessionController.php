@@ -20,19 +20,10 @@ class AuthenticatedSessionController extends Controller
 
         $user = $request->user();
 
-        if ($user->status === 'suspended') {
-            Auth::guard('web')->logout();
-
-            return response()->json([
-                'message' => 'Your account is suspended.',
-                'suspended' => true,
-            ], 403);
-        }
-
         $request->session()->regenerate();
 
         return response()->json([
-            'user' => $user,
+            'user' => $user->authPayload(),
             'redirect_to' => $user->redirectPath(),
         ]);
     }
