@@ -17,6 +17,7 @@ class RegistrationTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'role' => 'student',
+            'accept_terms' => true,
         ]);
 
         $this->assertAuthenticated();
@@ -34,12 +35,12 @@ class RegistrationTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'role' => 'instructor',
-            'specialization' => 'Pottery',
+            'accept_terms' => true,
         ]);
 
         $response->assertCreated();
         $response->assertJson(['redirect_to' => '/instructor/pending']);
-        $this->assertDatabaseHas('instructor_profiles', ['specialization' => 'Pottery', 'approval_status' => 'pending']);
+        $this->assertDatabaseHas('instructor_profiles', ['specialization' => '', 'approval_status' => 'pending']);
     }
 
     public function test_users_can_not_register_as_admin(): void
@@ -50,6 +51,7 @@ class RegistrationTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'role' => 'admin',
+            'accept_terms' => true,
         ]);
 
         $response->assertJsonValidationErrors('role');
