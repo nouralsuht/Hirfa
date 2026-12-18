@@ -16,6 +16,11 @@ class QuizAttempt extends Model
         'status',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_passed' => 'boolean',
+    ];
+
     public function quiz()
     {
         return $this->belongsTo(Quiz::class);

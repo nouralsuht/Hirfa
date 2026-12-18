@@ -13,6 +13,11 @@ class QuestionOption extends Model
         'position',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_correct' => 'boolean',
+    ];
+
     public function question()
     {
         return $this->belongsTo(Question::class);

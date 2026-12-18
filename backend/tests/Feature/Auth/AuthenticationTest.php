@@ -105,4 +105,16 @@ class AuthenticationTest extends TestCase
             ->assertOk()->assertJsonPath('redirect_to', '/admin/dashboard')
             ->assertJsonMissingPath('user.password');
     }
+
+    public function test_admin_can_sign_in_from_the_student_and_instructor_forms(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+
+        foreach (['student', 'instructor'] as $role) {
+            $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => $role])
+                ->assertOk()->assertJsonPath('user.role', 'admin')
+                ->assertJsonPath('redirect_to', '/admin/dashboard');
+            $this->post('/logout')->assertNoContent();
+        }
+    }
 }

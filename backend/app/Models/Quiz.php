@@ -18,6 +18,12 @@ class Quiz extends Model
         'status',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_required' => 'boolean',
+        'is_ai_generated' => 'boolean',
+    ];
+
     public function course()
     {
         return $this->belongsTo(Course::class);

@@ -18,6 +18,11 @@ class Lesson extends Model
         'is_preview',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_preview' => 'boolean',
+    ];
+
     public function section()
     {
         return $this->belongsTo(Section::class);

@@ -1,6 +1,21 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
 
 :root {
+  /* colours */
+  --cream: #f7efe4;
+  --sand: #ecdcc8;
+  --terracotta: #a8472d;
+  --terracotta-dark: #8a3721;
+  --maroon: #571b14;
+  --rose: #cf9483;
+  --olive: #5f6b45;
+  --ink: #2a211d;
+  --muted: #6f5f55;
+
+  /* fonts */
+  --serif: 'Fraunces', Georgia, serif;
+  --sans: 'DM Sans', system-ui, 'Segoe UI', sans-serif;
+
   font-family: 'DM Sans', sans-serif;
   color: #211b17;
   background: #f8f5f0;
@@ -12,8 +27,8 @@ body { margin: 0; min-width: 320px; }
 button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .55; }
-a { color: #8f4d21; text-underline-offset: 3px; }
-a:hover { color: #6c3617; }
+a:where(:not(.landing *)) { color: #8f4d21; text-underline-offset: 3px; }
+a:where(:not(.landing *)):hover { color: #6c3617; }
 :focus-visible { outline: 3px solid #a66032; outline-offset: 3px; }
 ::selection { background: #e8ddd1; color: #211b17; }
 h1, h2, h3, p { margin-top: 0; }
@@ -166,4 +181,89 @@ p { line-height: 1.6; }
   .application-progress li { flex-direction: column; align-items: flex-start; padding: 9px; font-size: .72rem; }
   .application-progress li span { width: 25px; height: 25px; }
   .application-summary dl { grid-template-columns: 1fr; }
+}
+
+/* landing page (scoped so it does not leak into the auth/dashboard pages) */
+.landing {
+  min-height: 100vh;
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--cream);
+  -webkit-font-smoothing: antialiased;
+}
+
+:where(.landing) h1,
+:where(.landing) h2,
+:where(.landing) h3 {
+  text-transform: none;
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+:where(.landing) p {
+  margin: 0;
+}
+
+:where(.landing) a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:where(.landing) a:focus-visible,
+:where(.landing) button:focus-visible {
+  outline: 2px solid var(--maroon);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* buttons */
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+
+.btn-primary {
+  background: var(--terracotta);
+  color: var(--cream);
+}
+
+.btn-primary:hover {
+  background: var(--terracotta-dark);
+}
+
+.btn-outline {
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
+.btn-outline:hover {
+  background: var(--maroon);
+  color: var(--cream);
+}
+
+.btn-light {
+  background: var(--cream);
+  color: var(--maroon);
+}
+
+.btn-light:hover {
+  background: #fff;
 }

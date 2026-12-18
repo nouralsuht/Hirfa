@@ -1,10 +1,11 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
+import { Route, Routes } from 'react-router-dom'
 import LoginForm from '../components/auth/LoginForm'
 import GuestRoute from '../components/routing/GuestRoute'
 import ProtectedRoute from '../components/routing/ProtectedRoute'
 import DashboardPage from '../pages/DashboardPage'
 import RegisterForm from '../components/auth/RegisterForm'
 import TermsPage from '../pages/TermsPage'
+import Landing from '../pages/Landing'
 import InstructorApplicationPage from '../pages/InstructorApplicationPage'
 import AdminApplicationsPage from '../pages/AdminApplicationsPage'
 import AdminApplicationDetailPage from '../pages/AdminApplicationDetailPage'
@@ -30,7 +31,7 @@ export default function AppRoutes() {
     <Route element={<ProtectedRoute role="instructor" approval="pending" />}><Route path="/instructor/pending" element={<InstructorApplicationPage />} /></Route>
     <Route element={<ProtectedRoute role="instructor" approval="rejected" />}><Route path="/instructor/rejected" element={<InstructorApplicationPage />} /></Route>
     <Route path="/forbidden" element={<main className="center-page"><h1>Access denied</h1><p>This page is outside your account area.</p></main>} />
-    <Route path="/" element={<Navigate to="/login" replace />} />
+    <Route path="/" element={<Landing />} />
     <Route path="*" element={<main className="center-page"><h1>Page not found</h1></main>} />
   </Routes>
 }

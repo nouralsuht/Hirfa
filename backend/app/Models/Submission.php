@@ -21,6 +21,11 @@ class Submission extends Model
         'graded_at',
     ];
 
+    // Send these columns as true/false instead of 1/0.
+    protected $casts = [
+        'is_public' => 'boolean',
+    ];
+
     public function project()
     {
         return $this->belongsTo(Project::class);
