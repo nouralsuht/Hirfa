@@ -1,16 +1,33 @@
-import { useDispatch, useSelector } from 'react-redux'
-import { useNavigate } from 'react-router-dom'
+import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
-import { logout } from '../features/auth/authSlice'
-import { loginFor } from '../features/auth/authSelectors'
+import AppHeader from '../components/common/AppHeader'
 
-export default function DashboardPage({ title, detail }) {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
-  const { user, isLoading, error } = useSelector((state) => state.auth)
-  async function signOut() {
-    const action = await dispatch(logout())
-    if (logout.fulfilled.match(action)) navigate(loginFor(user.role), { replace: true })
-  }
-  return <main className="dashboard"><header><span className="brand">Hirfa</span><button onClick={signOut} disabled={isLoading}>{isLoading ? 'Signing out…' : 'Sign out'}</button></header><section className="dashboard-card"><p className="eyebrow">{user.role}</p><h1>{title}</h1><p>Welcome, {user.name}.</p>{detail && <p>{detail}</p>}{user.role === 'admin' && <p><Link to="/admin/instructor-applications">Review instructor applications</Link></p>}{error && <p className="form-error" role="alert">{error}</p>}</section></main>
+const descriptions = {
+  student: 'Your learning space is ready. Courses you join will appear here.',
+  instructor: 'Your teaching space is ready.',
+  admin: 'Manage instructor applications from this space.',
+}
+
+export default function DashboardPage({ title }) {
+  const user = useSelector((state) => state.auth.user)
+
+  return (
+    <div className="app-page">
+      <AppHeader />
+      <main className="page-container">
+        <section className="dashboard-hero">
+          <p className="role-label">{user.role}</p>
+          <h1>{title}</h1>
+          <p>Welcome, {user.name}.</p>
+        </section>
+        <section className="dashboard-section">
+          <h2>Your studio</h2>
+          <div className="empty-panel">
+            <p>{descriptions[user.role]}</p>
+            {user.role === 'admin' && <Link className="primary-button button-link" to="/admin/instructor-applications">Review instructor applications</Link>}
+          </div>
+        </section>
+      </main>
+    </div>
+  )
 }

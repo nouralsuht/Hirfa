@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import api from '../api/axios'
-import DashboardPage from './DashboardPage'
+import AppHeader from '../components/common/AppHeader'
 import { fetchCurrentUser } from '../features/auth/authSlice'
 
 export default function InstructorApplicationPage() {
@@ -52,7 +52,15 @@ export default function InstructorApplicationPage() {
   const underReview = profile.submitted_at && profile.approval_status === 'pending'
   const rejected = profile.approval_status === 'rejected'
 
-  return <div className="application-page"><DashboardPage title={underReview ? 'Application under review' : rejected ? 'Application rejected' : 'Instructor application'} detail={underReview ? 'Your submitted details are being reviewed.' : rejected ? profile.rejection_reason : 'Complete your application to request teaching access.'} />
+  return <div className="app-page application-page"><AppHeader />
+    <main className="status-main page-container">
+      <section className="status-panel">
+        <p className={`status-tag${rejected ? ' status-tag-error' : ''}`}>{underReview ? 'Pending admin review' : rejected ? 'Application not approved' : 'Instructor application'}</p>
+        <h1>{underReview ? 'Your application is under review' : rejected ? 'Update and reapply' : 'Apply to teach at Hirfa'}</h1>
+        <p>{underReview ? 'Your portfolio and qualifications have been submitted for review.' : rejected ? 'You can correct your application and submit it again.' : 'Complete the form below to request teaching access.'}</p>
+        {rejected && <div className="review-note"><strong>Reviewer note</strong><p>{profile.rejection_reason}</p></div>}
+        {underReview && <ol className="review-steps"><li>Application submitted</li><li>Admin review in progress</li><li>Teaching access after approval</li></ol>}
+      </section>
     <section className="application-content">
       {underReview ? <article className="content-card"><h2>Submitted information</h2><p>{profile.specialization} · {profile.city} · {profile.experience_years} years</p><p>{profile.bio}</p><p>{profile.teaching_experience}</p><DocumentList documents={profile.documents} /></article> :
         <form className="content-card application-form" onSubmit={submit}><h2>{rejected ? 'Correct and resubmit' : 'Apply to teach'}</h2>
@@ -74,6 +82,7 @@ export default function InstructorApplicationPage() {
           <button className="primary-button" disabled={saving}>{saving ? 'Submitting…' : 'Submit application'}</button>
         </form>}
     </section>
+    </main>
   </div>
 }
 
