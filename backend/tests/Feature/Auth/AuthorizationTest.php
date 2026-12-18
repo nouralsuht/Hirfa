@@ -36,6 +36,18 @@ class AuthorizationTest extends TestCase
             ->assertJson(['user' => ['role' => 'admin'], 'redirect_to' => '/admin/dashboard']);
     }
 
+    public function test_instructor_session_recovery_returns_approval_from_database(): void
+    {
+        $instructor = User::factory()->create(['role' => 'instructor']);
+        $instructor->instructorProfile()->create(['specialization' => 'Pottery', 'approval_status' => 'rejected']);
+
+        $this->actingAs($instructor)->getJson('/api/user')
+            ->assertOk()
+            ->assertJsonPath('user.approval_status', 'rejected')
+            ->assertJsonPath('redirect_to', '/instructor/rejected')
+            ->assertJsonMissingPath('user.remember_token');
+    }
+
     public function test_suspended_users_can_not_use_protected_routes(): void
     {
         $user = User::factory()->create(['status' => 'suspended']);
@@ -49,7 +61,9 @@ class AuthorizationTest extends TestCase
         $admin = User::factory()->create(['role' => 'admin']);
 
         $this->actingAs($student)->getJson('/api/test/admin')->assertForbidden();
+        $this->actingAs($student)->getJson('/api/test/courses')->assertForbidden();
         $this->actingAs($admin)->getJson('/api/test/admin')->assertOk();
+        $this->actingAs($admin)->getJson('/api/test/courses')->assertForbidden();
     }
 
     public function test_only_approved_instructors_can_manage_courses(): void

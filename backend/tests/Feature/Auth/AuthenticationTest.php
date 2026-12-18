@@ -17,6 +17,7 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'password',
+            'role' => 'student',
         ]);
 
         $this->assertAuthenticated();
@@ -31,10 +32,11 @@ class AuthenticationTest extends TestCase
         $response = $this->post('/login', [
             'email' => $user->email,
             'password' => 'password',
+            'role' => 'student',
         ]);
 
         $this->assertGuest();
-        $response->assertForbidden();
+        $response->assertSessionHasErrors('email');
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
@@ -44,6 +46,7 @@ class AuthenticationTest extends TestCase
         $this->post('/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
+            'role' => 'student',
         ]);
 
         $this->assertGuest();
@@ -57,5 +60,49 @@ class AuthenticationTest extends TestCase
 
         $this->assertGuest();
         $response->assertNoContent();
+    }
+
+    public function test_role_mismatch_does_not_create_a_session(): void
+    {
+        $user = User::factory()->create(['role' => 'student']);
+
+        $this->post('/login', ['email' => $user->email, 'password' => 'password', 'role' => 'admin'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGuest();
+    }
+
+    public function test_role_is_required_and_valid(): void
+    {
+        $user = User::factory()->create();
+
+        foreach ([null, 'owner'] as $role) {
+            $this->post('/login', ['email' => $user->email, 'password' => 'password', 'role' => $role])
+                ->assertSessionHasErrors('role');
+            $this->assertGuest();
+        }
+    }
+
+    public function test_instructor_redirects_follow_database_approval_status(): void
+    {
+        foreach (['pending', 'approved', 'rejected'] as $status) {
+            $user = User::factory()->create(['role' => 'instructor']);
+            $user->instructorProfile()->create(['approval_status' => $status, 'specialization' => 'Pottery']);
+
+            $path = $status === 'approved' ? '/instructor/dashboard' : '/instructor/'.$status;
+            $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => 'instructor'])
+                ->assertOk()->assertJsonPath('user.approval_status', $status)
+                ->assertJsonPath('redirect_to', $path);
+            $this->post('/logout')->assertNoContent();
+        }
+    }
+
+    public function test_admin_login(): void
+    {
+        $user = User::factory()->create(['role' => 'admin']);
+
+        $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => 'admin'])
+            ->assertOk()->assertJsonPath('redirect_to', '/admin/dashboard')
+            ->assertJsonMissingPath('user.password');
     }
 }

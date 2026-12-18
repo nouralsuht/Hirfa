@@ -18,6 +18,11 @@ class EnsureAccountIsActive
         if ($request->user()->status === 'suspended') {
             Auth::guard('web')->logout();
 
+            if ($request->hasSession()) {
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+            }
+
             return response()->json([
                 'message' => 'Your account is suspended.',
                 'suspended' => true,
