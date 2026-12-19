@@ -102,7 +102,7 @@ export default function InstructorCoursesPage() {
                   <div className="in-course-body">
                     <p className="ad-eyebrow">{course.category?.name || 'No category'} · {levelNames[course.level] || course.level}</p>
                     <h2><Link to={`/instructor/courses/${course.id}`}>{course.title}</Link></h2>
-                    {course.description && <p className="in-course-text">{course.description}</p>}
+                    <p className="in-course-text">{course.description || ''}</p>
                     <p className="ad-muted">
                       {count(course.enrollments_count)} {course.enrollments_count === 1 ? 'student' : 'students'} · {priceLabel(course.price)}
                     </p>

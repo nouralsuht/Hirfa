@@ -133,22 +133,30 @@
 
 .in-course-body {
   display: grid;
+  grid-template-rows: auto 52px 44px auto auto;
   gap: 8px;
   justify-items: start;
+  min-width: 0;
   padding: 20px;
 }
 
 .admin .in-course-body h2 {
+  display: -webkit-box;
+  overflow: hidden;
   font-family: inherit;
   font-size: 18px;
   font-weight: 600;
   line-height: 26px;
   text-transform: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .in-course-text {
   display: -webkit-box;
   overflow: hidden;
+  width: 100%;
+  min-width: 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 22px;
