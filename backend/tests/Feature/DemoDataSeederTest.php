@@ -9,6 +9,7 @@ use App\Models\Submission;
 use App\Models\User;
 use Database\Seeders\DemoDataSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -75,6 +76,12 @@ class DemoDataSeederTest extends TestCase
             $this->assertDatabaseCount($table, $count);
         }
 
+        User::query()->where('email', 'demo.student01@example.test')->update(['name' => 'ليان أحمد']);
+        $category->update(['description' => 'تعلّم أساسيات قطعة كروشيه صغيرة من خلال دروس وتطبيقات عملية.']);
+        $course->materials()->where('name', 'Cotton yarn')->update(['name' => 'خيط قطني']);
+        $course->quizzes()->firstOrFail()->update(['title' => 'مراجعة الأساسيات (تجريبي)']);
+        $course->projects()->firstOrFail()->update(['title' => 'مشروع: قطعة كروشيه صغيرة (تجريبي)']);
+
         $this->seed(DemoDataSeeder::class);
         foreach ($counts as $table => $count) {
             $this->assertDatabaseCount($table, $count);
@@ -84,5 +91,21 @@ class DemoDataSeederTest extends TestCase
         $this->assertDatabaseCount('reviews', 1);
         $this->assertDatabaseCount('instructor_documents', 9);
         $this->assertSame($originalCourse, $course->fresh()->getAttributes());
+        $this->assertSame('Layan Ahmad', User::query()->where('email', 'demo.student01@example.test')->value('name'));
+        $this->assertStringStartsWith('Learn the basics', $category->fresh()->description);
+        $this->assertSame(1, $course->materials()->where('name', 'Cotton yarn')->count());
+        $this->assertSame(1, $course->quizzes()->where('title', 'Fundamentals Review (Demo)')->count());
+        $this->assertSame(1, $course->projects()->where('title', 'Project: Small crochet piece (Demo)')->count());
+        foreach ([
+            'users', 'instructor_profiles', 'categories', 'materials', 'quizzes',
+            'questions', 'question_options', 'quiz_answers', 'projects',
+            'submissions', 'reviews',
+        ] as $table) {
+            $this->assertDoesNotMatchRegularExpression(
+                '/\p{Arabic}/u',
+                json_encode(DB::table($table)->get(), JSON_UNESCAPED_UNICODE),
+                "Arabic demo text remains in {$table}.",
+            );
+        }
     }
 }
