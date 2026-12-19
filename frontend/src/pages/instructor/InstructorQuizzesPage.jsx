@@ -5,37 +5,26 @@ import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, StatCard, Tabs } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
-import { usePages } from '../../features/admin/usePages'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useInstructorListParams } from '../../features/instructor/useInstructorListParams'
 import { number } from '../../features/learning/format'
 
 // Every quiz of the instructor, across all courses. A quiz opens in the quiz editor.
 export default function InstructorQuizzesPage() {
   const location = useLocation()
-  const list = useLoad('quizzes', instructorService.quizzes)
-  const [status, setStatus] = useState('')
-  const [search, setSearch] = useState('')
-  const [courseId, setCourseId] = useState('')
+  const filters = useInstructorListParams()
+  const list = useLoad(`quizzes-${filters.params}`, () => instructorService.quizList(Object.fromEntries(filters.params)))
   const [notice, setNotice] = useState(location.state?.notice || null)
 
-  const quizzes = list.data || []
+  const response = list.loading ? null : list.data
+  const quizzes = response?.items.data || []
+  const summary = response?.summary
+  const courses = response?.courses || []
+  const status = filters.get('status')
+  const search = filters.get('search')
+  const courseId = filters.get('course_id')
   // How many quiz attempts have written answers that wait for a grade.
   const waiting = useOutletContext()?.data?.stats.quizzes_to_grade || 0
-  const of = (wanted) => quizzes.filter((quiz) => quiz.status === wanted).length
-
-  // The courses that have a quiz, for the course filter.
-  const courses = [...new Map(quizzes.map((quiz) => [quiz.course.id, quiz.course])).values()]
-
-  const attempts = quizzes.reduce((sum, quiz) => sum + quiz.attempts_count, 0)
-  const passed = quizzes.reduce((sum, quiz) => sum + quiz.passed_count, 0)
-
-  const shown = quizzes
-    .filter((quiz) => !status || quiz.status === status)
-    .filter((quiz) => !courseId || String(quiz.course.id) === courseId)
-    .filter((quiz) => [quiz.title, quiz.course.title]
-      .some((value) => value.toLowerCase().includes(search.trim().toLowerCase())))
-
-  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${courseId}`, 9)
 
   return (
     <div className="ad-page">
@@ -56,42 +45,45 @@ export default function InstructorQuizzesPage() {
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 
-      {!list.data ? (
+      {!response ? (
         <ListState loading={list.loading} error={list.error} onRetry={list.reload} />
       ) : (
         <>
           <section className="ad-stats is-four" aria-label="Quiz numbers">
-            <StatCard label="Total Quizzes" icon="grading" value={count(quizzes.length)} note={`${count(quizzes.reduce((sum, quiz) => sum + quiz.questions_count, 0))} total questions`} />
-            <StatCard label="Published" icon="check" value={count(of('published'))} note="Students can take them" />
-            <StatCard label="Drafts" icon="edit" value={count(of('draft'))} note="Not visible to students" />
-            <StatCard label="Avg Pass Rate" icon="chart" value={attempts ? `${Math.round((passed / attempts) * 100)}%` : '—'} note={`${count(attempts)} graded ${attempts === 1 ? 'attempt' : 'attempts'}`} />
+            <StatCard label="Total Quizzes" icon="grading" value={count(summary.total)} note={`${count(summary.questions)} total questions`} />
+            <StatCard label="Published" icon="check" value={count(summary.published)} note="Students can take them" />
+            <StatCard label="Drafts" icon="edit" value={count(summary.draft)} note="Not visible to students" />
+            <StatCard label="Avg Pass Rate" icon="chart" value={summary.attempts ? `${Math.round((summary.passed / summary.attempts) * 100)}%` : '—'} note={`${count(summary.attempts)} graded ${summary.attempts === 1 ? 'attempt' : 'attempts'}`} />
           </section>
 
           <div className="in-filter-panel">
             <Tabs
               label="Quiz status"
               value={status}
-              onChange={setStatus}
+              onChange={(value) => filters.set('status', value)}
               tabs={[
-                { value: '', label: 'All', count: quizzes.length },
-                { value: 'published', label: 'Published', count: of('published') },
-                { value: 'draft', label: 'Draft', count: of('draft') },
-                ...(of('archived') ? [{ value: 'archived', label: 'Archived', count: of('archived') }] : []),
+                { value: '', label: 'All', count: summary.total },
+                { value: 'published', label: 'Published', count: summary.published },
+                { value: 'draft', label: 'Draft', count: summary.draft },
+                ...(summary.archived ? [{ value: 'archived', label: 'Archived', count: summary.archived }] : []),
               ]}
             />
             <InstructorFilters
               label="Quiz filters"
               search={search}
-              onSearch={setSearch}
+              onSearch={(value) => filters.set('search', value)}
               placeholder="Search quizzes…"
-              shown={shown.length}
-              total={quizzes.length}
+              shown={response.items.total}
+              total={summary.total}
               noun="quizzes"
-              onClear={() => { setStatus(''); setSearch(''); setCourseId('') }}
+              onClear={filters.clear}
+              debounce
+              perPage={filters.get('per_page', '10')}
+              onPerPageChange={(value) => filters.set('per_page', value)}
             >
               <label className="ad-select">
                 <span className="visually-hidden">Course</span>
-                <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+                <select value={courseId} onChange={(event) => filters.set('course_id', event.target.value)}>
                   <option value="">Course: All courses</option>
                   {courses.map((course) => (
                     <option key={course.id} value={course.id}>{course.title}</option>
@@ -101,14 +93,14 @@ export default function InstructorQuizzesPage() {
             </InstructorFilters>
           </div>
 
-          {shown.length === 0 ? (
+          {response.items.total === 0 ? (
             <div className="ad-card">
-              <ListState empty={quizzes.length === 0 ? 'You have no quizzes yet. Add your first quiz to a course.' : 'No quizzes match these filters.'} />
+              <ListState empty={summary.total === 0 ? 'You have no quizzes yet. Add your first quiz to a course.' : 'No quizzes match these filters.'} />
             </div>
           ) : (
             <>
             <section className="in-courses">
-              {visible.map((quiz) => (
+              {quizzes.map((quiz) => (
                 <article key={quiz.id} className="ad-card in-quiz-card">
                   <p className="in-detail-tags">
                     <span className="ad-chip">
@@ -132,7 +124,7 @@ export default function InstructorQuizzesPage() {
                 </article>
               ))}
             </section>
-            <div className="ad-card in-pager"><Pager list={pages} noun="quizzes" onChange={setPage} /></div>
+            <div className="ad-card in-pager"><Pager list={response.items} noun="quizzes" onChange={(page) => filters.set('page', page)} /></div>
             </>
           )}
         </>

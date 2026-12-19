@@ -59,6 +59,37 @@ class InstructorFlowTest extends TestCase
             ->assertUnprocessable();
     }
 
+    public function test_instructor_student_list_is_paginated_and_scoped_to_owned_courses(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Crafts', 'slug' => 'crafts']);
+        $courseData = [
+            'category_id' => $category->id, 'description' => 'Learn a craft.',
+            'level' => 'beginner', 'price' => 0,
+        ];
+        $courseId = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Acrylic'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $otherCourseId = $this->actingAs($other)->postJson('/api/instructor/courses', ['title' => 'Private'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $student = User::factory()->create(['role' => 'student', 'name' => 'Mariam Paints']);
+        $privateStudent = User::factory()->create(['role' => 'student', 'name' => 'Private Student']);
+        Course::findOrFail($courseId)->enrollments()->create([
+            'student_id' => $student->id, 'status' => 'active', 'enrolled_at' => now(),
+        ]);
+        Course::findOrFail($otherCourseId)->enrollments()->create([
+            'student_id' => $privateStudent->id, 'status' => 'active', 'enrolled_at' => now(),
+        ]);
+
+        $this->actingAs($instructor)->getJson('/api/instructor/students?search=Mariam&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)
+            ->assertJsonPath('items.data.0.student.id', $student->id)
+            ->assertJsonPath('summary.people', 1);
+        $this->actingAs($instructor)->getJson('/api/instructor/students?course_id='.$otherCourseId)
+            ->assertOk()->assertJsonPath('items.total', 0);
+        $this->actingAs($instructor)->getJson('/api/instructor/students?per_page=500')->assertUnprocessable();
+    }
+
     public function test_instructor_reorders_lessons_without_losing_or_changing_them(): void
     {
         $instructor = $this->approvedInstructor();

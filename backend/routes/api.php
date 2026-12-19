@@ -133,6 +133,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::delete('/projects/{project}', [Instructor\ProjectController::class, 'destroy']);
 
             // Students of a course
+            Route::get('/students', [Instructor\StudentController::class, 'all']);
             Route::get('/courses/{course}/students', [Instructor\StudentController::class, 'index']);
             Route::get('/courses/{course}/students/{student}', [Instructor\StudentController::class, 'show']);
 

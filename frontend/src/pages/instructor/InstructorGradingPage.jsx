@@ -138,7 +138,7 @@ export default function InstructorGradingPage() {
                               <Link to={`/instructor/grading/quiz-attempts/${row.pending_attempt.id}`} className={`pill-button is-small${row.pending_submission ? ' is-outline' : ''}`}>Grade quiz</Link>
                             )}
                             {row.status !== 'needs_grading' && (
-                              <Link to={`/instructor/students?course=${row.course.id}`} className="pill-button is-outline is-small">View</Link>
+                              <Link to={`/instructor/students?course_id=${row.course.id}`} className="pill-button is-outline is-small">View</Link>
                             )}
                           </div>
                         </td>

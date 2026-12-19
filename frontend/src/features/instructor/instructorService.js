@@ -18,11 +18,13 @@ export const instructorService = {
 
   // ----- course builder -----
   courses: () => get('/api/instructor/courses'),
+  courseList: (params) => get('/api/instructor/courses', { ...params, paginated: 1 }),
   course: (id) => get(`/api/instructor/courses/${id}`), // with sections, lessons, materials, quizzes, projects
   createCourse: (details) => post('/api/instructor/courses', details),
   updateCourse: (id, details) => put(`/api/instructor/courses/${id}`, details),
   courseStats: (id) => get(`/api/instructor/courses/${id}/stats`), // numbers and reviews of one course
   courseStudents: (id) => get(`/api/instructor/courses/${id}/students`),
+  studentList: (params) => get('/api/instructor/students', params),
   // one student in a course: progress, quiz attempts and project stages
   courseStudent: (courseId, studentId) => get(`/api/instructor/courses/${courseId}/students/${studentId}`),
   courseSubmissions: (id) => get('/api/instructor/submissions', { course_id: id }), // waiting for review
@@ -49,6 +51,7 @@ export const instructorService = {
   deleteMaterial: (id) => remove(`/api/instructor/materials/${id}`),
 
   quizzes: () => get('/api/instructor/quizzes'), // of every course, with attempt numbers
+  quizList: (params) => get('/api/instructor/quizzes', { ...params, paginated: 1 }),
   quiz: (id) => get(`/api/instructor/quizzes/${id}`), // with its course and questions
   createQuiz: (courseId, details) => post(`/api/instructor/courses/${courseId}/quizzes`, details),
   updateQuiz: (id, details) => put(`/api/instructor/quizzes/${id}`, details),
@@ -61,6 +64,7 @@ export const instructorService = {
   // the AI writes a draft quiz: { topics, question_count, difficulty, question_types }
   generateQuiz: (courseId, details) => post(`/api/instructor/courses/${courseId}/quizzes/generate`, details),
   projects: () => get('/api/instructor/projects'), // of all courses, with submissions_count and waiting_count
+  projectList: (params) => get('/api/instructor/projects', { ...params, paginated: 1 }),
   project: (id) => get(`/api/instructor/projects/${id}`),
   createProject: (courseId, details) => post(`/api/instructor/courses/${courseId}/projects`, details),
   updateProject: (id, details) => put(`/api/instructor/projects/${id}`, details),

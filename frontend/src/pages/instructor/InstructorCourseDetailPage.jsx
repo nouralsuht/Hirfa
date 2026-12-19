@@ -225,7 +225,7 @@ export default function InstructorCourseDetailPage() {
           <section className="ad-card">
             <div className="ad-card-head">
               <h2>Students</h2>
-              <Link to={`/instructor/students?course=${course.id}`} className="ad-link">View all ({count(students.length)})</Link>
+              <Link to={`/instructor/students?course_id=${course.id}`} className="ad-link">View all ({count(students.length)})</Link>
             </div>
 
             {pending > 0 && (
