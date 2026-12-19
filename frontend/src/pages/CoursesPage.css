@@ -72,16 +72,16 @@
   padding-top: 16px;
 }
 
-/* the footer slides over the fixed filters at the end of the page */
-.site-footer {
-  position: relative;
-  z-index: 2;
+/* The column of the filters is as tall as the course list, so the filters can
+   stay in view inside it. */
+.filters-slot {
+  align-self: stretch;
 }
 
-/* filters: fixed to the window under the top bar; they do not move when the
-   page scrolls. No "left" is set, so they keep the place of their column. */
+/* filters: they stay under the top bar while the page scrolls, and stop at the
+   end of the course list, so the footer never covers them. */
 .filters {
-  position: fixed;
+  position: sticky;
   top: 104px;
   z-index: 1;
   width: 264px;
@@ -190,7 +190,7 @@
 
 /* the button that stands in for the closed sidebar */
 .filters-open {
-  position: fixed;
+  position: sticky;
   top: 104px;
   z-index: 1;
   display: grid;
@@ -307,9 +307,9 @@
 
 .site .empty-state h3 {
   font-family: var(--headline);
-  font-size: 30px;
+  font-size: 24px;
   font-weight: 600;
-  line-height: 34px;
+  line-height: 30px;
   text-transform: uppercase;
 }
 

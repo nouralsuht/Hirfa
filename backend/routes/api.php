@@ -9,6 +9,7 @@ use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\Admin;
 use App\Http\Controllers\Instructor;
 use App\Http\Controllers\Student\CertificateController;
+use App\Http\Controllers\Student\CoachController;
 use App\Http\Controllers\Student\EnrollmentController;
 use App\Http\Controllers\Student\LearningController;
 use App\Http\Controllers\Student\PaymentController;
@@ -113,6 +114,10 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
 
             // Quizzes and questions
             Route::post('/courses/{course}/quizzes', [Instructor\QuizController::class, 'store']);
+            // The AI writes a draft quiz about the topics the instructor gives
+            Route::post('/courses/{course}/quizzes/generate', [Instructor\QuizGeneratorController::class, 'store']);
+            Route::get('/quizzes', [Instructor\QuizController::class, 'index']);
+            Route::get('/quizzes/{quiz}', [Instructor\QuizController::class, 'show']);
             Route::put('/quizzes/{quiz}', [Instructor\QuizController::class, 'update']);
             Route::delete('/quizzes/{quiz}', [Instructor\QuizController::class, 'destroy']);
             Route::post('/quizzes/{quiz}/questions', [Instructor\QuestionController::class, 'store']);
@@ -120,6 +125,8 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::delete('/questions/{question}', [Instructor\QuestionController::class, 'destroy']);
 
             // Projects
+            Route::get('/projects', [Instructor\ProjectController::class, 'index']);
+            Route::get('/projects/{project}', [Instructor\ProjectController::class, 'show']);
             Route::post('/courses/{course}/projects', [Instructor\ProjectController::class, 'store']);
             Route::put('/projects/{project}', [Instructor\ProjectController::class, 'update']);
             Route::delete('/projects/{project}', [Instructor\ProjectController::class, 'destroy']);
@@ -129,6 +136,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::get('/courses/{course}/students/{student}', [Instructor\StudentController::class, 'show']);
 
             // Review project submissions
+            Route::get('/gradebook', [Instructor\GradebookController::class, 'index']);
             Route::get('/submissions', [Instructor\SubmissionController::class, 'index']);
             Route::get('/submissions/{submission}', [Instructor\SubmissionController::class, 'show']);
             Route::post('/submissions/{submission}/review', [Instructor\SubmissionController::class, 'review']);
@@ -150,15 +158,18 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
         Route::get('/courses', [EnrollmentController::class, 'index']);
         Route::post('/courses/{course}/enroll', [EnrollmentController::class, 'store']);
 
-        // Paid courses: checkout, then payment confirmation
-        Route::post('/courses/{course}/checkout', [PaymentController::class, 'checkout']);
-        Route::post('/payments/{payment}/confirm', [PaymentController::class, 'confirm']);
+        // Paid courses: a Stripe payment page for the cart, then its confirmation
+        Route::post('/checkout', [PaymentController::class, 'checkout']);
+        Route::post('/checkout/confirm', [PaymentController::class, 'confirm']);
 
         // Course player: lessons and progress
         Route::get('/courses/{course}/learn', [LearningController::class, 'show']);
         Route::get('/lessons/{lesson}', [LearningController::class, 'lesson']);
         Route::put('/lessons/{lesson}/progress', [LearningController::class, 'saveProgress']);
         Route::post('/lessons/{lesson}/complete', [LearningController::class, 'complete']);
+
+        // Craft Coach: the AI helper of a lesson
+        Route::post('/courses/{course}/chat', [CoachController::class, 'chat']);
 
         // Quizzes
         Route::get('/courses/{course}/quizzes', [QuizController::class, 'index']);

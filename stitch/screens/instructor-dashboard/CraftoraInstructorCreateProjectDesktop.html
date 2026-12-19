@@ -1,0 +1,751 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Create Project</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .rich-editor h3 { font-weight: 700; font-size: 1rem; margin-top: 0.5rem; margin-bottom: 0.25rem; color: #211B17; }
+    .rich-editor ul { list-style: disc; padding-left: 1.25rem; margin: 0.25rem 0; }
+    .rich-editor ol { list-style: decimal; padding-left: 1.25rem; margin: 0.25rem 0; }
+    .rich-editor a { color: #A66032; text-decoration: underline; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Instructor Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Instructor sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Instructor Studio</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Instructor sections">
+        <a href="CraftoraInstructorDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="CraftoraInstructorCoursesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">collections_bookmark</span>
+          <span>My Courses</span>
+        </a>
+        <a href="CraftoraInstructorQuizzesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span>Quizzes</span>
+        </a>
+        <a href="CraftoraInstructorProjectsDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md bg-primary text-on-primary transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handyman</span>
+          <span>Projects</span>
+        </a>
+        <a href="../instructor-students/CraftoraInstructorStudentsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Students</span>
+        </a>
+        <a href="../insights/CraftoraInsightsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Insights</span>
+        </a>
+        <a href="../reviews/CraftoraReviewsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+          <span>Reviews</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Elena Rostova</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Master Ceramicist</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar with Breadcrumb + Cancel / Create project -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+          <a href="CraftoraInstructorProjectsDesktop.html" class="font-semibold text-on-surface-muted hover:text-primary-hover transition-colors">Projects</a>
+          <span class="text-on-surface-muted" aria-hidden="true">›</span>
+          <span class="font-semibold text-on-surface">New project</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button type="button" id="cancel-btn" class="px-5 min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface transition-colors">
+            Cancel
+          </button>
+          <button type="button" id="create-project-btn" class="inline-flex items-center justify-center gap-2 px-6 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors">
+            <span id="create-btn-spinner" hidden class="w-4 h-4 border-2 border-on-primary/40 border-t-on-primary rounded-full animate-spin" aria-hidden="true"></span>
+            <span id="create-btn-label">Create project</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Success Toast -->
+    <div id="success-toast" hidden role="status" class="fixed bottom-6 right-6 z-50 rounded-lg bg-secondary text-on-secondary px-5 py-3.5 shadow-lg border border-primary/40 flex items-center gap-3">
+      <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+      <span class="text-body-sm font-semibold">Project created</span>
+      <a href="CraftoraInstructorProjectsDesktop.html" class="text-label-sm font-semibold underline ml-2">View list</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-8 py-7 space-y-6">
+
+      <!-- Page Heading + Quick State Demo Controls -->
+      <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+            Create Project
+          </h1>
+          <p class="text-body-md text-on-surface-muted mt-1">
+            Attach a sequential, stage-based hands-on craft assignment to one of your courses.
+          </p>
+        </div>
+
+        <!-- Demo state helpers for testing empty / filled / validation -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="demo-fill-btn" class="px-3.5 min-h-9 rounded-full border border-outline-subtle bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface transition-colors">
+            Load example
+          </button>
+          <button type="button" id="demo-clear-btn" class="px-3.5 min-h-9 rounded-full border border-outline-subtle bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface transition-colors">
+            Empty form
+          </button>
+        </div>
+      </section>
+
+      <!-- Two-Column Form (65% Left / Sticky Preview Right) -->
+      <form id="create-project-form" novalidate class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column (8/12 ~ 65%) -->
+        <div class="lg:col-span-8 space-y-gutter-lg">
+
+          <!-- 1-4: Course, Title, Description, Instructions -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-5">
+            <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface pb-3 border-b border-outline-subtle">
+              Project Basics
+            </h2>
+
+            <!-- 1. Course (course_id, required) -->
+            <div class="space-y-1.5">
+              <label for="course_id" class="block text-label-sm font-semibold text-on-surface">
+                Course <span class="text-error">*</span>
+              </label>
+              <select id="course_id" name="course_id" required class="w-full min-h-11 px-3.5 rounded-md bg-surface border border-outline-subtle text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                <option value>Select one of your courses...</option>
+                <option value="1" selected>Handmade Ceramic Mugs</option>
+                <option value="2">Wheel-Throwing Fundamentals</option>
+                <option value="3">Stoneware Bowls &amp; Plates</option>
+                <option value="4">Botanical Glaze Chemistry</option>
+              </select>
+              <p id="err-course_id" hidden class="text-label-sm font-semibold text-error">Please select a course.</p>
+            </div>
+
+            <!-- 2. Project title (title, required, max 255 chars) -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="title" class="block text-label-sm font-semibold text-on-surface">
+                  Project title <span class="text-error">*</span>
+                </label>
+                <span id="title-counter" class="text-label-sm text-on-surface-muted tabular-nums">27 / 255</span>
+              </div>
+              <input id="title" name="title" type="text" maxlength="255" required value="Pulled-Handle Stoneware Mug" placeholder="e.g. Pulled-Handle Stoneware Mug" class="w-full min-h-11 px-3.5 rounded-md bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+              <p id="err-title" hidden class="text-label-sm font-semibold text-error">Project title is required.</p>
+            </div>
+
+            <!-- 3. Short description (description) -->
+            <div class="space-y-1.5">
+              <label for="description" class="block text-label-sm font-semibold text-on-surface">
+                Short description
+              </label>
+              <textarea id="description" name="description" rows="2" placeholder="Briefly summarize what students will make..." class="w-full p-3.5 rounded-md bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">Throw a 12 oz stoneware mug, pull an ergonomic handle, and glaze it for kiln firing across 3 sequential stages.</textarea>
+            </div>
+
+            <!-- 4. Instructions (rich text editor -> instructions) -->
+            <div class="space-y-1.5">
+              <label for="instructions-editor" class="block text-label-sm font-semibold text-on-surface">
+                Instructions
+              </label>
+              <div class="rounded-md border border-outline-subtle bg-surface overflow-hidden focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30">
+                <!-- Rich Text Toolbar -->
+                <div class="px-2.5 py-2 border-b border-outline-subtle bg-surface-muted/40 flex flex-wrap items-center gap-1" role="toolbar" aria-label="Formatting options">
+                  <button type="button" data-cmd="bold" aria-label="Bold" class="rte-btn w-8 h-8 rounded hover:bg-surface-muted flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_bold</span>
+                  </button>
+                  <button type="button" data-cmd="formatBlock" data-val="H3" aria-label="Heading" class="rte-btn px-2 h-8 rounded hover:bg-surface-muted flex items-center justify-center text-label-sm font-bold text-on-surface">
+                    H3
+                  </button>
+                  <button type="button" data-cmd="insertUnorderedList" aria-label="Bullet list" class="rte-btn w-8 h-8 rounded hover:bg-surface-muted flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_bulleted</span>
+                  </button>
+                  <button type="button" data-cmd="insertOrderedList" aria-label="Numbered list" class="rte-btn w-8 h-8 rounded hover:bg-surface-muted flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_numbered</span>
+                  </button>
+                  <button type="button" id="rte-link-btn" aria-label="Insert link" class="w-8 h-8 rounded hover:bg-surface-muted flex items-center justify-center text-on-surface">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+                  </button>
+                </div>
+                <!-- ContentEditable Body -->
+                <div id="instructions-editor" contenteditable="true" class="rich-editor min-h-[160px] p-3.5 text-body-sm text-on-surface focus:outline-none">
+                  <h3>Stage 1: Shape the base</h3>
+                  <ul><li>Center 450g of stoneware clay and pull an even cylinder wall.</li></ul>
+                  <h3>Stage 2: Pull and attach the handle</h3>
+                  <ul><li>Pull a tapered strap handle and join at the leather-hard stage with slip.</li></ul>
+                  <h3>Stage 3: Trim and glaze</h3>
+                  <ul><li>Trim the foot ring, bisque fire, and dip in food-safe stoneware glaze.</li></ul>
+                </div>
+              </div>
+              <p class="text-label-sm text-on-surface-muted">
+                Explain what students should do in each stage. Tip: use a heading per stage, e.g. &#39;Stage 1: Shape the base&#39;.
+              </p>
+            </div>
+          </section>
+
+          <!-- 5. Example Image Upload (example_image) -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Example Image</h2>
+                <p class="text-body-sm text-on-surface-muted">Show the expected final result so students know what to aim for</p>
+              </div>
+              <button type="button" id="simulate-upload-err-btn" class="text-label-sm font-semibold text-on-surface-muted hover:text-error transition-colors">
+                Test upload error
+              </button>
+            </div>
+
+            <!-- Dropzone (shown when no image) -->
+            <div id="image-dropzone" hidden class="rounded-md border-2 border-dashed border-outline bg-surface p-8 text-center space-y-3 cursor-pointer hover:bg-surface-muted/40 transition-colors">
+              <span class="material-symbols-outlined text-[32px] text-primary-hover" aria-hidden="true">cloud_upload</span>
+              <div>
+                <p class="text-body-sm font-semibold text-on-surface">Drag and drop your example photo here</p>
+                <p class="text-label-sm text-on-surface-muted">PNG, JPG up to 5 MB</p>
+              </div>
+              <label class="inline-flex items-center justify-center px-5 min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface cursor-pointer transition-colors">
+                <span>Browse file</span>
+                <input id="example_image_input" type="file" accept="image/*" class="sr-only">
+              </label>
+            </div>
+
+            <!-- Upload Progress -->
+            <div id="image-progress" hidden class="p-4 rounded-md bg-surface border border-outline-subtle space-y-2">
+              <div class="flex items-center justify-between text-label-sm font-semibold text-on-surface">
+                <span>Uploading example_mug.jpg...</span>
+                <span id="upload-pct" class="tabular-nums">65%</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+                <div id="upload-bar" class="h-full bg-primary transition-all" style="width: 65%"></div>
+              </div>
+            </div>
+
+            <!-- Upload Error -->
+            <div id="image-error" hidden class="p-3.5 rounded-md bg-error/10 border border-error/30 flex items-center justify-between gap-3">
+              <p class="text-body-sm font-semibold text-error">Upload failed: File exceeds the 5 MB limit. Please choose a smaller image.</p>
+              <button type="button" id="dismiss-img-err" class="text-label-sm font-semibold text-error underline shrink-0">Dismiss</button>
+            </div>
+
+            <!-- Image Preview -->
+            <div id="image-preview-wrap" class="rounded-md border border-outline-subtle bg-surface p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <img id="example-image-preview" src="../../images/course_ceramic_mugs.jpg" alt="Example project result" class="w-28 h-20 rounded-sm object-cover border border-outline-subtle shrink-0">
+                <div class="min-w-0">
+                  <p id="example-image-name" class="text-body-sm font-semibold text-on-surface truncate">course_ceramic_mugs.jpg</p>
+                  <p class="text-label-sm text-on-surface-muted">Expected final result preview</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <label class="px-4 min-h-9 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface inline-flex items-center cursor-pointer transition-colors">
+                  <span>Replace</span>
+                  <input id="replace_image_input" type="file" accept="image/*" class="sr-only">
+                </label>
+                <button type="button" id="remove-image-btn" class="px-4 min-h-9 rounded-full border border-error/40 text-error hover:bg-error/10 text-label-sm font-semibold transition-colors">
+                  Remove
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 6-9: Stages, Grades, Required Toggle -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-6">
+            <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface pb-3 border-b border-outline-subtle">
+              Stages &amp; Grading
+            </h2>
+
+            <!-- 6. Number of stages (total_stages, stepper 1..10, default 3) -->
+            <div class="space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <label for="total_stages" class="block text-label-sm font-semibold text-on-surface">Number of stages</label>
+                  <p class="text-label-sm text-on-surface-muted">Sequential stages from 1 to 10</p>
+                </div>
+                <div class="inline-flex items-center rounded-full border border-outline bg-surface overflow-hidden">
+                  <button type="button" id="stages-dec" aria-label="Decrease stages" class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors font-bold text-lg">−</button>
+                  <input id="total_stages" name="total_stages" type="number" min="1" max="10" value="3" class="w-14 text-center bg-transparent border-0 text-body-md font-bold text-on-surface tabular-nums focus:ring-0">
+                  <button type="button" id="stages-inc" aria-label="Increase stages" class="w-10 h-10 flex items-center justify-center text-on-surface hover:bg-surface-muted transition-colors font-bold text-lg">+</button>
+                </div>
+              </div>
+              <p id="err-total_stages" hidden class="text-label-sm font-semibold text-error">Stages must be between 1 and 10.</p>
+
+              <!-- Read-only horizontal numbered stages preview -->
+              <div class="p-4 rounded-md bg-surface border border-outline-subtle space-y-2.5">
+                <div id="stages-stepper-preview" class="flex flex-wrap items-center gap-2" aria-label="Sequential stages preview"></div>
+                <p class="text-label-sm text-on-surface-muted">Students will submit their work once per stage</p>
+              </div>
+            </div>
+
+            <!-- 7 & 8. Max grade & Passing grade -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-outline-subtle">
+              <div class="space-y-1.5">
+                <label for="max_grade" class="block text-label-sm font-semibold text-on-surface">Max grade</label>
+                <input id="max_grade" name="max_grade" type="number" min="1" value="100" class="w-full min-h-11 px-3.5 rounded-md bg-surface border border-outline-subtle text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+              </div>
+              <div class="space-y-1.5">
+                <label for="passing_grade" class="block text-label-sm font-semibold text-on-surface">Passing grade</label>
+                <input id="passing_grade" name="passing_grade" type="number" min="0" value="70" class="w-full min-h-11 px-3.5 rounded-md bg-surface border border-outline-subtle text-body-sm text-on-surface tabular-nums focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                <p id="err-passing_grade" hidden class="text-label-sm font-semibold text-error">Passing grade cannot exceed max grade.</p>
+              </div>
+            </div>
+
+            <!-- Pass threshold scale bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-label-sm text-on-surface-muted tabular-nums">
+                <span>0</span>
+                <span id="threshold-label" class="font-semibold text-primary-hover">Pass threshold: 70 / 100 (70%)</span>
+                <span id="max-scale-label">100</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div id="threshold-bar" class="h-full bg-primary rounded-full transition-all" style="width: 70%"></div>
+              </div>
+            </div>
+
+            <!-- 9. Required to complete the course toggle (is_required) -->
+            <label class="p-4 rounded-md bg-surface border border-outline-subtle flex items-center justify-between gap-4 cursor-pointer">
+              <div>
+                <span class="text-body-sm font-semibold text-on-surface block">Required to complete the course</span>
+                <span class="text-label-sm text-on-surface-muted">Students must pass this project to earn the certificate</span>
+              </div>
+              <input id="is_required" name="is_required" type="checkbox" checked class="w-5 h-5 rounded border-outline text-primary focus:ring-primary shrink-0">
+            </label>
+          </section>
+
+        </div>
+
+        <!-- Right Sticky Column (4/12): Student Preview -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 space-y-4">
+          <div class="bg-surface-card border border-outline-subtle rounded-lg overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-outline-subtle bg-surface-muted/40 flex items-center justify-between gap-2">
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface">Student preview</span>
+              <span id="preview-required-badge" class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Required</span>
+            </div>
+
+            <div id="preview-img-container" class="w-full h-44 bg-surface-muted flex items-center justify-center border-b border-outline-subtle overflow-hidden">
+              <img id="preview-card-img" src="../../images/course_ceramic_mugs.jpg" alt="Student preview" class="w-full h-full object-cover">
+              <div id="preview-img-placeholder" hidden class="text-center text-on-surface-muted space-y-1 p-4">
+                <span class="material-symbols-outlined text-[28px]" aria-hidden="true">image</span>
+                <p class="text-label-sm">Example image preview</p>
+              </div>
+            </div>
+
+            <div class="p-5 space-y-4">
+              <div class="space-y-1.5">
+                <p id="preview-course-name" class="text-label-sm font-semibold text-primary-hover">Handmade Ceramic Mugs</p>
+                <h3 id="preview-title" class="font-title font-semibold text-title-lg text-on-surface">Pulled-Handle Stoneware Mug</h3>
+                <p id="preview-description" class="text-body-sm text-on-surface-muted">Throw a 12 oz stoneware mug, pull an ergonomic handle, and glaze it for kiln firing across 3 sequential stages.</p>
+              </div>
+
+              <!-- Stage stepper in preview -->
+              <div class="p-3.5 rounded-md bg-surface border border-outline-subtle space-y-2">
+                <div class="flex items-center justify-between text-label-sm font-semibold text-on-surface">
+                  <span id="preview-stage-label">Stage 1 of 3</span>
+                  <span class="text-on-surface-muted">Sequential</span>
+                </div>
+                <div id="preview-stage-dots" class="flex flex-wrap items-center gap-1.5"></div>
+              </div>
+
+              <div class="pt-3 border-t border-outline-subtle flex items-center justify-between text-body-sm">
+                <span class="text-on-surface-muted">Passing grade</span>
+                <span id="preview-grade" class="font-semibold text-on-surface tabular-nums">70 / 100</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </form>
+    </main>
+  </div>
+
+  <!-- Unsaved Changes Modal on Cancel -->
+  <div id="unsaved-modal" hidden class="fixed inset-0 z-50 bg-secondary/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="unsaved-modal-title">
+    <div class="bg-surface-card border border-outline-subtle rounded-lg max-w-md w-full p-6 space-y-4 shadow-xl">
+      <h2 id="unsaved-modal-title" class="font-headline font-bold text-headline-sm uppercase text-on-surface">Discard unsaved changes?</h2>
+      <p class="text-body-sm text-on-surface-muted">You have unsaved changes to this project. Leaving now will discard your edits.</p>
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button type="button" id="keep-editing-btn" class="px-5 min-h-10 rounded-full border border-outline bg-surface hover:bg-surface-muted text-label-sm font-semibold text-on-surface transition-colors">
+          Keep editing
+        </button>
+        <a id="discard-link" href="CraftoraInstructorProjectsDesktop.html" class="px-5 min-h-10 rounded-full bg-error text-on-primary text-label-sm font-semibold inline-flex items-center justify-center transition-colors">
+          Discard changes
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const courseEl = document.getElementById('course_id');
+    const titleEl = document.getElementById('title');
+    const titleCounter = document.getElementById('title-counter');
+    const descEl = document.getElementById('description');
+    const stagesEl = document.getElementById('total_stages');
+    const maxGradeEl = document.getElementById('max_grade');
+    const passingGradeEl = document.getElementById('passing_grade');
+    const requiredEl = document.getElementById('is_required');
+
+    const stagesStepperPreview = document.getElementById('stages-stepper-preview');
+    const previewStageDots = document.getElementById('preview-stage-dots');
+    const previewStageLabel = document.getElementById('preview-stage-label');
+    const previewTitle = document.getElementById('preview-title');
+    const previewDesc = document.getElementById('preview-description');
+    const previewCourse = document.getElementById('preview-course-name');
+    const previewGrade = document.getElementById('preview-grade');
+    const previewRequiredBadge = document.getElementById('preview-required-badge');
+    const thresholdLabel = document.getElementById('threshold-label');
+    const maxScaleLabel = document.getElementById('max-scale-label');
+    const thresholdBar = document.getElementById('threshold-bar');
+
+    let isDirty = false;
+
+    function renderStages() {
+      let count = parseInt(stagesEl.value, 10) || 1;
+      const errStages = document.getElementById('err-total_stages');
+      if (count < 1 || count > 10) {
+        errStages.hidden = false;
+      } else {
+        errStages.hidden = true;
+      }
+      const clamped = Math.max(1, Math.min(10, count));
+
+      stagesStepperPreview.innerHTML = '';
+      previewStageDots.innerHTML = '';
+
+      for (let i = 1; i <= clamped; i++) {
+        const pill = document.createElement('span');
+        pill.className = i === 1
+          ? 'w-8 h-8 rounded-full bg-primary text-on-primary text-label-sm font-bold inline-flex items-center justify-center tabular-nums'
+          : 'w-8 h-8 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold inline-flex items-center justify-center tabular-nums';
+        pill.textContent = i;
+        stagesStepperPreview.appendChild(pill);
+
+        if (i < clamped) {
+          const sep = document.createElement('span');
+          sep.className = 'text-on-surface-muted text-label-sm';
+          sep.textContent = '·';
+          stagesStepperPreview.appendChild(sep);
+        }
+
+        const dot = document.createElement('span');
+        dot.className = i === 1
+          ? 'w-6 h-6 rounded-full bg-primary text-on-primary text-label-sm font-bold inline-flex items-center justify-center tabular-nums'
+          : 'w-6 h-6 rounded-full bg-surface-muted text-on-surface-muted text-label-sm font-semibold inline-flex items-center justify-center tabular-nums';
+        dot.textContent = i;
+        previewStageDots.appendChild(dot);
+      }
+      previewStageLabel.textContent = `Stage 1 of ${clamped}`;
+    }
+
+    function updatePreview() {
+      titleCounter.textContent = `${titleEl.value.length} / 255`;
+      previewTitle.textContent = titleEl.value.trim() || 'Untitled project';
+      previewDesc.textContent = descEl.value.trim() || 'No short description provided yet.';
+      const selectedCourse = courseEl.options[courseEl.selectedIndex];
+      previewCourse.textContent = courseEl.value ? selectedCourse.text : 'No course selected';
+
+      const maxG = Math.max(1, parseInt(maxGradeEl.value, 10) || 100);
+      const passG = Math.max(0, parseInt(passingGradeEl.value, 10) || 0);
+      const errPass = document.getElementById('err-passing_grade');
+      errPass.hidden = passG <= maxG;
+
+      const pct = Math.min(100, Math.round((passG / maxG) * 100));
+      thresholdBar.style.width = `${pct}%`;
+      thresholdBar.className = passG > maxG ? 'h-full bg-error rounded-full transition-all' : 'h-full bg-primary rounded-full transition-all';
+      thresholdLabel.textContent = `Pass threshold: ${passG} / ${maxG} (${pct}%)`;
+      maxScaleLabel.textContent = maxG;
+      previewGrade.textContent = `${passG} / ${maxG}`;
+
+      if (requiredEl.checked) {
+        previewRequiredBadge.textContent = 'Required';
+        previewRequiredBadge.className = 'px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold';
+      } else {
+        previewRequiredBadge.textContent = 'Optional';
+        previewRequiredBadge.className = 'px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold';
+      }
+      renderStages();
+    }
+
+    [courseEl, titleEl, descEl, stagesEl, maxGradeEl, passingGradeEl, requiredEl].forEach((el) => {
+      el.addEventListener('input', () => { isDirty = true; updatePreview(); });
+      el.addEventListener('change', () => { isDirty = true; updatePreview(); });
+    });
+
+    document.getElementById('stages-dec').addEventListener('click', () => {
+      const val = Math.max(1, (parseInt(stagesEl.value, 10) || 3) - 1);
+      stagesEl.value = val;
+      isDirty = true;
+      updatePreview();
+    });
+
+    document.getElementById('stages-inc').addEventListener('click', () => {
+      const val = Math.min(10, (parseInt(stagesEl.value, 10) || 3) + 1);
+      stagesEl.value = val;
+      isDirty = true;
+      updatePreview();
+    });
+
+    // Rich text toolbar
+    document.querySelectorAll('.rte-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.execCommand(btn.dataset.cmd, false, btn.dataset.val || null);
+        isDirty = true;
+      });
+    });
+    document.getElementById('rte-link-btn').addEventListener('click', () => {
+      const url = prompt('Enter reference URL:', 'https://');
+      if (url) document.execCommand('createLink', false, url);
+    });
+
+    // Image upload states
+    const dropzone = document.getElementById('image-dropzone');
+    const previewWrap = document.getElementById('image-preview-wrap');
+    const imgProgress = document.getElementById('image-progress');
+    const imgError = document.getElementById('image-error');
+    const previewCardImg = document.getElementById('preview-card-img');
+    const previewImgPlaceholder = document.getElementById('preview-img-placeholder');
+
+    document.getElementById('remove-image-btn').addEventListener('click', () => {
+      previewWrap.hidden = true;
+      dropzone.hidden = false;
+      previewCardImg.hidden = true;
+      previewImgPlaceholder.hidden = false;
+      isDirty = true;
+    });
+
+    document.getElementById('simulate-upload-err-btn').addEventListener('click', () => {
+      imgError.hidden = false;
+    });
+    document.getElementById('dismiss-img-err').addEventListener('click', () => {
+      imgError.hidden = true;
+    });
+
+    function handleImageFile(input) {
+      if (!input.files || !input.files[0]) return;
+      const file = input.files[0];
+      imgError.hidden = true;
+      imgProgress.hidden = false;
+      setTimeout(() => {
+        imgProgress.hidden = true;
+        dropzone.hidden = true;
+        previewWrap.hidden = false;
+        document.getElementById('example-image-name').textContent = file.name;
+        const url = URL.createObjectURL(file);
+        document.getElementById('example-image-preview').src = url;
+        previewCardImg.src = url;
+        previewCardImg.hidden = false;
+        previewImgPlaceholder.hidden = true;
+        isDirty = true;
+      }, 450);
+    }
+    document.getElementById('example_image_input').addEventListener('change', (e) => handleImageFile(e.target));
+    document.getElementById('replace_image_input').addEventListener('change', (e) => handleImageFile(e.target));
+
+    // Demo fill / clear states
+    document.getElementById('demo-clear-btn').addEventListener('click', () => {
+      courseEl.value = '';
+      titleEl.value = '';
+      descEl.value = '';
+      stagesEl.value = 3;
+      maxGradeEl.value = 100;
+      passingGradeEl.value = 70;
+      requiredEl.checked = false;
+      previewWrap.hidden = true;
+      dropzone.hidden = false;
+      previewCardImg.hidden = true;
+      previewImgPlaceholder.hidden = false;
+      updatePreview();
+    });
+
+    document.getElementById('demo-fill-btn').addEventListener('click', () => {
+      courseEl.value = '1';
+      titleEl.value = 'Pulled-Handle Stoneware Mug';
+      descEl.value = 'Throw a 12 oz stoneware mug, pull an ergonomic handle, and glaze it for kiln firing across 3 sequential stages.';
+      stagesEl.value = 3;
+      maxGradeEl.value = 100;
+      passingGradeEl.value = 70;
+      requiredEl.checked = true;
+      previewWrap.hidden = false;
+      dropzone.hidden = true;
+      previewCardImg.hidden = false;
+      previewImgPlaceholder.hidden = true;
+      document.getElementById('err-course_id').hidden = true;
+      document.getElementById('err-title').hidden = true;
+      updatePreview();
+    });
+
+    // Validation & Submit
+    document.getElementById('create-project-btn').addEventListener('click', () => {
+      let valid = true;
+      if (!courseEl.value) { document.getElementById('err-course_id').hidden = false; valid = false; }
+      else { document.getElementById('err-course_id').hidden = true; }
+
+      if (!titleEl.value.trim()) { document.getElementById('err-title').hidden = false; valid = false; }
+      else { document.getElementById('err-title').hidden = true; }
+
+      const maxG = parseInt(maxGradeEl.value, 10) || 100;
+      const passG = parseInt(passingGradeEl.value, 10) || 0;
+      if (passG > maxG) { document.getElementById('err-passing_grade').hidden = false; valid = false; }
+
+      const st = parseInt(stagesEl.value, 10) || 0;
+      if (st < 1 || st > 10) { document.getElementById('err-total_stages').hidden = false; valid = false; }
+
+      if (!valid) return;
+
+      const spinner = document.getElementById('create-btn-spinner');
+      const label = document.getElementById('create-btn-label');
+      spinner.hidden = false;
+      label.textContent = 'Creating...';
+      setTimeout(() => {
+        spinner.hidden = true;
+        label.textContent = 'Create project';
+        isDirty = false;
+        const toast = document.getElementById('success-toast');
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 4000);
+      }, 600);
+    });
+
+    // Cancel modal
+    const unsavedModal = document.getElementById('unsaved-modal');
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+      if (isDirty) {
+        unsavedModal.hidden = false;
+      } else {
+        document.getElementById('discard-link').click();
+      }
+    });
+    document.getElementById('keep-editing-btn').addEventListener('click', () => {
+      unsavedModal.hidden = true;
+    });
+
+    updatePreview();
+  </script>
+
+
+</body></html>

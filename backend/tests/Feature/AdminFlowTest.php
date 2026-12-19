@@ -84,6 +84,25 @@ class AdminFlowTest extends TestCase
         $this->actingAs($student->fresh())->getJson('/api/student/courses')->assertForbidden();
         $this->actingAs($admin)->getJson("$base/users?status=suspended")->assertOk()->assertJsonCount(1, 'data');
         $this->actingAs($admin)->postJson("$base/users/{$student->id}/reactivate")->assertOk();
+
+        // A new instructor is pending. Approving makes the account active, rejecting takes it back.
+        $applicant = User::factory()->create(['role' => 'instructor', 'status' => 'pending']);
+        $application = $applicant->instructorProfile()->create(['specialization' => 'Weaving', 'approval_status' => 'pending', 'submitted_at' => now()]);
+        $this->actingAs($admin)->getJson("$base/users?status=pending")->assertOk()->assertJsonCount(1, 'data');
+        $this->actingAs($applicant)->getJson('/api/instructor/dashboard')->assertForbidden();
+        $this->actingAs($admin)->postJson("$base/instructor-applications/{$application->id}/approve")->assertOk();
+        $this->assertSame('active', $applicant->fresh()->status);
+        $this->actingAs($applicant->fresh())->getJson('/api/instructor/dashboard')->assertOk();
+
+        $application->fresh()->update(['approval_status' => 'pending']);
+        $this->actingAs($admin)->postJson("$base/instructor-applications/{$application->id}/reject", ['rejection_reason' => 'Please add your portfolio link.'])->assertOk();
+        $this->assertSame('pending', $applicant->fresh()->status);
+        $this->assertSame('/instructor/rejected', $applicant->fresh()->redirectPath());
+
+        // The admin can also activate a pending instructor directly, without the review
+        $this->actingAs($admin)->postJson("$base/users/{$applicant->id}/reactivate")->assertOk();
+        $this->assertSame('/instructor/dashboard', $applicant->fresh()->redirectPath());
+        $applicant->delete();
         $this->actingAs($student->fresh())->getJson('/api/student/courses')->assertOk();
 
         // Course moderation: archive hides the course, keeps the records, blocks re-publishing

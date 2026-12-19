@@ -26,7 +26,13 @@ function UserPanel({ userId, busy, onClose, onChange }) {
         user.status === 'suspended' ? (
           <button type="button" className="pill-button" disabled={busy} onClick={() => onChange(user, 'reactivate')}>Reactivate account</button>
         ) : (
-          <button type="button" className="pill-button is-danger" disabled={busy} onClick={() => onChange(user, 'suspend')}>Suspend account</button>
+          <>
+            {/* A pending instructor can be let in directly, without the application review */}
+            {user.status === 'pending' && (
+              <button type="button" className="pill-button" disabled={busy} onClick={() => onChange(user, 'reactivate')}>Activate account</button>
+            )}
+            <button type="button" className="pill-button is-danger" disabled={busy} onClick={() => onChange(user, 'suspend')}>Suspend account</button>
+          </>
         )
       )}
     >
@@ -104,7 +110,10 @@ export default function AdminUsersPage({ role: fixedRole = '' }) {
     setBusy(true)
     try {
       await (action === 'suspend' ? adminService.suspendUser(user.id) : adminService.reactivateUser(user.id))
-      setNotice({ tone: 'good', text: action === 'suspend' ? `${user.name} is suspended and signed out.` : `${user.name} can use Hirfa again.` })
+      const done = action === 'suspend'
+        ? `${user.name} is suspended and signed out.`
+        : user.status === 'pending' ? `${user.name} is active and can open the instructor dashboard.` : `${user.name} can use Hirfa again.`
+      setNotice({ tone: 'good', text: done })
       setOpenId(null)
       list.reload()
       dispatch(fetchOverview())
@@ -168,6 +177,7 @@ export default function AdminUsersPage({ role: fixedRole = '' }) {
           <select value={status} onChange={(event) => filter(() => setStatus(event.target.value))}>
             <option value="">All Statuses</option>
             <option value="active">Active</option>
+            <option value="pending">Pending</option>
             <option value="suspended">Suspended</option>
           </select>
         </label>
@@ -199,9 +209,16 @@ export default function AdminUsersPage({ role: fixedRole = '' }) {
                             <AdminIcon name="check" />
                           </button>
                         ) : (
-                          <button type="button" className="ad-icon-button is-bad" disabled={busy} onClick={() => change(user, 'suspend')} aria-label={`Suspend ${user.name}`} title="Suspend">
-                            <AdminIcon name="block" />
-                          </button>
+                          <>
+                            {user.status === 'pending' && (
+                              <button type="button" className="ad-icon-button is-good" disabled={busy} onClick={() => change(user, 'reactivate')} aria-label={`Activate ${user.name}`} title="Activate">
+                                <AdminIcon name="check" />
+                              </button>
+                            )}
+                            <button type="button" className="ad-icon-button is-bad" disabled={busy} onClick={() => change(user, 'suspend')} aria-label={`Suspend ${user.name}`} title="Suspend">
+                              <AdminIcon name="block" />
+                            </button>
+                          </>
                         ))}
                       </div>
                     </td>

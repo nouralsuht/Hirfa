@@ -43,10 +43,20 @@ export default function LoginForm({ role, title, description }) {
           {validationErrors.password && <p className="field-error">{validationErrors.password[0]}</p>}
         </div>
         <label className="check-row"><input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} />Remember me</label>
-        {error && <p className="form-error" role="alert">{validationErrors.email?.[0] || error}</p>}
+        {error && (
+          <p className="form-error" role="alert">
+            {validationErrors.email?.[0] || error}
+            {/* Each role signs in from its own page, so the wrong page looks like a wrong password. */}
+            {validationErrors.email && role !== 'admin' && ` Check that you are on the right page: this one is for ${role}s.`}
+          </p>
+        )}
         <button className="primary-button" type="submit" disabled={isLoading}>{isLoading ? 'Signing in…' : 'Sign in'}</button>
       </form>
-      <p className="auth-switch">New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>
+      {role === 'admin' ? (
+        <p className="auth-switch">Not an admin? <Link to="/login">Go to the student sign in</Link></p>
+      ) : (
+        <p className="auth-switch">New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>
+      )}
     </AuthShell>
   )
 }

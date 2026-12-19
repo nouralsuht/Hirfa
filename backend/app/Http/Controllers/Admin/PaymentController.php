@@ -51,7 +51,7 @@ class PaymentController extends Controller
                 'failed' => Payment::where('status', 'failed')->count(),
                 'missing_enrollment' => $missing->count(),
             ],
-            'payments' => $payments->latest()->paginate(20),
+            'payments' => $payments->latest()->paginate(8),
         ];
     }
 

@@ -6,7 +6,9 @@ use App\Models\Category;
 use App\Models\Course;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as SentRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -120,6 +122,23 @@ class InstructorFlowTest extends TestCase
         // Grade the essay
         $this->actingAs($other)->getJson("$base/quiz-attempts/$attemptId")->assertForbidden();
         $this->actingAs($instructor)->getJson("$base/quiz-attempts")->assertOk()->assertJsonCount(1, 'data');
+
+        // The quiz list and one quiz, only for the instructor who owns the course
+        $this->actingAs($instructor)->getJson("$base/quizzes")->assertOk()
+            ->assertJsonCount(1)->assertJsonPath('0.questions_count', 2)->assertJsonPath('0.attempts_count', 0);
+        $this->actingAs($instructor)->getJson("$base/quizzes/$quizId")->assertOk()
+            ->assertJsonCount(2, 'questions')->assertJsonPath('course.id', $courseId);
+        $this->actingAs($other)->getJson("$base/quizzes")->assertOk()->assertJsonCount(0);
+        $this->actingAs($other)->getJson("$base/quizzes/$quizId")->assertForbidden();
+
+        // The project list and one project, with the photo that waits for a review
+        $this->actingAs($instructor)->getJson("$base/projects")->assertOk()
+            ->assertJsonCount(1)->assertJsonPath('0.course.id', $courseId)
+            ->assertJsonPath('0.submissions_count', 1)->assertJsonPath('0.waiting_count', 1);
+        $this->actingAs($instructor)->getJson("$base/projects/$projectId")->assertOk()
+            ->assertJsonPath('title', 'Bowl')->assertJsonPath('course.id', $courseId);
+        $this->actingAs($other)->getJson("$base/projects")->assertOk()->assertJsonCount(0);
+        $this->actingAs($other)->getJson("$base/projects/$projectId")->assertForbidden();
         $answers = $this->actingAs($instructor)->getJson("$base/quiz-attempts/$attemptId")->assertOk()->json('quiz_answers');
         $essayAnswer = collect($answers)->firstWhere('question_id', $essayId);
         $this->actingAs($instructor)->postJson("$base/quiz-attempts/$attemptId/grade", ['answers' => []])->assertUnprocessable();
@@ -132,6 +151,12 @@ class InstructorFlowTest extends TestCase
         $this->assertEquals(80, $this->actingAs($student)->getJson("/api/student/quiz-attempts/$attemptId")->json('attempt.score'));
 
         // Review the project: ask for a revision, then approve the new photo
+        // The gradebook: one row for the student, with work waiting
+        $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
+            ->assertJsonCount(1, 'rows')->assertJsonPath('rows.0.status', 'needs_grading')
+            ->assertJsonPath('rows.0.student.id', $student->id)->assertJsonPath('stats.needs_grading', 1);
+        $this->actingAs($other)->getJson("$base/gradebook")->assertOk()->assertJsonCount(0, 'rows');
+
         $submissionId = $this->actingAs($instructor)->getJson("$base/submissions")->assertOk()->assertJsonCount(1, 'data')->json('data.0.id');
         $this->actingAs($other)->postJson("$base/submissions/$submissionId/review", ['decision' => 'approve'])->assertForbidden();
         $this->actingAs($instructor)->get("/api/submissions/$submissionId/photo")->assertOk();
@@ -144,6 +169,10 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->postJson("$base/submissions/$submissionId/review", ['decision' => 'approve', 'grade' => 90, 'feedback' => 'Lovely.'])->assertOk();
         $this->actingAs($instructor)->postJson("$base/submissions/$submissionId/review", ['decision' => 'approve'])->assertUnprocessable();
 
+        $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
+            ->assertJsonPath('rows.0.status', 'graded')->assertJsonPath('rows.0.project_score', 90)
+            ->assertJsonPath('rows.0.pending_submission', null)->assertJsonPath('stats.needs_grading', 0);
+
         // The approval completed the course: the student has a certificate and can review
         $this->actingAs($student)->getJson('/api/student/certificates')->assertOk()->assertJsonCount(1);
         $this->actingAs($student)->postJson("/api/student/courses/$courseId/review", ['course_rating' => 4, 'instructor_rating' => 5])->assertCreated();
@@ -154,10 +183,79 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->deleteJson("$base/courses/$courseId")->assertUnprocessable();
     }
 
+    public function test_ai_writes_a_draft_quiz_about_the_instructors_topics(): void
+    {
+        config(['services.gemini.key' => 'test-key', 'services.gemini.model' => 'test-model', 'services.gemini.fallback_model' => null]);
+        $answer = ['title' => 'Kiln Safety', 'questions' => [
+            ['question_text' => 'What is candling?', 'question_type' => 'multiple_choice', 'points' => 1, 'explanation' => 'It dries the clay slowly.', 'options' => [
+                ['option_text' => 'A slow preheat', 'is_correct' => true], ['option_text' => 'A glaze', 'is_correct' => false],
+            ]],
+            ['question_text' => 'Wet clay can explode in a kiln.', 'question_type' => 'true_false', 'points' => 1, 'explanation' => 'Steam.', 'options' => [
+                ['option_text' => 'True', 'is_correct' => true], ['option_text' => 'False', 'is_correct' => false],
+            ]],
+            // Dropped: no correct option, a type that was not asked for, and an empty text
+            ['question_text' => 'Broken?', 'question_type' => 'multiple_choice', 'points' => 1, 'explanation' => '', 'options' => [
+                ['option_text' => 'A', 'is_correct' => false], ['option_text' => 'B', 'is_correct' => false],
+            ]],
+            ['question_text' => 'Describe glazing.', 'question_type' => 'essay', 'points' => 5, 'explanation' => ''],
+            ['question_text' => ' ', 'question_type' => 'true_false', 'points' => 1, 'explanation' => ''],
+        ]];
+        $good = ['candidates' => [['content' => ['parts' => [['text' => json_encode($answer)]]]]]];
+        // A good answer, one that is not JSON, a failed request, then good answers again
+        Http::fake(['generativelanguage.googleapis.com/*' => Http::sequence()
+            ->push($good)
+            ->push(['candidates' => [['content' => ['parts' => [['text' => 'Sorry, I cannot.']]]]]])
+            ->push(['error' => ['message' => 'API key not valid']], 400)
+            ->whenEmpty(Http::response($good))]);
+
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Pottery', 'slug' => 'pottery']);
+        $course = $instructor->courses()->create(['category_id' => $category->id, 'title' => 'Mugs', 'slug' => 'mugs', 'description' => 'Make a mug.', 'level' => 'beginner', 'price' => 0, 'status' => 'draft']);
+        $section = $course->sections()->create(['title' => 'Firing', 'order' => 1]);
+        $section->lessons()->create(['title' => 'Bisque firing', 'content' => 'Candle the kiln below 100 degrees.', 'order' => 1]);
+        $url = "/api/instructor/courses/{$course->id}/quizzes/generate";
+        $wish = ['topics' => 'Kiln safety and candling', 'question_count' => 5, 'difficulty' => 'medium', 'question_types' => ['multiple_choice', 'true_false']];
+
+        // Only the owner, and only a complete request; nothing is sent to the AI before that
+        $this->actingAs($other)->postJson($url, $wish)->assertForbidden();
+        $this->actingAs($instructor)->postJson($url, ['topics' => ''] + $wish)->assertUnprocessable();
+        $this->actingAs($instructor)->postJson($url, ['question_types' => ['riddle']] + $wish)->assertUnprocessable();
+        Http::assertNothingSent();
+
+        $quizId = $this->actingAs($instructor)->postJson($url, $wish)->assertCreated()
+            ->assertJsonPath('quiz.title', 'Kiln Safety')->assertJsonPath('quiz.status', 'draft')->assertJsonPath('quiz.is_ai_generated', true)
+            ->assertJsonCount(2, 'quiz.questions')->assertJsonCount(2, 'quiz.questions.0.question_options')
+            ->assertJsonPath('quiz.questions.1.question_type', 'true_false')
+            ->json('quiz.id');
+        $this->assertDatabaseHas('question_options', ['option_text' => 'A slow preheat', 'is_correct' => true]);
+        $this->actingAs($instructor)->getJson("/api/instructor/quizzes/$quizId")->assertOk()->assertJsonCount(2, 'questions');
+
+        // The key goes in a header; the model gets the lesson notes, the topics and the JSON shape
+        Http::assertSent(function (SentRequest $request) {
+            return str_contains($request->url(), '/models/test-model:generateContent')
+                && $request->hasHeader('x-goog-api-key', 'test-key')
+                && str_contains($request['system_instruction']['parts'][0]['text'], 'Candle the kiln below 100 degrees.')
+                && str_contains($request['contents'][0]['parts'][0]['text'], 'Kiln safety and candling')
+                && $request['generationConfig']['responseMimeType'] === 'application/json';
+        });
+
+        // An answer that is not JSON, or a failed request: no quiz is saved
+        $this->actingAs($instructor)->postJson($url, $wish)->assertStatus(502);
+        $this->actingAs($instructor)->postJson($url, $wish)->assertStatus(502);
+        $this->assertDatabaseCount('quizzes', 1);
+
+        // Ten quizzes an hour
+        for ($i = 0; $i < 7; $i++) {
+            $this->actingAs($instructor)->postJson($url, $wish)->assertCreated();
+        }
+        $this->actingAs($instructor)->postJson($url, $wish)->assertStatus(429);
+    }
+
     public function test_profile_update_and_access_rules(): void
     {
         $instructor = $this->approvedInstructor();
-        $pending = User::factory()->create(['role' => 'instructor']);
+        $pending = User::factory()->create(['role' => 'instructor', 'status' => 'pending']);
         $pending->instructorProfile()->create(['specialization' => '']);
         $student = User::factory()->create(['role' => 'student']);
 

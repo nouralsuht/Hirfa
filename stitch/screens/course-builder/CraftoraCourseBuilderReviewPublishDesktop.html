@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Multi-Step Course Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Instructor Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Instructor sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Instructor Studio</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Instructor sections">
+        <a href="../instructor-dashboard/CraftoraInstructorDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="CraftoraCourseBuilderDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md bg-primary text-on-primary transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Course Builder</span>
+        </a>
+        <a href="../ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Quiz Generator</span>
+        </a>
+        <a href="../instructor-students/CraftoraInstructorStudentsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Students</span>
+        </a>
+        <a href="../instructor-students/CraftoraGradingOverviewDesktop.html" class="flex items-center justify-between gap-2 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grading</span>
+            <span class="truncate">Grading</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary text-on-primary text-label-sm font-semibold tabular-nums shrink-0">3</span>
+        </a>
+        <a href="../reviews/CraftoraReviewsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+          <span>Reviews</span>
+        </a>
+        <a href="../insights/CraftoraInsightsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Insights</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Elena Rostova</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Master Ceramicist</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar: Course Status, Autosave, Actions, Notifications, Avatar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-title-md font-semibold text-on-surface truncate">Botanical Glaze Chemistry</span>
+          <span id="course-status-chip" class="inline-flex items-center px-3 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold shrink-0">Draft</span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="autosave-indicator" class="hidden xl:inline-flex items-center gap-1.5 text-body-sm text-on-surface-muted">
+            <span class="material-symbols-outlined text-[18px] text-primary-hover" aria-hidden="true">cloud_done</span>
+            <span>Saved just now</span>
+          </span>
+
+          <a href="../course-detail-udemy/CraftoraCourseDetailUdemyDesktop.html" class="inline-flex items-center justify-center px-4 min-h-10 rounded-full border border-outline text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Preview
+          </a>
+          <button type="button" id="top-publish-btn" class="inline-flex items-center justify-center px-5 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Publish Course
+          </button>
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-surface-muted flex items-center justify-center text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2.5" aria-hidden="true"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-subtle">
+            <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+            <div class="hidden xl:block">
+              <p class="text-label-sm font-semibold text-on-surface leading-tight">Elena Rostova</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">Instructor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Builder -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-8 py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- LEFT STEP NAVIGATION (3/12) -->
+      <aside class="lg:col-span-3 space-y-gutter-lg lg:sticky lg:top-28">
+        <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md space-y-4">
+          <div>
+            <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Course Setup</p>
+            <div class="flex items-center justify-between text-body-sm mt-1.5 mb-1.5">
+              <span class="font-semibold text-on-surface">Readiness</span>
+              <span class="font-semibold text-primary-hover">80%</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 80%;"></div>
+            </div>
+          </div>
+
+          <nav aria-label="Course builder steps" class="space-y-1.5">
+            <button type="button" data-step="0" class="builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-on-surface-muted hover:bg-surface hover:text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="w-7 h-7 rounded-full border border-outline bg-surface text-label-sm font-semibold flex items-center justify-center shrink-0">1</span>
+              <span class="text-label-lg">Basic Info</span>
+            </button>
+            <button type="button" data-step="1" class="builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-on-surface-muted hover:bg-surface hover:text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="w-7 h-7 rounded-full border border-outline bg-surface text-label-sm font-semibold flex items-center justify-center shrink-0">2</span>
+              <span class="text-label-lg">Curriculum</span>
+            </button>
+            <button type="button" data-step="2" class="builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-on-surface-muted hover:bg-surface hover:text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="w-7 h-7 rounded-full border border-outline bg-surface text-label-sm font-semibold flex items-center justify-center shrink-0">3</span>
+              <span class="text-label-lg">Materials</span>
+            </button>
+            <button type="button" data-step="3" class="builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-on-surface-muted hover:bg-surface hover:text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="w-7 h-7 rounded-full border border-outline bg-surface text-label-sm font-semibold flex items-center justify-center shrink-0">4</span>
+              <span class="text-label-lg">Quizzes &amp; Projects</span>
+            </button>
+            <button type="button" data-step="4" class="builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md bg-surface-muted text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-current="step">
+              <span class="w-7 h-7 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center shrink-0">5</span>
+              <span class="text-label-lg">Review &amp; Publish</span>
+            </button>
+          </nav>
+        </div>
+      </aside>
+
+      <!-- RIGHT WORKSPACE (9/12) -->
+      <div class="lg:col-span-9 space-y-gutter-xl">
+
+        <!-- STEP 1: BASIC INFO -->
+        <section id="builder-panel-0" class="builder-panel bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl space-y-gutter-lg" hidden>
+          <div class="pb-4 border-b border-outline-subtle">
+            <span class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Step 1 of 5</span>
+            <h1 class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface mt-1">
+              Basic Info &amp; Media
+            </h1>
+            <p class="text-body-md text-on-surface-muted mt-1">Set your course title, craft category, pricing, cover image, and key student outcomes.</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="md:col-span-2">
+              <label for="course-title-input" class="block text-label-lg font-semibold text-on-surface mb-1.5">Course Title</label>
+              <input id="course-title-input" type="text" value="Botanical Glaze Chemistry" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div>
+              <label for="course-cat" class="block text-label-lg font-semibold text-on-surface mb-1.5">Craft Category</label>
+              <select id="course-cat" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option selected>Pottery &amp; Clay</option>
+                <option>Crochet</option>
+                <option>Painting</option>
+                <option>Embroidery</option>
+                <option>Candle Making</option>
+                <option>Jewelry Making</option>
+                <option>Sewing</option>
+                <option>Macramé</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="course-level" class="block text-label-lg font-semibold text-on-surface mb-1.5">Skill Level</label>
+              <select id="course-level" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Beginner</option>
+                <option selected>Intermediate</option>
+                <option>All Levels</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="course-price" class="block text-label-lg font-semibold text-on-surface mb-1.5">Price (USD)</label>
+              <input id="course-price" type="text" value="$68.00" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+
+            <div>
+              <label for="preview-video" class="block text-label-lg font-semibold text-on-surface mb-1.5">Preview Video URL</label>
+              <input id="preview-video" type="url" value="https://craftora.studio/media/glaze-intro.mp4" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <!-- Thumbnail Upload -->
+          <div>
+            <p class="text-label-lg font-semibold text-on-surface mb-2">Course Thumbnail</p>
+            <div class="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-md p-gutter-md rounded-md bg-surface border border-outline-subtle">
+              <img src="../../images/gallery_1.jpg" alt="Botanical Glaze Chemistry thumbnail" class="w-40 h-24 rounded-sm object-cover border border-outline-subtle shrink-0">
+              <div class="space-y-2">
+                <p class="text-body-sm text-on-surface-muted">Recommended: 1280×720px JPG or PNG. Warm natural studio lighting works best.</p>
+                <button type="button" class="inline-flex items-center gap-2 px-5 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload</span>
+                  <span>Replace Thumbnail</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Learning Outcomes -->
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <label class="text-label-lg font-semibold text-on-surface">Learning Outcomes</label>
+              <button type="button" class="text-label-sm font-semibold text-primary-hover hover:underline min-h-[44px] px-2">+ Add Outcome</button>
+            </div>
+            <input type="text" value="Formulate safe, food-grade wood ash glazes for Cone 6 stoneware" aria-label="Learning outcome 1" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <input type="text" value="Run systematic line-blend test tiles to tune matte vs. satin finishes" aria-label="Learning outcome 2" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-4 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+        </section>
+
+        <!-- STEP 2: CURRICULUM (Drag-and-Drop Sections & Lessons) -->
+        <section id="builder-panel-1" class="builder-panel bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl space-y-gutter-lg" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-subtle">
+            <div>
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Step 2 of 5</span>
+              <h2 class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface mt-1">
+                Curriculum &amp; Lessons
+              </h2>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-outline text-label-sm font-semibold text-on-surface hover:bg-surface-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Section</span>
+            </button>
+          </div>
+
+          <!-- Section 1 -->
+          <div class="rounded-md border border-outline bg-surface p-gutter-md space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted cursor-grab" aria-hidden="true">drag_indicator</span>
+                <h3 class="font-title font-semibold text-title-md text-on-surface">Section 1: Raw Materials &amp; Ash Washing</h3>
+              </div>
+              <span class="text-body-sm text-on-surface-muted">2 Lessons • 26 min</span>
+            </div>
+
+            <!-- Lesson 1.1 (Expanded Editor) -->
+            <div class="rounded-md border border-outline-subtle bg-surface-card p-gutter-md space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-on-surface-muted text-[20px] cursor-grab" aria-hidden="true">drag_indicator</span>
+                  <span class="font-semibold text-body-md text-on-surface">1.1 Gathering &amp; Sieving Hardwood Ash</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">14:20</span>
+                  <label class="inline-flex items-center gap-2 text-label-sm font-semibold text-on-surface cursor-pointer">
+                    <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                    <span>Free Preview</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-outline-subtle">
+                <div>
+                  <label class="block text-label-sm font-semibold text-on-surface-muted mb-1">Video URL</label>
+                  <input type="url" value="https://craftora.studio/media/ash-washing.mp4" class="w-full min-h-[44px] rounded-sm border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div>
+                  <label class="block text-label-sm font-semibold text-on-surface-muted mb-1">Resource Link (PDF)</label>
+                  <input type="text" value="Ash_Washing_Safety_Sheet.pdf" class="w-full min-h-[44px] rounded-sm border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-label-sm font-semibold text-on-surface-muted mb-1">Reading Content</label>
+                  <textarea rows="2" class="w-full rounded-sm border border-outline bg-surface p-2.5 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Always wear nitrile gloves and a P100 dust mask when sieving dry wood ash before washing.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lesson 1.2 (Compact) -->
+            <div class="rounded-md border border-outline-subtle bg-surface-card px-gutter-md py-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-on-surface-muted text-[20px] cursor-grab" aria-hidden="true">drag_indicator</span>
+                <span class="font-semibold text-body-md text-on-surface">1.2 Specific Gravity &amp; Hydrometer Checks</span>
+              </div>
+              <span class="text-body-sm text-on-surface-muted">11:40 • Video + Guide</span>
+            </div>
+
+            <button type="button" class="inline-flex items-center gap-1.5 text-label-sm font-semibold text-primary-hover min-h-[44px] px-2">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Lesson to Section 1</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- STEP 3: MATERIALS -->
+        <section id="builder-panel-2" class="builder-panel bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl space-y-gutter-lg" hidden>
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-subtle">
+            <div>
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Step 3 of 5</span>
+              <h2 class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface mt-1">
+                Materials &amp; Tools
+              </h2>
+            </div>
+            <button type="button" class="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-outline text-label-sm font-semibold text-on-surface hover:bg-surface-muted">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Material</span>
+            </button>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Material 1 -->
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="../../images/cat_pottery.jpg" alt="Wood Ash Kit" class="w-14 h-14 rounded-sm object-cover border border-outline-subtle">
+                <div>
+                  <p class="font-semibold text-title-md text-on-surface">80-Mesh Brass Sieve &amp; Ash Kit</p>
+                  <p class="text-body-sm text-on-surface-muted">Quantity: 1 set • Est. Cost: $24.00</p>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-label-sm font-semibold text-on-surface min-h-[44px]">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Required</span>
+              </label>
+            </div>
+
+            <!-- Material 2 -->
+            <div class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-3">
+                <img src="../../images/course_ceramic_mugs.jpg" alt="Digital Scale" class="w-14 h-14 rounded-sm object-cover border border-outline-subtle">
+                <div>
+                  <p class="font-semibold text-title-md text-on-surface">0.1g Digital Studio Scale</p>
+                  <p class="text-body-sm text-on-surface-muted">Quantity: 1 unit • Est. Cost: $18.00</p>
+                </div>
+              </div>
+              <label class="inline-flex items-center gap-2 text-label-sm font-semibold text-on-surface min-h-[44px]">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Required</span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 4: QUIZZES & PROJECTS -->
+        <section id="builder-panel-3" class="builder-panel bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl space-y-gutter-lg" hidden>
+          <div class="pb-4 border-b border-outline-subtle">
+            <span class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Step 4 of 5</span>
+            <h2 class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface mt-1">
+              Quizzes &amp; Capstone Projects
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-subtle space-y-3">
+              <span class="px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Checkpoint Quiz</span>
+              <h3 class="font-title font-semibold text-title-lg text-on-surface">Glaze Safety &amp; Specific Gravity</h3>
+              <p class="text-body-sm text-on-surface-muted">5 Questions • 80% Passing Score • AI Written Review</p>
+              <a href="../quiz/CraftoraQuizIntroDesktop.html" class="inline-flex items-center gap-1.5 text-label-lg font-semibold text-primary-hover hover:underline">Edit Quiz →</a>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-surface border border-outline-subtle space-y-3">
+              <span class="px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Capstone Project</span>
+              <h3 class="font-title font-semibold text-title-lg text-on-surface">Botanical Test Tile Matrix</h3>
+              <p class="text-body-sm text-on-surface-muted">3 Stages • AI Craft Coach Photo Check Enabled</p>
+              <a href="../student-project/CraftoraStudentProjectDesktop.html" class="inline-flex items-center gap-1.5 text-label-lg font-semibold text-primary-hover hover:underline">Edit Project →</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- STEP 5: REVIEW & PUBLISH -->
+        <section id="builder-panel-4" class="builder-panel bg-surface-card border border-outline-subtle rounded-lg p-gutter-xl space-y-gutter-lg">
+          <div class="pb-4 border-b border-outline-subtle">
+            <span class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Step 5 of 5</span>
+            <h2 class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface mt-1">
+              Review &amp; Publish
+            </h2>
+          </div>
+
+          <ul class="space-y-2.5 text-body-md">
+            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary-hover">check_circle</span><span>Basic Info, thumbnail &amp; outcomes complete</span></li>
+            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary-hover">check_circle</span><span>Curriculum ready (1 section, 2 lessons, 1 free preview)</span></li>
+            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary-hover">check_circle</span><span>Materials &amp; tools list verified (2 required items)</span></li>
+            <li class="flex items-center gap-2.5"><span class="material-symbols-outlined text-primary-hover">check_circle</span><span>Checkpoint quiz &amp; capstone project linked</span></li>
+          </ul>
+
+          <div class="pt-4 border-t border-outline-subtle flex flex-wrap items-center justify-between gap-4">
+            <span class="text-body-sm text-on-surface-muted">Publishing makes your course live in the Craftora catalog.</span>
+            <button type="button" class="px-8 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold">Publish Course Now</button>
+          </div>
+        </section>
+
+        <!-- Step Footer Controls -->
+        <div class="flex items-center justify-between gap-4">
+          <button id="builder-prev" type="button" class="px-6 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-lg font-semibold text-on-surface hover:bg-surface-muted disabled:opacity-40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            ← Previous Step
+          </button>
+          <button id="builder-next" type="button" class="px-7 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Publish Course
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <script>
+    (function () {
+      const nextLabels = ['Next: Curriculum →', 'Next: Materials →', 'Next: Quizzes & Projects →', 'Next: Review & Publish →', 'Publish Course'];
+      let current = 4;
+      const stepBtns = document.querySelectorAll('.builder-step-btn');
+      const panels = document.querySelectorAll('.builder-panel');
+      const prevBtn = document.getElementById('builder-prev');
+      const nextBtn = document.getElementById('builder-next');
+
+      function setStep(idx) {
+        current = Math.max(0, Math.min(4, idx));
+        panels.forEach((p, i) => {
+          if (i === current) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        stepBtns.forEach((b, i) => {
+          const circle = b.querySelector('span:first-child');
+          if (i === current) {
+            b.className = 'builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md bg-surface-muted text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            circle.className = 'w-7 h-7 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center shrink-0';
+          } else {
+            b.className = 'builder-step-btn w-full text-left flex items-center gap-3 px-3.5 min-h-[48px] rounded-md text-on-surface-muted hover:bg-surface hover:text-on-surface font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            circle.className = 'w-7 h-7 rounded-full border border-outline bg-surface text-label-sm font-semibold flex items-center justify-center shrink-0';
+          }
+        });
+        prevBtn.disabled = current === 0;
+        nextBtn.textContent = nextLabels[current];
+      }
+
+      stepBtns.forEach((b) => b.addEventListener('click', () => setStep(Number(b.getAttribute('data-step')))));
+      prevBtn.addEventListener('click', () => setStep(current - 1));
+      nextBtn.addEventListener('click', () => { if (current < 4) setStep(current + 1); });
+    })();
+  </script>
+
+
+</body></html>

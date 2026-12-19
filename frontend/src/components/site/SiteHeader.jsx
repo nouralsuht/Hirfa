@@ -1,7 +1,7 @@
-import { useDispatch, useSelector } from 'react-redux'
-import { Link, NavLink, useNavigate } from 'react-router-dom'
-import { selectUser } from '../../features/auth/authSelectors'
-import { selectFilters, setFilter } from '../../features/catalog/catalogSlice'
+import { useSelector } from 'react-redux'
+import { Link } from 'react-router-dom'
+import { destinationFor, selectUser } from '../../features/auth/authSelectors'
+import { selectCartCount } from '../../features/cart/cartSlice'
 import './site.css'
 
 export function Logo() {
@@ -20,29 +20,14 @@ export function Logo() {
   )
 }
 
-function SearchIcon({ size = 18 }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-      <circle cx="11" cy="11" r="6.5" />
-      <path d="M16 16l4.5 4.5" />
-    </svg>
-  )
-}
+const accountLabels = { student: 'My Learning', instructor: 'Instructor Studio', admin: 'Admin Dashboard' }
 
 // The bar at the top of the public pages (home and courses).
 export default function SiteHeader() {
-  const dispatch = useDispatch()
-  const navigate = useNavigate()
   const user = useSelector(selectUser)
-  const search = useSelector(selectFilters).search
-
-  // Searching from the top bar opens the courses page with the results.
-  function submitSearch(event) {
-    event.preventDefault()
-    dispatch(setFilter({ name: 'search', value: new FormData(event.currentTarget).get('search').trim() }))
-    navigate('/courses')
-    window.scrollTo(0, 0)
-  }
+  const cartCount = useSelector(selectCartCount)
+  // Only students buy courses; a visitor can fill a cart before signing in.
+  const showCart = !user || user.role === 'student'
 
   return (
     <header className="site-nav">
@@ -51,35 +36,30 @@ export default function SiteHeader() {
           <Link to="/" className="logo" aria-label="Hirfa home">
             <Logo />
           </Link>
-
-          <NavLink to="/courses" className="site-nav-browse">
-            Browse
-            <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M5 8l5 5 5-5" />
-            </svg>
-          </NavLink>
-
-          {/* key: the box follows the store when the search is changed elsewhere */}
-          <form className="site-nav-search" role="search" onSubmit={submitSearch} key={search}>
-            <SearchIcon />
-            <input type="search" name="search" defaultValue={search} placeholder="What craft do you want to learn?" aria-label="Search courses" />
-          </form>
         </div>
 
         <div className="site-nav-actions">
-          {/* On narrow screens: opens the courses page with the cursor in its search box. */}
-          <button
-            type="button"
-            className="icon-button site-nav-search-button"
-            aria-label="Search courses"
-            onClick={() => navigate('/courses', { state: { focusSearch: true } })}
-          >
-            <SearchIcon size={20} />
-          </button>
+          {showCart && (
+            <Link to="/cart" className="icon-button site-nav-cart" aria-label={`Cart, ${cartCount} ${cartCount === 1 ? 'course' : 'courses'}`}>
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="9" cy="20" r="1.5" />
+                <circle cx="18" cy="20" r="1.5" />
+                <path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1l1.6-6.3H6.6" />
+              </svg>
+              {cartCount > 0 && <span aria-hidden="true">{cartCount}</span>}
+            </Link>
+          )}
 
-          <Link to="/#teach" className="site-nav-login site-nav-teach">
-            Teach on Hirfa
-          </Link>
+          {/* Signed in: the way back to the visitor's own pages. */}
+          {user && (
+            <Link to={destinationFor(user)} className="pill-button site-nav-account" title={user.name}>
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4" />
+                <path d="M4 20.5c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5" />
+              </svg>
+              {accountLabels[user.role] || 'My Account'}
+            </Link>
+          )}
 
           {!user && (
             <>

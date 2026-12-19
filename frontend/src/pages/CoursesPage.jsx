@@ -122,7 +122,7 @@ export default function CoursesPage() {
 
       <main id="catalog-top">
         <div className={`site-container catalog${filtersOpen ? '' : ' is-filters-closed'}`}>
-          {/* The filters are fixed to the window; this column keeps their place. */}
+          {/* The filters stay in view inside this column while the page scrolls. */}
           <div className="filters-slot">
           {!filtersOpen && (
             <button type="button" className="filters-open" aria-expanded="false" onClick={() => setFiltersOpen(true)}>

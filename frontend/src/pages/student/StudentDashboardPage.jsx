@@ -5,6 +5,7 @@ import CraftIcon from '../../components/landing/CraftIcon'
 import Icon from '../../components/student/Icon'
 import StudentHeader from '../../components/student/StudentHeader'
 import { selectUser } from '../../features/auth/authSelectors'
+import { usePages } from '../../features/admin/usePages'
 import { levelNames, shortDate } from '../../features/learning/format'
 import { fetchCertificates, fetchMyCourses, selectCertificates, selectMyCourses } from '../../features/learning/learningSlice'
 
@@ -26,6 +27,8 @@ export default function StudentDashboardPage() {
   const user = useSelector(selectUser)
   const { items: enrollments, status, error } = useSelector(selectMyCourses)
   const certificates = useSelector(selectCertificates)
+  // 6 courses on a page: two full rows of three.
+  const courses = usePages(enrollments, '', 6)
 
   useEffect(() => {
     dispatch(fetchMyCourses())
@@ -159,7 +162,7 @@ export default function StudentDashboardPage() {
 
           {enrollments.length > 0 && (
             <div className="st-course-grid">
-              {enrollments.map((item) => {
+              {courses.visible.map((item) => {
                 const isDone = item.status === 'completed'
 
                 return (
@@ -198,6 +201,14 @@ export default function StudentDashboardPage() {
                 )
               })}
             </div>
+          )}
+
+          {courses.pages.last_page > 1 && (
+            <nav className="st-pager" aria-label="My course pages">
+              <button type="button" disabled={courses.pages.current_page === 1} onClick={() => courses.setPage(courses.pages.current_page - 1)}>Previous</button>
+              <span>Page {courses.pages.current_page} of {courses.pages.last_page}</span>
+              <button type="button" disabled={courses.pages.current_page === courses.pages.last_page} onClick={() => courses.setPage(courses.pages.current_page + 1)}>Next</button>
+            </nav>
           )}
         </section>
 

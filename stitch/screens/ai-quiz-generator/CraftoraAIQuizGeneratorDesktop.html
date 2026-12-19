@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — AI Quiz Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Instructor Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Instructor sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Instructor Studio</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Instructor sections">
+        <a href="../instructor-dashboard/CraftoraInstructorDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../course-builder/CraftoraCourseBuilderDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Course Builder</span>
+        </a>
+        
+        <a href="../instructor-students/CraftoraInstructorStudentsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Students</span>
+        </a>
+        <a href="../instructor-students/CraftoraGradingOverviewDesktop.html" class="flex items-center justify-between gap-2 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grading</span>
+            <span class="truncate">Grading</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary text-on-primary text-label-sm font-semibold tabular-nums shrink-0">3</span>
+        </a>
+        <a href="../reviews/CraftoraReviewsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+          <span>Reviews</span>
+        </a>
+        <a href="../insights/CraftoraInsightsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Insights</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Elena Rostova</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Master Ceramicist</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar: Quiz Actions, Notifications, Instructor Avatar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="text-title-md font-semibold text-on-surface truncate">AI Quiz Generator</span>
+          <span class="inline-flex items-center gap-1 px-3 py-0.5 rounded-full bg-surface-muted border border-outline text-on-surface text-label-sm font-semibold shrink-0">
+            <span class="material-symbols-outlined text-[14px] text-primary-hover" aria-hidden="true">auto_awesome</span>
+            AI generated
+          </span>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+          <button type="button" class="inline-flex items-center justify-center px-4 min-h-10 rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Save as draft
+          </button>
+          <button type="button" class="inline-flex items-center justify-center px-5 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            Publish quiz
+          </button>
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-surface-muted flex items-center justify-center text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2.5" aria-hidden="true"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-subtle">
+            <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+            <div class="hidden xl:block">
+              <p class="text-label-sm font-semibold text-on-surface leading-tight">Elena Rostova</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">Instructor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main 2-Column Workspace -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-8 py-7">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- LEFT PANEL (4/12): Quiz Generation Settings -->
+      <aside class="lg:col-span-4 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-gutter-md lg:sticky lg:top-28">
+        <div class="pb-3 border-b border-outline-subtle">
+          <h1 class="font-headline font-bold text-headline-sm uppercase tracking-wide text-on-surface">
+            Quiz Settings
+          </h1>
+          <p class="text-body-sm text-on-surface-muted mt-0.5">Configure source lesson, difficulty, and rules.</p>
+        </div>
+
+        <form class="space-y-4" onsubmit="return false;">
+          <div>
+            <label for="ai-course" class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Course</label>
+            <select id="ai-course" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option selected>Handmade Ceramic Mugs</option>
+              <option>Wheel-Throwing Fundamentals</option>
+              <option>Botanical Glaze Chemistry</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="ai-lesson" class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Source Lesson</label>
+            <select id="ai-lesson" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <option selected>2.4 Trimming, Drying &amp; Kiln Safety</option>
+              <option>2.1 Centering &amp; Opening Clay</option>
+              <option>3.2 Dipping &amp; Wax Resist</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="ai-count" class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Questions</label>
+              <input id="ai-count" type="number" value="5" min="1" max="20" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="ai-diff" class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Difficulty</label>
+              <select id="ai-diff" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <option>Beginner</option>
+                <option selected>Intermediate</option>
+                <option>Advanced</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Question Types -->
+          <div>
+            <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-2">Question Types</p>
+            <div class="space-y-2">
+              <label class="flex items-center gap-2.5 text-body-sm font-semibold text-on-surface cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Multiple Choice</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-sm font-semibold text-on-surface cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>True / False</span>
+              </label>
+              <label class="flex items-center gap-2.5 text-body-sm font-semibold text-on-surface cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span>Short Answer (AI Graded)</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Passing Score, Time Limit, Max Attempts -->
+          <div class="grid grid-cols-3 gap-2.5 pt-2 border-t border-outline-subtle">
+            <div>
+              <label for="ai-pass" class="block text-label-sm font-semibold text-on-surface-muted mb-1">Pass %</label>
+              <input id="ai-pass" type="number" value="80" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-2.5 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="ai-time" class="block text-label-sm font-semibold text-on-surface-muted mb-1">Time (m)</label>
+              <input id="ai-time" type="number" value="10" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-2.5 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="ai-attempts" class="block text-label-sm font-semibold text-on-surface-muted mb-1">Attempts</label>
+              <input id="ai-attempts" type="number" value="2" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface px-2.5 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button type="button" id="generate-ai-btn" class="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+              <span>Generate with AI</span>
+            </button>
+            <button type="button" id="add-manual-btn" class="w-full min-h-[48px] rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-on-surface text-label-lg font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>Add question manually</span>
+            </button>
+          </div>
+        </form>
+      </aside>
+
+      <!-- RIGHT PANEL (8/12): Generated Questions & States -->
+      <div class="lg:col-span-8 space-y-gutter-lg">
+
+        <!-- Right Panel Toolbar: Badge, State Switcher & Regenerate All -->
+        <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[15px] text-primary-hover" aria-hidden="true">auto_awesome</span>
+              AI generated
+            </span>
+
+            <!-- State Preview Switcher -->
+            <div class="inline-flex items-center bg-surface rounded-full p-1 border border-outline-subtle" role="group" aria-label="Preview generator states">
+              <button type="button" data-ai-state="generated" class="ai-state-btn px-3 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Generated</button>
+              <button type="button" data-ai-state="empty" class="ai-state-btn px-3 py-1 rounded-full text-on-surface-muted text-label-sm font-semibold hover:text-on-surface">Empty</button>
+              <button type="button" data-ai-state="generating" class="ai-state-btn px-3 py-1 rounded-full text-on-surface-muted text-label-sm font-semibold hover:text-on-surface">Generating</button>
+              <button type="button" data-ai-state="error" class="ai-state-btn px-3 py-1 rounded-full text-on-surface-muted text-label-sm font-semibold hover:text-on-surface">Error</button>
+            </div>
+          </div>
+
+          <button type="button" id="regen-all-btn" class="inline-flex items-center gap-1.5 px-5 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+            <span>Regenerate all</span>
+          </button>
+        </div>
+
+        <!-- STATE 1: GENERATED (Editable Question Cards) -->
+        <div id="state-generated" class="ai-state-panel space-y-gutter-md">
+
+          <!-- Card 1: Multiple Choice -->
+          <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+              <div class="flex items-center gap-2">
+                <span class="font-headline font-bold text-title-md text-on-surface">Q1</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Multiple Choice</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-outline-subtle text-primary-hover text-label-sm font-semibold">AI generated</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-body-sm text-on-surface-muted flex items-center gap-1.5">
+                  <span>Points:</span>
+                  <input type="number" value="1" class="w-16 min-h-[44px] rounded-sm border border-outline bg-surface px-2 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+                <button type="button" aria-label="Regenerate question 1" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-primary-hover hover:bg-surface-muted flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                </button>
+                <button type="button" aria-label="Delete question 1" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-error hover:bg-error/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Question Text</label>
+              <textarea rows="2" class="w-full rounded-DEFAULT border border-outline bg-surface p-3 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">When trimming a wheel-thrown mug, what tactile cue tells you the clay has reached the ideal leather-hard stage?</textarea>
+            </div>
+
+            <!-- Options with Correct Answer Radio -->
+            <div class="space-y-2">
+              <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Options (Select Correct Answer)</p>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="q1-correct" class="text-primary focus:ring-primary" aria-label="Mark option A correct">
+                <input type="text" value="The rim bends easily and leaves wet slip on your palm." class="flex-1 min-h-[44px] rounded-DEFAULT border border-outline-subtle bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="q1-correct" checked class="text-primary focus:ring-primary" aria-label="Mark option B correct">
+                <input type="text" value="Feels cool like cheddar cheese and peels in clean ribbon curls." class="flex-1 min-h-[44px] rounded-DEFAULT border-2 border-primary bg-surface-muted/40 px-3 text-body-sm font-semibold text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+              <div class="flex items-center gap-2.5">
+                <input type="radio" name="q1-correct" class="text-primary focus:ring-primary" aria-label="Mark option C correct">
+                <input type="text" value="The surface is chalky and produces dry dust when brushed." class="flex-1 min-h-[44px] rounded-DEFAULT border border-outline-subtle bg-surface px-3 text-body-sm text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Explanation</label>
+              <textarea rows="2" class="w-full rounded-DEFAULT border border-outline-subtle bg-surface p-3 text-body-sm text-on-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Leather-hard clay supports inverted trimming without warping while peeling in clean ribbons rather than brittle dust.</textarea>
+            </div>
+          </article>
+
+          <!-- Card 2: True / False -->
+          <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+              <div class="flex items-center gap-2">
+                <span class="font-headline font-bold text-title-md text-on-surface">Q2</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">True / False</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-outline-subtle text-primary-hover text-label-sm font-semibold">AI generated</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-body-sm text-on-surface-muted">1 pt</span>
+                <button type="button" aria-label="Regenerate question 2" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-primary-hover hover:bg-surface-muted flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                </button>
+                <button type="button" aria-label="Delete question 2" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-error hover:bg-error/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <textarea rows="2" aria-label="Question 2 text" class="w-full rounded-DEFAULT border border-outline bg-surface p-3 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">Loading a mug with thicker, damp handles directly into a fast bisque firing is safe as long as the exterior feels dry.</textarea>
+
+            <div class="flex items-center gap-6">
+              <label class="inline-flex items-center gap-2 text-body-sm font-semibold text-on-surface cursor-pointer min-h-[44px]">
+                <input type="radio" name="q2-correct" class="text-primary focus:ring-primary">
+                <span>True</span>
+              </label>
+              <label class="inline-flex items-center gap-2 text-body-sm font-semibold text-primary-hover cursor-pointer min-h-[44px]">
+                <input type="radio" name="q2-correct" checked class="text-primary focus:ring-primary">
+                <span>False (Correct)</span>
+              </label>
+            </div>
+          </article>
+
+          <!-- Card 3: Short Answer -->
+          <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+              <div class="flex items-center gap-2">
+                <span class="font-headline font-bold text-title-md text-on-surface">Q3</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Short Answer</span>
+                <span class="px-2.5 py-0.5 rounded-full border border-outline-subtle text-primary-hover text-label-sm font-semibold">AI generated</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-body-sm text-on-surface-muted">2 pts</span>
+                <button type="button" aria-label="Regenerate question 3" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-primary-hover hover:bg-surface-muted flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                </button>
+                <button type="button" aria-label="Delete question 3" class="w-11 h-11 rounded-full border border-outline-subtle text-on-surface-muted hover:text-error hover:bg-error/10 flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <textarea rows="2" aria-label="Question 3 text" class="w-full rounded-DEFAULT border border-outline bg-surface p-3 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">In 2–3 sentences, explain why slow preheating (candling) at 80–95°C prevents steam explosions during bisque firing.</textarea>
+            <textarea rows="2" aria-label="Question 3 AI grading rubric" class="w-full rounded-DEFAULT border border-outline-subtle bg-surface p-3 text-body-sm text-on-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">AI Grading Rubric: Student should mention water evaporating below 100°C and preventing pressurized steam inside thick joins.</textarea>
+          </article>
+        </div>
+
+        <!-- STATE 2: EMPTY -->
+        <section id="state-empty" class="ai-state-panel bg-surface-card border border-outline-subtle rounded-lg p-12 text-center space-y-3" hidden>
+          <div class="w-14 h-14 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">auto_awesome</span>
+          </div>
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Ready to Draft Your Quiz</h2>
+          <p class="text-body-md text-on-surface-muted max-w-[46ch] mx-auto">
+            Select a course and lesson in the settings panel, then click <strong class="text-on-surface">Generate with AI</strong> to create editable questions.
+          </p>
+        </section>
+
+        <!-- STATE 3: GENERATING (Skeleton + Shimmer) -->
+        <section id="state-generating" class="ai-state-panel space-y-gutter-md" hidden>
+          <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-md flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary-hover animate-spin" aria-hidden="true">progress_activity</span>
+            <p class="text-body-md font-semibold text-on-surface">Generating 5 studio questions from Lesson 2.4 transcript...</p>
+          </div>
+          <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-3 animate-pulse">
+            <div class="h-5 w-40 bg-surface-muted rounded-full"></div>
+            <div class="h-6 w-3/4 bg-surface-muted rounded-sm"></div>
+            <div class="h-10 w-full bg-surface-muted rounded-DEFAULT"></div>
+            <div class="h-10 w-full bg-surface-muted rounded-DEFAULT"></div>
+          </div>
+          <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-3 animate-pulse">
+            <div class="h-5 w-32 bg-surface-muted rounded-full"></div>
+            <div class="h-6 w-2/3 bg-surface-muted rounded-sm"></div>
+            <div class="h-10 w-full bg-surface-muted rounded-DEFAULT"></div>
+          </div>
+        </section>
+
+        <!-- STATE 4: ERROR -->
+        <section id="state-error" class="ai-state-panel bg-surface-card border border-error rounded-lg p-gutter-xl text-center space-y-3" hidden>
+          <div class="w-12 h-12 rounded-full bg-error/10 text-error flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">error</span>
+          </div>
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Could Not Generate Questions</h2>
+          <p class="text-body-md text-on-surface-muted max-w-[46ch] mx-auto">
+            The lesson transcript is still processing. Please retry in a moment or select another lesson.
+          </p>
+          <div class="pt-2">
+            <button type="button" id="retry-ai-btn" class="px-6 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold">
+              Retry Generation
+            </button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+  </div>
+
+  <script>
+    (function () {
+      const stateBtns = document.querySelectorAll('.ai-state-btn');
+      const panels = {
+        generated: document.getElementById('state-generated'),
+        empty: document.getElementById('state-empty'),
+        generating: document.getElementById('state-generating'),
+        error: document.getElementById('state-error')
+      };
+
+      function showState(name) {
+        Object.keys(panels).forEach((k) => {
+          if (k === name) panels[k].removeAttribute('hidden');
+          else panels[k].setAttribute('hidden', '');
+        });
+        stateBtns.forEach((b) => {
+          const active = b.getAttribute('data-ai-state') === name;
+          b.className = active
+            ? 'ai-state-btn px-3 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold'
+            : 'ai-state-btn px-3 py-1 rounded-full text-on-surface-muted text-label-sm font-semibold hover:text-on-surface';
+        });
+      }
+
+      stateBtns.forEach((b) => b.addEventListener('click', () => showState(b.getAttribute('data-ai-state'))));
+      document.getElementById('generate-ai-btn').addEventListener('click', () => showState('generated'));
+      document.getElementById('add-manual-btn').addEventListener('click', () => showState('generated'));
+      document.getElementById('regen-all-btn').addEventListener('click', () => showState('generating'));
+      document.getElementById('retry-ai-btn').addEventListener('click', () => showState('generated'));
+    })();
+  </script>
+
+
+</body></html>
