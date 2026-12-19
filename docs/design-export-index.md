@@ -24,3 +24,7 @@ Use this index to find the desktop HTML exports by feature.
 ## AI quiz generator
 
 - [AIQuiz Generator](../stitch/screens/ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html)
+
+## Authentication
+
+- [Auth](../stitch/screens/auth/CraftoraAuthDesktop.html)
