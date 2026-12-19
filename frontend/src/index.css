@@ -33,6 +33,7 @@ p { line-height: 1.6; }
 .auth-tabs a { min-height: 44px; display: grid; place-items: center; border-radius: 100px; color: #6b615a; font-weight: 700; text-decoration: none; }
 .auth-tabs a.is-current { background: #fffcf9; color: #211b17; }
 .role-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 24px 0; }
+.role-links-login { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .role-links a { min-height: 76px; display: flex; flex-direction: column; justify-content: center; padding: 13px 16px; border: 1px solid #d9c8b6; border-radius: 12px; background: #fffcf9; color: #211b17; font-weight: 700; text-decoration: none; }
 .role-links a.is-current { border: 2px solid #a66032; background: #f2e9df; }
 .role-links span { color: #6b615a; font-size: .8rem; font-weight: 400; }
@@ -159,6 +160,7 @@ p { line-height: 1.6; }
   .auth-visual-message { font-size: 1.45rem; }
   .auth-content { padding: 28px 20px 48px; }
   .auth-heading { margin-top: 24px; }
+  .role-links-login { grid-template-columns: 1fr; }
   .site-header-inner { min-height: 68px; }
   .header-user { display: none; }
   .page-container { padding-top: 30px; }
