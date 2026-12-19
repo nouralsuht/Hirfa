@@ -10,6 +10,7 @@ class Lesson extends Model
         'section_id',
         'title',
         'description',
+        'thumbnail',
         'content',
         'video_url',
         'resource_url',

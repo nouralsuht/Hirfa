@@ -36,6 +36,7 @@ class CertificateController extends Controller
     {
         $enrollment = $certificate->enrollment;
 
+        // Resolving a certificate by ID does not authorize access; ownership comes from its enrollment.
         abort_if($enrollment->student_id !== $request->user()->id, 403);
 
         return [

@@ -33,6 +33,7 @@ class GalleryController extends Controller
      */
     public function photo(Submission $submission)
     {
+        // Recheck sharing on every photo request so an old URL cannot expose an unshared submission.
         abort_if(! $submission->is_public || $submission->file_url === null, 404);
 
         return Storage::disk('local')->response($submission->file_url);

@@ -130,6 +130,8 @@ p { line-height: 1.6; }
 .field-required, .field-optional { margin-left: 4px; color: #625951; font-size: .75rem; font-weight: 400; }
 .application-form input[readonly] { background: #eee8e1; color: #625951; }
 .upload-help { margin: 0; color: #625951; font-size: .88rem; }
+.upload-group { display: grid; gap: 12px; }
+.upload-group .document-list, .upload-group .selected-files ul { margin: 0; }
 .selected-files ul, .document-list { display: grid; gap: 8px; margin: -10px 0 0; padding: 0; list-style: none; }
 .selected-files li { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; }
 .selected-files img { width: 54px; height: 54px; border-radius: 8px; object-fit: cover; }
