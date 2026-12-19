@@ -1,11 +1,11 @@
 import { useState } from 'react'
-import { Link, useLocation, useSearchParams } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, Person, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
-import { usePages } from '../../features/admin/usePages'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useInstructorListParams } from '../../features/instructor/useInstructorListParams'
 import { number } from '../../features/learning/format'
 
 const statusLabels = { needs_grading: 'Needs Grading', graded: 'Graded', no_work: 'No work yet' }
@@ -17,29 +17,21 @@ const percent = (value) => (value === null ? '—' : `${number(value)}%`)
 // grades. A row with work waiting opens its grading page, the others the students page.
 export default function InstructorGradingPage() {
   const location = useLocation()
-  const book = useLoad('gradebook', instructorService.gradebook)
-  const [search, setSearch] = useState('')
-  const [courseId, setCourseId] = useState('')
-  const [status, setStatus] = useState('')
+  const filters = useInstructorListParams()
+  const book = useLoad(`gradebook-${filters.params}`, () => instructorService.gradebookList(Object.fromEntries(filters.params)))
   // "projects" or "quizzes": only the students whose work of that kind waits for a grade.
   // The "Grade" buttons of the Projects and Quizzes pages open this page with it set.
-  const [params, setParams] = useSearchParams()
-  const work = ['projects', 'quizzes'].includes(params.get('work')) ? params.get('work') : ''
+  const work = filters.get('work')
   const [notice, setNotice] = useState(location.state?.notice || null)
 
-  const rows = book.data?.rows || []
-  const stats = book.data?.stats
-  const courses = [...new Map(rows.map((row) => [row.course.id, row.course])).values()]
-
-  const wanted = search.trim().toLowerCase()
-  const shown = rows
-    .filter((row) => !courseId || String(row.course.id) === courseId)
-    .filter((row) => !status || row.status === status)
-    .filter((row) => !work || (work === 'projects' ? row.pending_submission : row.pending_attempt))
-    .filter((row) => [row.student.name, row.student.email, row.course.title]
-      .some((value) => value.toLowerCase().includes(wanted)))
-
-  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${courseId}|${work}`)
+  const response = book.loading ? null : book.data
+  const rows = response?.items.data || []
+  const stats = response?.stats
+  const courses = response?.courses || []
+  const search = filters.get('search')
+  const courseId = filters.get('course_id')
+  const status = filters.get('status')
+  const sort = filters.get('sort', 'recent')
 
   return (
     <div className="ad-page">
@@ -51,29 +43,32 @@ export default function InstructorGradingPage() {
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 
-      {!book.data ? (
+      {!response ? (
         <ListState loading={book.loading} error={book.error} onRetry={book.reload} />
       ) : (
         <>
           <section className="ad-stats is-three" aria-label="Grading numbers">
             <StatCard label="Needs Grading" icon="review" value={count(stats.needs_grading)} note="Project stages and written quiz answers" />
-            <StatCard label="Class Average" icon="chart" value={percent(stats.class_average)} note="Across all graded students" />
+            <StatCard label="Enrollments" icon="users" value={count(stats.enrollments)} note="Across your courses" />
             <StatCard label="Graded This Week" icon="check" value={count(stats.graded_this_week)} note="In the last 7 days" />
           </section>
 
           <InstructorFilters
             label="Grading filters"
             search={search}
-            onSearch={setSearch}
+            onSearch={(value) => filters.set('search', value)}
             placeholder="Search students…"
-            shown={shown.length}
-            total={rows.length}
+            shown={response.items.total}
+            total={stats.enrollments}
             noun="enrollments"
-            onClear={() => { setSearch(''); setCourseId(''); setStatus(''); setParams({}) }}
+            onClear={filters.clear}
+            debounce
+            perPage={filters.get('per_page', '10')}
+            onPerPageChange={(value) => filters.set('per_page', value)}
           >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
-              <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+              <select value={courseId} onChange={(event) => filters.set('course_id', event.target.value)}>
                 <option value="">All Courses ({courses.length})</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.id}>{course.title}</option>
@@ -82,7 +77,7 @@ export default function InstructorGradingPage() {
             </label>
             <label className="ad-select">
               <span className="visually-hidden">Work to grade</span>
-              <select value={work} onChange={(event) => setParams(event.target.value ? { work: event.target.value } : {})}>
+              <select value={work} onChange={(event) => filters.set('work', event.target.value)}>
                 <option value="">All Work</option>
                 <option value="projects">Projects to grade</option>
                 <option value="quizzes">Quizzes to grade</option>
@@ -90,18 +85,26 @@ export default function InstructorGradingPage() {
             </label>
             <label className="ad-select">
               <span className="visually-hidden">Status</span>
-              <select value={status} onChange={(event) => setStatus(event.target.value)}>
+              <select value={status} onChange={(event) => filters.set('status', event.target.value)}>
                 <option value="">All Statuses</option>
                 <option value="needs_grading">Needs Grading</option>
                 <option value="graded">Graded</option>
                 <option value="no_work">No work yet</option>
               </select>
             </label>
+            <label className="ad-select">
+              <span className="visually-hidden">Sort grading</span>
+              <select value={sort} onChange={(event) => filters.set('sort', event.target.value)}>
+                <option value="recent">Sort: Recently enrolled</option>
+                <option value="oldest">Sort: Earliest enrolled</option>
+                <option value="student">Sort: Student name</option>
+              </select>
+            </label>
           </InstructorFilters>
 
           <section className="ad-card is-table">
-            {shown.length === 0 ? (
-              <ListState empty={rows.length === 0 ? 'No students have enrolled in your courses yet.' : work === 'projects' ? 'No project photos wait for a grade.' : work === 'quizzes' ? 'No quiz answers wait for a grade.' : 'No students match these filters.'} />
+            {response.items.total === 0 ? (
+              <ListState empty={stats.enrollments === 0 ? 'No students have enrolled in your courses yet.' : work === 'projects' ? 'No project photos wait for a grade.' : work === 'quizzes' ? 'No quiz answers wait for a grade.' : 'No students match these filters.'} />
             ) : (
               <div className="ad-table-wrap">
                 <table className="ad-table gr-table">
@@ -117,7 +120,7 @@ export default function InstructorGradingPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((row) => (
+                    {rows.map((row) => (
                       <tr key={`${row.student.id}-${row.course.id}`}>
                         <td><Person name={row.student.name} detail={row.student.email} /></td>
                         <td>{row.course.title}</td>
@@ -148,7 +151,7 @@ export default function InstructorGradingPage() {
                 </table>
               </div>
             )}
-            <Pager list={pages} noun="students" onChange={setPage} />
+            <Pager list={response.items} noun="students" onChange={(page) => filters.set('page', page)} />
           </section>
         </>
       )}

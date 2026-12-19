@@ -252,7 +252,13 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
             ->assertJsonCount(1, 'rows')->assertJsonPath('rows.0.status', 'needs_grading')
             ->assertJsonPath('rows.0.student.id', $student->id)->assertJsonPath('stats.needs_grading', 1);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&work=projects&status=needs_grading&per_page=10")
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.status', 'needs_grading')
+            ->assertJsonPath('items.data.0.student.id', $student->id);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&work=quizzes")
+            ->assertOk()->assertJsonPath('items.total', 0);
         $this->actingAs($other)->getJson("$base/gradebook")->assertOk()->assertJsonCount(0, 'rows');
+        $this->actingAs($other)->getJson("$base/gradebook?paginated=1")->assertOk()->assertJsonPath('items.total', 0);
 
         $submissionId = $this->actingAs($instructor)->getJson("$base/submissions")->assertOk()->assertJsonCount(1, 'data')->json('data.0.id');
         $this->actingAs($other)->postJson("$base/submissions/$submissionId/review", ['decision' => 'approve'])->assertForbidden();
@@ -269,6 +275,8 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
             ->assertJsonPath('rows.0.status', 'graded')->assertJsonPath('rows.0.project_score', 90)
             ->assertJsonPath('rows.0.pending_submission', null)->assertJsonPath('stats.needs_grading', 0);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&status=graded")
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.project_score', 90);
 
         // The approval completed the course: the student has a certificate and can review
         $this->actingAs($student)->getJson('/api/student/certificates')->assertOk()->assertJsonCount(1);

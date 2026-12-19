@@ -84,4 +84,5 @@ export const instructorService = {
 
   // one row per student in a course, with grades and waiting work
   gradebook: () => get('/api/instructor/gradebook'),
+  gradebookList: (params) => get('/api/instructor/gradebook', { ...params, paginated: 1 }),
 }
