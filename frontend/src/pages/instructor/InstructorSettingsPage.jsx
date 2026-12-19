@@ -130,9 +130,11 @@ export default function InstructorSettingsPage() {
   const profile = useLoad('profile', instructorService.profile)
 
   return (
-    <div className="ad-page is-narrow">
+    <div className="ad-page">
       <PageHead eyebrow="Instructor Studio" heading="Settings" lead="Your account details and the craft profile students see." />
-      {!profile.data ? <ListState loading={profile.loading} error={profile.error} onRetry={profile.reload} /> : <ProfileForm profile={profile.data} />}
+      <div className="in-settings-content">
+        {!profile.data ? <ListState loading={profile.loading} error={profile.error} onRetry={profile.reload} /> : <ProfileForm profile={profile.data} />}
+      </div>
     </div>
   )
 }

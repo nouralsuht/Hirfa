@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import AdminIcon from '../../components/admin/AdminIcon'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, Facts, ListState, Overlay, PageHead, Pager, Person, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
@@ -108,10 +108,10 @@ function StudentPanel({ row, onClose }) {
 
 // All the students of the instructor, one row per student in a course.
 export default function InstructorStudentsPage() {
-  const [params] = useSearchParams()
+  const [params, setParams] = useSearchParams()
   const list = useLoad('students', loadStudents)
   const [search, setSearch] = useState('')
-  const [courseId, setCourseId] = useState(params.get('course') || '')
+  const courseId = params.get('course') || ''
   const [status, setStatus] = useState('')
   const [viewing, setViewing] = useState(null)
 
@@ -122,7 +122,8 @@ export default function InstructorStudentsPage() {
   const shown = rows
     .filter((row) => !courseId || String(row.course.id) === courseId)
     .filter((row) => !status || row.status === status)
-    .filter((row) => row.student.name.toLowerCase().includes(wanted) || row.student.email.toLowerCase().includes(wanted))
+    .filter((row) => [row.student.name, row.student.email, row.course.title]
+      .some((value) => value.toLowerCase().includes(wanted)))
 
   const people = new Set(rows.map((row) => row.student.id)).size
   const finished = rows.filter((row) => row.status === 'completed').length
@@ -145,14 +146,19 @@ export default function InstructorStudentsPage() {
             <StatCard label="Average Progress" icon="chart" value={average === null ? '—' : `${average}%`} note="Across all enrollments" />
           </section>
 
-          <section className="ad-toolbar">
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search students…" aria-label="Search students" />
-            </label>
+          <InstructorFilters
+            label="Student filters"
+            search={search}
+            onSearch={setSearch}
+            placeholder="Search students…"
+            shown={shown.length}
+            total={rows.length}
+            noun="enrollments"
+            onClear={() => { setSearch(''); setStatus(''); setParams({}) }}
+          >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
-              <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+              <select value={courseId} onChange={(event) => setParams(event.target.value ? { course: event.target.value } : {})}>
                 <option value="">All Courses ({courses.length})</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.id}>{course.title}</option>
@@ -167,7 +173,7 @@ export default function InstructorStudentsPage() {
                 <option value="completed">Completed</option>
               </select>
             </label>
-          </section>
+          </InstructorFilters>
 
           <section className="ad-card is-table">
             {shown.length === 0 ? (

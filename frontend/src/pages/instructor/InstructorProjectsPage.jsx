@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
-import { Confirm, ListState, Notice, PageHead, Pager } from '../../components/admin/ui'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
+import { Confirm, ListState, Notice, PageHead, Pager, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
 import { usePages } from '../../features/admin/usePages'
@@ -28,7 +29,8 @@ export default function InstructorProjectsPage() {
 
   const shown = projects
     .filter((project) => !courseId || String(project.course.id) === courseId)
-    .filter((project) => project.title.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter((project) => [project.title, project.course.title]
+      .some((value) => value.toLowerCase().includes(search.trim().toLowerCase())))
 
   const { visible, pages, setPage } = usePages(shown, `${search}|${courseId}`, 8)
 
@@ -59,6 +61,15 @@ export default function InstructorProjectsPage() {
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 
+      {list.data && (
+        <section className="ad-stats is-four" aria-label="Project numbers">
+          <StatCard label="Total Projects" icon="hammer" value={count(projects.length)} />
+          <StatCard label="Courses" icon="book" value={count(courses.length)} note="With a project" />
+          <StatCard label="Submissions" icon="image" value={count(projects.reduce((sum, project) => sum + project.submissions_count, 0))} />
+          <StatCard label="Waiting for Review" icon="review" value={count(projects.reduce((sum, project) => sum + project.waiting_count, 0))} />
+        </section>
+      )}
+
       {!list.data ? (
         <ListState loading={list.loading} error={list.error} onRetry={list.reload} />
       ) : projects.length === 0 ? (
@@ -73,11 +84,16 @@ export default function InstructorProjectsPage() {
         </div>
       ) : (
         <>
-          <section className="ad-toolbar">
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search projects…" aria-label="Search projects" />
-            </label>
+          <InstructorFilters
+            label="Project filters"
+            search={search}
+            onSearch={setSearch}
+            placeholder="Search projects…"
+            shown={shown.length}
+            total={projects.length}
+            noun="projects"
+            onClear={() => { setSearch(''); setCourseId('') }}
+          >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
               <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
@@ -87,7 +103,7 @@ export default function InstructorProjectsPage() {
                 ))}
               </select>
             </label>
-          </section>
+          </InstructorFilters>
 
           <div className="ad-card">
             {shown.length === 0 ? (

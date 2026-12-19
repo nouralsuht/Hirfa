@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
-import { Badge, ListState, Notice, Overlay, Person, StatCard } from '../../components/admin/ui'
+import { Badge, ListState, Notice, Overlay, PageHead, Person, StatCard } from '../../components/admin/ui'
 import { priceLabel } from '../../components/landing/price'
 import { messageOf } from '../../features/admin/adminService'
 import { count, money } from '../../features/admin/format'
@@ -144,20 +144,13 @@ export default function InstructorDashboardPage() {
   return (
     <>
     <div className="ad-page">
-      <section className="ad-head">
-        <div>
-          <p className="ad-eyebrow">Instructor Studio</p>
-          <h1>Welcome Back, {user.name}</h1>
-          <p className="ad-lead">Track your enrollments, review student projects and manage which courses are published.</p>
-        </div>
-        <div className="ad-head-actions">
-          <Link to="/instructor/courses" className="pill-button is-outline">My Courses</Link>
-          <Link to="/instructor/courses/new" className="pill-button">
-            <AdminIcon name="plus" size={18} />
-            Create Course
-          </Link>
-        </div>
-      </section>
+      <PageHead eyebrow="Instructor Studio" heading={`Welcome Back, ${user.name}`} lead="Track your enrollments, review student projects and manage which courses are published.">
+        <Link to="/instructor/courses" className="pill-button is-outline">My Courses</Link>
+        <Link to="/instructor/courses/new" className="pill-button">
+          <AdminIcon name="plus" size={18} />
+          Create Course
+        </Link>
+      </PageHead>
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 

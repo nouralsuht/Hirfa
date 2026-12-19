@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, StatCard, Tabs } from '../../components/admin/ui'
 import { priceLabel } from '../../components/landing/price'
 import { count } from '../../features/admin/format'
@@ -22,17 +23,21 @@ export default function InstructorCoursesPage() {
   const list = useLoad('courses', instructorService.courses)
   const [status, setStatus] = useState('')
   const [search, setSearch] = useState('')
+  const [categoryId, setCategoryId] = useState('')
   const [sort, setSort] = useState('recent')
   const [notice, setNotice] = useState(location.state?.notice || null)
 
   const courses = list.data || []
+  const categories = [...new Map(courses.filter((course) => course.category).map((course) => [course.category.id, course.category])).values()]
   const of = (wanted) => courses.filter((course) => course.status === wanted).length
   const shown = courses
     .filter((course) => !status || course.status === status)
-    .filter((course) => course.title.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter((course) => !categoryId || String(course.category?.id) === categoryId)
+    .filter((course) => [course.title, course.description, course.category?.name]
+      .some((value) => value?.toLowerCase().includes(search.trim().toLowerCase())))
     .sort(sorts[sort])
 
-  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${sort}`, 9)
+  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${categoryId}|${sort}`, 9)
 
   return (
     <div className="ad-page">
@@ -60,7 +65,7 @@ export default function InstructorCoursesPage() {
             <StatCard label="Total Enrolled" icon="users" value={count(courses.reduce((sum, course) => sum + course.enrollments_count, 0))} note="Across all your courses" />
           </section>
 
-          <section className="ad-toolbar">
+          <div className="in-filter-panel">
             <Tabs
               label="Course status"
               value={status}
@@ -72,19 +77,35 @@ export default function InstructorCoursesPage() {
                 ...(of('archived') ? [{ value: 'archived', label: 'Archived', count: of('archived') }] : []),
               ]}
             />
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your courses…" aria-label="Search your courses" />
-            </label>
-            <label className="ad-select">
-              <span className="visually-hidden">Sort courses</span>
-              <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                <option value="recent">Sort: Recently updated</option>
-                <option value="students">Sort: Most students</option>
-                <option value="title">Sort: Title A–Z</option>
-              </select>
-            </label>
-          </section>
+            <InstructorFilters
+              label="Course filters"
+              search={search}
+              onSearch={setSearch}
+              placeholder="Search courses…"
+              shown={shown.length}
+              total={courses.length}
+              noun="courses"
+              onClear={() => { setStatus(''); setSearch(''); setCategoryId(''); setSort('recent') }}
+            >
+              <label className="ad-select">
+                <span className="visually-hidden">Category</span>
+                <select value={categoryId} onChange={(event) => setCategoryId(event.target.value)}>
+                  <option value="">Category: All</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>{category.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="ad-select">
+                <span className="visually-hidden">Sort courses</span>
+                <select value={sort} onChange={(event) => setSort(event.target.value)}>
+                  <option value="recent">Sort: Recently updated</option>
+                  <option value="students">Sort: Most students</option>
+                  <option value="title">Sort: Title A–Z</option>
+                </select>
+              </label>
+            </InstructorFilters>
+          </div>
 
           {shown.length === 0 ? (
             <div className="ad-card">

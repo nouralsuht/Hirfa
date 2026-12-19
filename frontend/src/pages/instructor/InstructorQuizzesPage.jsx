@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, StatCard, Tabs } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
@@ -31,7 +32,8 @@ export default function InstructorQuizzesPage() {
   const shown = quizzes
     .filter((quiz) => !status || quiz.status === status)
     .filter((quiz) => !courseId || String(quiz.course.id) === courseId)
-    .filter((quiz) => quiz.title.toLowerCase().includes(search.trim().toLowerCase()))
+    .filter((quiz) => [quiz.title, quiz.course.title]
+      .some((value) => value.toLowerCase().includes(search.trim().toLowerCase())))
 
   const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${courseId}`, 9)
 
@@ -65,7 +67,7 @@ export default function InstructorQuizzesPage() {
             <StatCard label="Avg Pass Rate" icon="chart" value={attempts ? `${Math.round((passed / attempts) * 100)}%` : '—'} note={`${count(attempts)} graded ${attempts === 1 ? 'attempt' : 'attempts'}`} />
           </section>
 
-          <section className="ad-toolbar">
+          <div className="in-filter-panel">
             <Tabs
               label="Quiz status"
               value={status}
@@ -77,20 +79,27 @@ export default function InstructorQuizzesPage() {
                 ...(of('archived') ? [{ value: 'archived', label: 'Archived', count: of('archived') }] : []),
               ]}
             />
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search quizzes…" aria-label="Search quizzes" />
-            </label>
-            <label className="ad-select">
-              <span className="visually-hidden">Course</span>
-              <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
-                <option value="">Course: All courses</option>
-                {courses.map((course) => (
-                  <option key={course.id} value={course.id}>{course.title}</option>
-                ))}
-              </select>
-            </label>
-          </section>
+            <InstructorFilters
+              label="Quiz filters"
+              search={search}
+              onSearch={setSearch}
+              placeholder="Search quizzes…"
+              shown={shown.length}
+              total={quizzes.length}
+              noun="quizzes"
+              onClear={() => { setStatus(''); setSearch(''); setCourseId('') }}
+            >
+              <label className="ad-select">
+                <span className="visually-hidden">Course</span>
+                <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+                  <option value="">Course: All courses</option>
+                  {courses.map((course) => (
+                    <option key={course.id} value={course.id}>{course.title}</option>
+                  ))}
+                </select>
+              </label>
+            </InstructorFilters>
+          </div>
 
           {shown.length === 0 ? (
             <div className="ad-card">

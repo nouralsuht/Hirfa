@@ -94,6 +94,53 @@
   padding-right: 16px;
 }
 
+.in-filters {
+  display: grid;
+  gap: 8px;
+}
+
+.in-filter-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.in-filters .ad-toolbar {
+  align-items: stretch;
+}
+
+.in-filters .ad-select {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+
+.in-filters .ad-select select {
+  width: 100%;
+}
+
+.in-clear-filters {
+  min-height: 48px;
+}
+
+.in-filter-count {
+  margin: 0;
+  font-size: 13px;
+}
+
+.in-settings-content {
+  width: 100%;
+  max-width: 860px;
+}
+
+@media (max-width: 620px) {
+  .in-filters .ad-search,
+  .in-filters .ad-select,
+  .in-clear-filters {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 .in-courses {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));

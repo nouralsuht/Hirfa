@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
-import AdminIcon from '../../components/admin/AdminIcon'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, Person, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
@@ -23,8 +23,8 @@ export default function InstructorGradingPage() {
   const [status, setStatus] = useState('')
   // "projects" or "quizzes": only the students whose work of that kind waits for a grade.
   // The "Grade" buttons of the Projects and Quizzes pages open this page with it set.
-  const [params] = useSearchParams()
-  const [work, setWork] = useState(['projects', 'quizzes'].includes(params.get('work')) ? params.get('work') : '')
+  const [params, setParams] = useSearchParams()
+  const work = ['projects', 'quizzes'].includes(params.get('work')) ? params.get('work') : ''
   const [notice, setNotice] = useState(location.state?.notice || null)
 
   const rows = book.data?.rows || []
@@ -36,7 +36,8 @@ export default function InstructorGradingPage() {
     .filter((row) => !courseId || String(row.course.id) === courseId)
     .filter((row) => !status || row.status === status)
     .filter((row) => !work || (work === 'projects' ? row.pending_submission : row.pending_attempt))
-    .filter((row) => row.student.name.toLowerCase().includes(wanted) || row.student.email.toLowerCase().includes(wanted))
+    .filter((row) => [row.student.name, row.student.email, row.course.title]
+      .some((value) => value.toLowerCase().includes(wanted)))
 
   const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${courseId}|${work}`)
 
@@ -60,11 +61,16 @@ export default function InstructorGradingPage() {
             <StatCard label="Graded This Week" icon="check" value={count(stats.graded_this_week)} note="In the last 7 days" />
           </section>
 
-          <section className="ad-toolbar">
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search students…" aria-label="Search students" />
-            </label>
+          <InstructorFilters
+            label="Grading filters"
+            search={search}
+            onSearch={setSearch}
+            placeholder="Search students…"
+            shown={shown.length}
+            total={rows.length}
+            noun="enrollments"
+            onClear={() => { setSearch(''); setCourseId(''); setStatus(''); setParams({}) }}
+          >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
               <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
@@ -76,7 +82,7 @@ export default function InstructorGradingPage() {
             </label>
             <label className="ad-select">
               <span className="visually-hidden">Work to grade</span>
-              <select value={work} onChange={(event) => setWork(event.target.value)}>
+              <select value={work} onChange={(event) => setParams(event.target.value ? { work: event.target.value } : {})}>
                 <option value="">All Work</option>
                 <option value="projects">Projects to grade</option>
                 <option value="quizzes">Quizzes to grade</option>
@@ -91,7 +97,7 @@ export default function InstructorGradingPage() {
                 <option value="no_work">No work yet</option>
               </select>
             </label>
-          </section>
+          </InstructorFilters>
 
           <section className="ad-card is-table">
             {shown.length === 0 ? (
