@@ -169,6 +169,7 @@ class QuizController extends Controller
                 return;
             }
 
+            // The pass threshold applies to weighted points, so questions need not contribute equally.
             $score = $totalPoints > 0 ? round($earnedPoints / $totalPoints * 100, 2) : 0;
 
             $attempt->update([
