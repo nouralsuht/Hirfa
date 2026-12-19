@@ -31,13 +31,13 @@ export default function LoginForm({ role, title, description }) {
       <form className="auth-form" onSubmit={submit} onChange={() => dispatch(clearAuthError())} aria-labelledby="login-title">
         <div className="form-field">
           <label htmlFor="login-email">Email address</label>
-          <input id="login-email" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
+          <input id="login-email" type="email" placeholder="Email address" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} required />
           {validationErrors.email && <p className="field-error">{validationErrors.email[0]}</p>}
         </div>
         <div className="form-field">
           <label htmlFor="login-password">Password</label>
           <div className="password-field">
-            <input id="login-password" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
+            <input id="login-password" className="is-password" type={showPassword ? 'text' : 'password'} placeholder="Password" autoComplete="current-password" value={password} onChange={(event) => setPassword(event.target.value)} required />
             <button type="button" onClick={() => setShowPassword(!showPassword)} aria-label={showPassword ? 'Hide password' : 'Show password'}>{showPassword ? 'Hide' : 'Show'}</button>
           </div>
           {validationErrors.password && <p className="field-error">{validationErrors.password[0]}</p>}
@@ -55,7 +55,7 @@ export default function LoginForm({ role, title, description }) {
       {role === 'admin' ? (
         <p className="auth-switch">Not an admin? <Link to="/login">Go to the student sign in</Link></p>
       ) : (
-        <p className="auth-switch">New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>
+        <p className="auth-switch">Don&apos;t have an account? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Sign up</Link></p>
       )}
     </AuthShell>
   )

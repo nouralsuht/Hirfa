@@ -116,9 +116,8 @@
 .site .cart-empty h2,
 .site .cart-done h2 {
   font-family: var(--headline);
-  font-size: 22px;
+  font-size: 19px;
   line-height: 28px;
-  text-transform: uppercase;
 }
 
 .cart-summary dl {
@@ -251,9 +250,8 @@
 .site .cart-empty h2,
 .site .cart-done h2 {
   font-family: var(--headline);
-  font-size: 22px;
+  font-size: 19px;
   line-height: 28px;
-  text-transform: uppercase;
 }
 
 .cart-summary dl {

@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
+import BrandMark from '../common/BrandMark'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import AdminIcon from '../admin/AdminIcon'
 import { Avatar } from '../admin/ui'
@@ -41,7 +42,7 @@ export default function InstructorLayout() {
     <div className="site admin">
       <aside className="ad-sidebar" aria-label="Instructor sidebar">
         <Link to="/instructor/dashboard" className="ad-brand">
-          <span className="ad-brand-mark">H</span>
+          <BrandMark size={40} />
           <span>
             <strong>Hirfa</strong>
             <small>Instructor Studio</small>

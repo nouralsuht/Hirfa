@@ -117,6 +117,9 @@ class CourseController extends Controller
 
         $course->update(['status' => 'published', 'published_at' => now()]);
 
+        // A course in the catalog always has a picture.
+        $course->fillMissingThumbnail();
+
         return ['message' => 'Course published.', 'course' => $course];
     }
 
