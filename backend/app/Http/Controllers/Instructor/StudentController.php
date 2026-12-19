@@ -79,11 +79,13 @@ class StudentController extends Controller
     public function index(Request $request, Course $course)
     {
         $this->ownCourseOrFail($request, $course);
+        $filters = $request->validate(['limit' => ['nullable', 'integer', 'min:1', 'max:100']]);
 
         $enrollments = $course->enrollments()
             ->where('status', '!=', 'cancelled')
             ->with('student:id,name,email')
             ->latest('enrolled_at')
+            ->when(isset($filters['limit']), fn ($query) => $query->take($filters['limit']))
             ->get();
 
         $result = [];

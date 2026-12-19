@@ -33,7 +33,7 @@ export default function InstructorCourseDetailPage() {
 
   const details = useLoad(`course-${courseId}`, () => instructorService.course(courseId))
   const numbers = useLoad(`course-stats-${courseId}`, () => instructorService.courseStats(courseId))
-  const learners = useLoad(`course-students-${courseId}`, () => instructorService.courseStudents(courseId))
+  const learners = useLoad(`course-students-${courseId}`, () => instructorService.courseStudents(courseId, 6))
   const waiting = useLoad(`course-submissions-${courseId}`, () => instructorService.courseSubmissions(courseId))
 
   const course = details.data
@@ -244,7 +244,7 @@ export default function InstructorCourseDetailPage() {
               <p className="ad-muted">No students have enrolled yet.</p>
             ) : (
               <ul className="ad-queue">
-                {students.slice(0, 6).map((entry) => (
+                {students.map((entry) => (
                   <li key={entry.student.id}>
                     <Person name={entry.student.name} detail={`Joined ${shortDate(entry.enrolled_at)}`} />
                     <span className="ad-chip">{entry.progress.percent}%</span>

@@ -23,7 +23,7 @@ export const instructorService = {
   createCourse: (details) => post('/api/instructor/courses', details),
   updateCourse: (id, details) => put(`/api/instructor/courses/${id}`, details),
   courseStats: (id) => get(`/api/instructor/courses/${id}/stats`), // numbers and reviews of one course
-  courseStudents: (id) => get(`/api/instructor/courses/${id}/students`),
+  courseStudents: (id, limit) => get(`/api/instructor/courses/${id}/students`, limit ? { limit } : undefined),
   studentList: (params) => get('/api/instructor/students', params),
   // one student in a course: progress, quiz attempts and project stages
   courseStudent: (courseId, studentId) => get(`/api/instructor/courses/${courseId}/students/${studentId}`),

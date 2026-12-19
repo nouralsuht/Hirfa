@@ -88,6 +88,15 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson('/api/instructor/students?course_id='.$otherCourseId)
             ->assertOk()->assertJsonPath('items.total', 0);
         $this->actingAs($instructor)->getJson('/api/instructor/students?per_page=500')->assertUnprocessable();
+
+        $secondStudent = User::factory()->create(['role' => 'student']);
+        Course::findOrFail($courseId)->enrollments()->create([
+            'student_id' => $secondStudent->id, 'status' => 'active', 'enrolled_at' => now()->addMinute(),
+        ]);
+        $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId/students?limit=1")
+            ->assertOk()->assertJsonCount(1)->assertJsonPath('0.student.id', $secondStudent->id);
+        $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId/students?limit=101")
+            ->assertUnprocessable();
     }
 
     public function test_instructor_reorders_lessons_without_losing_or_changing_them(): void
