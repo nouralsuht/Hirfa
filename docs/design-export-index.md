@@ -28,3 +28,7 @@ Use this index to find the desktop HTML exports by feature.
 ## Authentication
 
 - [Auth](../stitch/screens/auth/CraftoraAuthDesktop.html)
+
+## Certificates
+
+- [Certificate](../stitch/screens/certificate/CraftoraCertificateDesktop.html)
