@@ -50,3 +50,9 @@ Use this index to find the desktop HTML exports by feature.
 ## Course detail
 
 - [Course Detail Udemy](../stitch/screens/course-detail-udemy/CraftoraCourseDetailUdemyDesktop.html)
+
+## Instructor overview and courses
+
+- [Instructor Course Detail](../stitch/screens/instructor-dashboard/CraftoraInstructorCourseDetailDesktop.html)
+- [Instructor Courses](../stitch/screens/instructor-dashboard/CraftoraInstructorCoursesDesktop.html)
+- [Instructor Dashboard](../stitch/screens/instructor-dashboard/CraftoraInstructorDashboardDesktop.html)
