@@ -38,7 +38,8 @@ export default function InstructorLayout() {
   }
 
   return (
-    <div className="site admin">
+    <div className="site admin instructor">
+      <a className="in-skip-link" href="#instructor-main">Skip to main content</a>
       <aside className="ad-sidebar" aria-label="Instructor sidebar">
         <Link to="/instructor/dashboard" className="ad-brand">
           <span className="ad-brand-mark">H</span>
@@ -87,7 +88,7 @@ export default function InstructorLayout() {
         </div>
       </aside>
 
-      <main className="ad-main">
+      <main className="ad-main" id="instructor-main" tabIndex={-1}>
         <Outlet context={dashboard} />
       </main>
     </div>

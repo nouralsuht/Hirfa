@@ -5,6 +5,7 @@ import { Avatar, ListState, Notice, PageHead } from '../../components/admin/ui'
 import { useLoad } from '../../features/admin/useLoad'
 import { fetchCurrentUser } from '../../features/auth/authSlice'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useUnsavedWarning } from '../../features/instructor/useUnsavedWarning'
 import { fileUrl } from '../../features/learning/learningService'
 import { Field, FormError, UploadField } from './builder/parts'
 import { useSave } from './builder/useSave'
@@ -24,6 +25,8 @@ function ProfileForm({ profile }) {
     teaching_experience: profile.teaching_experience || '',
     portfolio_url: profile.portfolio_url || '',
   })
+  const [savedForm, setSavedForm] = useState(form)
+  useUnsavedWarning(JSON.stringify(form) !== JSON.stringify(savedForm) && !save.busy)
   const set = (name) => (event) => setForm((current) => ({ ...current, [name]: event.target.value }))
 
   async function submit(event) {
@@ -42,6 +45,7 @@ function ProfileForm({ profile }) {
     )
     if (!result) return
 
+    setSavedForm(form)
     setNotice({ tone: 'good', text: 'Your profile is saved.' })
     window.scrollTo(0, 0)
     // The sidebar shows the name, so read the account again.
@@ -71,7 +75,7 @@ function ProfileForm({ profile }) {
         </div>
 
         <div className="cb-row is-two">
-          <Field label="Full Name">
+          <Field label="Full Name" required error={save.errors.name?.[0]}>
             <input value={form.name} onChange={set('name')} maxLength={255} required autoComplete="name" />
           </Field>
           <Field label="Email" hint="The email you sign in with. It cannot be changed here.">
@@ -82,7 +86,7 @@ function ProfileForm({ profile }) {
           <Field label="Phone (optional)">
             <input type="tel" value={form.phone} onChange={set('phone')} maxLength={30} autoComplete="tel" />
           </Field>
-          <Field label="City">
+          <Field label="City" required error={save.errors.city?.[0]}>
             <input value={form.city} onChange={set('city')} maxLength={120} required />
           </Field>
         </div>
@@ -95,14 +99,14 @@ function ProfileForm({ profile }) {
         </div>
 
         <div className="cb-row is-wide-first">
-          <Field label="Specialization">
+          <Field label="Specialization" required error={save.errors.specialization?.[0]}>
             <input value={form.specialization} onChange={set('specialization')} maxLength={255} required placeholder="For example: Wheel-thrown stoneware" />
           </Field>
-          <Field label="Years of Experience">
+          <Field label="Years of Experience" required error={save.errors.experience_years?.[0]}>
             <input type="number" min="0" max="80" value={form.experience_years} onChange={set('experience_years')} required />
           </Field>
         </div>
-        <Field label="Bio" hint="At least 30 characters.">
+        <Field label="Bio" required error={save.errors.bio?.[0]} hint="At least 30 characters.">
           <textarea rows={5} value={form.bio} onChange={set('bio')} minLength={30} maxLength={5000} required />
         </Field>
         <Field label="Teaching Experience (optional)">

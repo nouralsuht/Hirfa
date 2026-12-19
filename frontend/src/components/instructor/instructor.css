@@ -1,6 +1,21 @@
 /* The instructor pages. They reuse the sidebar, cards and tables of the admin
    area (components/admin/admin.css). */
 
+.in-skip-link {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-start: 16px;
+  top: -60px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--brown);
+  color: #fff;
+}
+
+.in-skip-link:focus {
+  top: 12px;
+}
+
 /* a sidebar entry whose page is not built yet */
 .ad-nav-soon {
   display: flex;
@@ -129,6 +144,16 @@
 .in-settings-content {
   width: 100%;
   max-width: 860px;
+}
+
+.ad-field .ad-field-error {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.ad-required {
+  color: var(--bad);
+  text-decoration: none;
 }
 
 @media (max-width: 620px) {
@@ -907,6 +932,29 @@ button.cb-lesson-row:hover {
 .in-module li > span:first-of-type {
   flex: 1;
   min-width: 0;
+}
+
+/* Follow the document direction when the application is displayed in Arabic. */
+.site.instructor:dir(rtl) .ad-table th,
+.site.instructor:dir(rtl) .ad-quick button,
+.site.instructor:dir(rtl) .cb-steps li button,
+.site.instructor:dir(rtl) .cb-lesson-row {
+  text-align: right;
+}
+
+.site.instructor:dir(rtl) .in-course-cover .ad-badge {
+  left: auto;
+  right: 12px;
+}
+
+.site.instructor:dir(rtl) .qe-question-head .ad-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.site.instructor:dir(rtl) .ad-icon[data-icon="arrowLeft"],
+.site.instructor:dir(rtl) .ad-icon[data-icon="arrowRight"] {
+  transform: rotate(180deg);
 }
 
 .in-pending {

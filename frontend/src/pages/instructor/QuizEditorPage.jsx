@@ -4,6 +4,7 @@ import AdminIcon from '../../components/admin/AdminIcon'
 import { Badge, Confirm, ListState, Notice } from '../../components/admin/ui'
 import { useLoad } from '../../features/admin/useLoad'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useUnsavedWarning } from '../../features/instructor/useUnsavedWarning'
 import { isWritten, questionTypes } from '../../features/learning/format'
 import QuestionForm from './builder/QuestionForm'
 import { Check, Field, FormError } from './builder/parts'
@@ -57,7 +58,7 @@ function QuestionCard({ question, index, onEdit, onDelete }) {
 
 // The settings of the quiz, on the left. The page keeps the values, so the
 // "Save as draft" and "Publish quiz" buttons at the top can send them.
-function Settings({ form, setForm, courses, quiz }) {
+function Settings({ form, setForm, courses, quiz, errors }) {
   const set = (name) => (event) => setForm((current) => ({ ...current, [name]: event.target.value }))
 
   return (
@@ -72,7 +73,7 @@ function Settings({ form, setForm, courses, quiz }) {
           <input value={quiz.course.title} readOnly />
         </Field>
       ) : (
-        <Field label="Course" hint={courses.length === 0 ? 'Create a course first.' : ''}>
+        <Field label="Course" required error={errors.course_id?.[0]} hint={courses.length === 0 ? 'Create a course first.' : ''}>
           <select value={form.course_id} onChange={set('course_id')} required>
             <option value="">Choose a course</option>
             {courses.map((course) => (
@@ -82,7 +83,7 @@ function Settings({ form, setForm, courses, quiz }) {
         </Field>
       )}
 
-      <Field label="Quiz Title">
+      <Field label="Quiz Title" required error={errors.title?.[0]}>
         <input value={form.title} onChange={set('title')} maxLength={255} required placeholder="For example: Trimming & Kiln Safety" />
       </Field>
       <Field label="Description (optional)">
@@ -90,13 +91,13 @@ function Settings({ form, setForm, courses, quiz }) {
       </Field>
 
       <div className="cb-row">
-        <Field label="Pass %">
+        <Field label="Pass %" required error={errors.passing_score?.[0]}>
           <input type="number" min="0" max="100" value={form.passing_score} onChange={set('passing_score')} required />
         </Field>
-        <Field label="Time (m)">
+        <Field label="Time (m)" required error={errors.time_limit?.[0]}>
           <input type="number" min="0" value={form.time_limit} onChange={set('time_limit')} required />
         </Field>
-        <Field label="Attempts">
+        <Field label="Attempts" required error={errors.max_attempts?.[0]}>
           <input type="number" min="1" max="20" value={form.max_attempts} onChange={set('max_attempts')} required />
         </Field>
       </div>
@@ -124,6 +125,8 @@ function Editor({ quiz, courses, reload }) {
     max_attempts: quiz ? String(quiz.max_attempts) : '3',
     is_required: quiz ? Boolean(quiz.is_required) : true,
   })
+  const [savedForm, setSavedForm] = useState(form)
+  useUnsavedWarning(JSON.stringify(form) !== JSON.stringify(savedForm) && !save.busy)
 
   const questions = quiz?.questions || []
   const published = quiz?.status === 'published'
@@ -149,6 +152,7 @@ function Editor({ quiz, courses, reload }) {
 
     const result = await save.run(() => instructorService.updateQuiz(quiz.id, details))
     if (result) {
+      setSavedForm(form)
       setNotice({ tone: 'good', text })
       reload()
     }
@@ -209,7 +213,7 @@ function Editor({ quiz, courses, reload }) {
       <FormError error={save.error} />
 
       <div className="qe-layout">
-        <Settings form={form} setForm={setForm} courses={courses} quiz={quiz} />
+        <Settings form={form} setForm={setForm} courses={courses} quiz={quiz} errors={save.errors} />
 
         <section className="qe-questions" aria-label="Questions">
           <div className="cb-step-head">
