@@ -17,5 +17,5 @@ export const destinationFor = (user) => {
 }
 
 export const loginFor = (role) => ({
-  student: '/login', instructor: '/instructor/login', admin: '/admin/login',
+  student: '/login', instructor: '/instructor/login', admin: '/login',
 })[role] || '/login'

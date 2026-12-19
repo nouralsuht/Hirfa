@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard — Craftora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- NAVIGATION BAR (Shell Parity) -->
+    <header class="sticky top-0 z-40 bg-surface border-b border-outline-subtle">
+      <div class="max-w-[1440px] mx-auto px-page-x-mobile lg:px-page-x h-20 flex items-center justify-between gap-4 lg:gap-8">
+        <a href="../home/CraftoraHomeDesktop.html" class="flex items-center gap-3 text-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary rounded-sm">
+          <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="8"></circle>
+              <path d="M7.5 8.5c3.5 1 6.5 4 7.5 7.5"></path>
+              <path d="M16.5 7.5c-1 3.5-4 6.5-7.5 7.5"></path>
+              <path d="M18 4l-3 3"></path>
+            </svg>
+          </span>
+          <span class="font-headline text-headline-sm uppercase tracking-wide" data-design-text-token="headline-sm">Craftora</span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8" aria-label="Primary Navigation">
+          <a href="../home/CraftoraHomeDesktop.html" class="font-body text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="label-lg">Home</a>
+          <a href="../courses/CraftoraCoursesDesktop.html" class="font-body text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="label-lg">Explore Courses</a>
+          <a href="#my-courses" aria-current="page" class="font-body text-label-lg text-primary-hover border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">My Learning</a>
+          <a href="#upcoming-tasks" class="font-body text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="label-lg">Tasks</a>
+          <a href="#certificates" class="font-body text-label-lg text-on-surface hover:text-primary-hover transition-colors duration-state-change" data-design-text-token="label-lg">Certificates</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface-card border border-outline-subtle text-on-surface hover:bg-surface-muted">
+            <span class="material-symbols-outlined text-title-md">notifications</span>
+            <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-on-primary font-body text-label-sm flex items-center justify-center tabular-nums" data-design-text-token="label-sm">3</span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2">
+            <img src="../../images/instructor_clara.jpg" alt="Clara Vance" class="w-10 h-10 rounded-full object-cover border border-outline-subtle">
+            <span class="hidden sm:inline font-title text-title-md text-on-surface" data-design-text-token="title-md">Clara Vance</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-x-mobile lg:px-page-x py-10 flex flex-col gap-12">
+
+      <!-- 1. GREETING & STATS ROW -->
+      <section class="flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col gap-1.5">
+            <span class="font-body text-label-sm uppercase tracking-widest text-primary-hover" data-design-text-token="label-sm">
+              YOUR HANDMADE STUDIO
+            </span>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg uppercase text-on-surface" data-design-text-token="headline-lg">
+              WELCOME BACK, CLARA
+            </h1>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">
+              You’ve completed 4 lessons this week. Keep your creative rhythm going.
+            </p>
+          </div>
+          <a href="../courses/CraftoraCoursesDesktop.html" class="min-h-[44px] inline-flex items-center gap-2 rounded-full border border-secondary px-6 py-2.5 font-body text-label-lg text-on-surface hover:bg-surface-muted transition-colors duration-state-change self-start sm:self-auto">
+            <span data-design-text-token="label-lg">Browse New Workshops</span>
+          </a>
+        </div>
+
+        <!-- 4 STATS CARDS -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5 tabular-nums">
+          <div class="rounded-lg bg-surface-card border border-outline-subtle p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-lg">menu_book</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">4</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Enrolled Courses</span>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline-subtle p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-lg">check_circle</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">38</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Completed Lessons</span>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline-subtle p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-lg">workspace_premium</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">1</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Certificates Earned</span>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline-subtle p-5 flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-lg">quiz</span>
+            </div>
+            <div class="flex flex-col">
+              <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">94%</span>
+              <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Average Quiz Score</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. CONTINUE LEARNING CARD -->
+      <section class="flex flex-col gap-4">
+        <h2 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Continue Learning</h2>
+        <div class="rounded-xl bg-surface-card border border-outline-subtle overflow-hidden grid grid-cols-12 items-center shadow-sm">
+          <div class="col-span-12 md:col-span-4 h-56 md:h-full">
+            <img src="../../images/course_ceramic_mugs.jpg" alt="Handmade Ceramic Mugs" class="w-full h-full object-cover">
+          </div>
+          <div class="col-span-12 md:col-span-8 p-6 lg:p-8 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="rounded-full bg-surface-muted text-on-surface px-3 py-1 font-body text-label-sm" data-design-text-token="label-sm">Pottery &amp; Clay</span>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Lesson 3 of 14 · 17m left</span>
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Handmade Ceramic Mugs</h3>
+              <span class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Up next: Coning Up &amp; Down on the Wheel · Elena Rostova</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5 tabular-nums">
+              <div class="flex justify-between font-body text-label-sm">
+                <span class="text-on-surface-muted" data-design-text-token="label-sm">Course Progress</span>
+                <span class="text-primary-hover" data-design-text-token="label-sm">43%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full w-[43%] rounded-full bg-primary"></div>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center gap-3">
+              <a href="../lesson-player/CraftoraLessonPlayerDesktop.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-6 py-2.5 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                <span data-design-text-token="label-lg">Resume Lesson</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MY COURSES GRID + UPCOMING TASKS -->
+      <section id="my-courses" class="grid grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT 8 COLS: MY COURSES GRID -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-5">
+          <h2 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">My Courses</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 items-stretch">
+
+            <!-- Enrolled 1 -->
+            <article class="h-full rounded-lg bg-surface-card border border-outline-subtle overflow-hidden flex flex-col justify-between shadow-sm">
+              <div class="flex flex-col">
+                <img src="../../images/course_ceramic_mugs.jpg" alt="Handmade Ceramic Mugs" class="w-full h-40 object-cover">
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">Pottery &amp; Clay</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Handmade Ceramic Mugs</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Elena Rostova</span>
+                </div>
+              </div>
+              <div class="px-5 pb-5 flex flex-col gap-2 tabular-nums">
+                <div class="flex justify-between font-body text-label-sm">
+                  <span class="text-on-surface-muted" data-design-text-token="label-sm">6/14 lessons</span>
+                  <span class="text-on-surface" data-design-text-token="label-sm">43%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-[43%] rounded-full bg-primary"></div></div>
+              </div>
+            </article>
+
+            <!-- Enrolled 2 -->
+            <article class="h-full rounded-lg bg-surface-card border border-outline-subtle overflow-hidden flex flex-col justify-between shadow-sm">
+              <div class="flex flex-col">
+                <img src="../../images/course_watercolor.jpg" alt="Watercolor Painting Essentials" class="w-full h-40 object-cover">
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">Painting</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Watercolor Painting Essentials</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Clara Lin</span>
+                </div>
+              </div>
+              <div class="px-5 pb-5 flex flex-col gap-2 tabular-nums">
+                <div class="flex justify-between font-body text-label-sm">
+                  <span class="text-on-surface-muted" data-design-text-token="label-sm">11/16 lessons</span>
+                  <span class="text-on-surface" data-design-text-token="label-sm">68%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-[68%] rounded-full bg-primary"></div></div>
+              </div>
+            </article>
+
+            <!-- Enrolled 3 -->
+            <article class="h-full rounded-lg bg-surface-card border border-outline-subtle overflow-hidden flex flex-col justify-between shadow-sm">
+              <div class="flex flex-col">
+                <img src="../../images/course_crochet_beginners.jpg" alt="Crochet for Beginners" class="w-full h-40 object-cover">
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">Crochet</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Crochet for Beginners</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Marcus Vance</span>
+                </div>
+              </div>
+              <div class="px-5 pb-5 flex flex-col gap-2 tabular-nums">
+                <div class="flex justify-between font-body text-label-sm">
+                  <span class="text-primary-hover" data-design-text-token="label-sm">Completed</span>
+                  <span class="text-on-surface" data-design-text-token="label-sm">100%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-full rounded-full bg-primary"></div></div>
+              </div>
+            </article>
+
+            <!-- Enrolled 4 -->
+            <article class="h-full rounded-lg bg-surface-card border border-outline-subtle overflow-hidden flex flex-col justify-between shadow-sm">
+              <div class="flex flex-col">
+                <img src="../../images/course_embroidery.jpg" alt="Botanical Floral Embroidery" class="w-full h-40 object-cover">
+                <div class="p-5 flex flex-col gap-2">
+                  <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">Embroidery</span>
+                  <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Botanical Floral Embroidery</h3>
+                  <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Elena Rostova</span>
+                </div>
+              </div>
+              <div class="px-5 pb-5 flex flex-col gap-2 tabular-nums">
+                <div class="flex justify-between font-body text-label-sm">
+                  <span class="text-on-surface-muted" data-design-text-token="label-sm">3/12 lessons</span>
+                  <span class="text-on-surface" data-design-text-token="label-sm">25%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-muted overflow-hidden"><div class="h-full w-1/4 rounded-full bg-primary"></div></div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- RIGHT 4 COLS: UPCOMING TASKS -->
+        
+
+      </section>
+
+      <!-- 4. AI RECOMMENDATIONS ROW -->
+      
+
+      <!-- 5. CERTIFICATES SECTION -->
+      <section id="certificates" class="flex flex-col gap-5 pb-4">
+        <h2 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">Certificates</h2>
+        <div class="rounded-lg bg-surface-card border border-outline-subtle p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-full bg-surface-muted text-primary flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-title-lg">workspace_premium</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Crochet for Beginners — Studio Certificate</h3>
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums" data-design-text-token="body-sm">Issued Nov 14, 2026 · ID CRT-2026-4109 · Instructor: Marcus Vance</span>
+            </div>
+          </div>
+          <button type="button" class="min-h-[44px] rounded-full border border-secondary px-5 py-2 font-body text-label-lg text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View Certificate</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- FOOTER (Shell Parity) -->
+    <footer class="bg-secondary text-on-secondary mt-auto">
+      <div class="max-w-[1440px] mx-auto px-page-x-mobile lg:px-page-x py-10 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-secondary/80">
+        <span data-design-text-token="body-sm">© 2026 Craftora Studio · The Art of Learning by Hand</span>
+        <div class="flex items-center gap-6">
+          <a href="../courses/CraftoraCoursesDesktop.html" class="hover:text-on-secondary" data-design-text-token="body-sm">Explore Courses</a>
+          <a href="#privacy" class="hover:text-on-secondary" data-design-text-token="body-sm">Privacy</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+<iframe data-snapdom-internal aria-hidden="true" style="position: absolute; left: -9999px; top: 0px; width: 0px; height: 0px; border: 0px; visibility: hidden; pointer-events: none;"></iframe></body></html>

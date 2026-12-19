@@ -1,0 +1,612 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Admin Reports</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Admin Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Admin sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Admin Console</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Admin sections">
+        <a href="CraftoraAdminDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="CraftoraAdminUsersDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+        <a href="CraftoraAdminApprovalsDesktop.html#approvals-list" class="flex items-center justify-between gap-2 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span>
+            <span class="truncate">Instructor Approvals</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary text-on-primary text-label-sm font-semibold tabular-nums shrink-0">8</span>
+        </a>
+        <a href="CraftoraAdminCoursesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Courses</span>
+        </a>
+        <a href="CraftoraAdminCategoriesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="../checkout/CraftoraCheckoutDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span>Payments</span>
+        </a>
+        <a href="#" aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md bg-primary text-on-primary transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_clara.jpg" alt="Clara Lin" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Clara Lin</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Platform Admin</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar: Search, Notifications, Admin Avatar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <div class="relative flex-1 max-w-[420px]">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search Craftora admin..." aria-label="Global admin search" class="w-full min-h-10 pl-10 pr-4 rounded-full bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-surface-muted flex items-center justify-center text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2.5" aria-hidden="true"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-subtle">
+            <img src="../../images/instructor_clara.jpg" alt="Clara Lin" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+            <div class="hidden xl:block">
+              <p class="text-label-sm font-semibold text-on-surface leading-tight">Clara Lin</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">Admin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-page-x-mobile lg:px-10 py-8 space-y-6">
+
+      <!-- Page Header + Date Range Picker + Export CSV/PDF -->
+      <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-gutter-md">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-2.5">
+            Platform Analytics • <span id="range-badge" class="ml-1">Nov 18 – Dec 18, 2026</span>
+          </span>
+          <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+            Admin Reports
+          </h1>
+          <p class="text-body-md text-on-surface-muted mt-1">
+            Monitor studio revenue, student enrollment trends, and top instructor performance.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 min-w-0">
+          <!-- Date Range Picker -->
+          <div class="flex flex-wrap items-center gap-1.5 bg-surface-card border border-outline-subtle rounded-full px-3 py-1 max-w-full">
+            <span class="material-symbols-outlined text-[18px] text-primary-hover" aria-hidden="true">calendar_today</span>
+            <label for="date-preset" class="sr-only">Date range preset</label>
+            <select id="date-preset" class="border-0 bg-transparent text-label-sm font-semibold text-on-surface pr-6 py-1 focus:ring-0">
+              <option value="30d">Last 30 Days</option>
+              <option value="90d">Last 90 Days</option>
+              <option value="ytd">Year to Date (2026)</option>
+            </select>
+            <span class="text-outline" aria-hidden="true">|</span>
+            <label for="date-start" class="sr-only">Start date</label>
+            <input id="date-start" type="date" value="2026-11-18" class="border-0 bg-transparent text-body-sm font-semibold text-on-surface-muted py-1 px-0.5 focus:ring-0 tabular-nums">
+            <span class="text-body-sm text-on-surface-muted">to</span>
+            <label for="date-end" class="sr-only">End date</label>
+            <input id="date-end" type="date" value="2026-12-18" class="border-0 bg-transparent text-body-sm font-semibold text-on-surface-muted py-1 px-0.5 focus:ring-0 tabular-nums">
+          </div>
+
+          <button type="button" id="export-csv-btn" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Export CSV</span>
+          </button>
+
+          <button type="button" id="export-pdf-btn" class="inline-flex items-center justify-center gap-2 px-4 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">picture_as_pdf</span>
+            <span>Export PDF</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Export Confirmation Banner (hidden by default) -->
+      <div id="export-toast" hidden role="status" class="flex items-center justify-between gap-3 px-4 py-3 rounded-md bg-surface-muted border border-outline text-body-sm font-semibold text-on-surface">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px] text-primary-hover" aria-hidden="true">check_circle</span>
+          <span id="export-toast-msg">Report exported successfully.</span>
+        </div>
+        <button type="button" id="close-toast" aria-label="Dismiss notification" class="text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- 4 Report Summary KPIs -->
+      <section aria-label="Report summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-5">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Gross Revenue</span>
+          <p id="kpi-revenue" class="font-headline font-bold text-headline-md text-on-surface tabular-nums mt-1">$184,920</p>
+          <p class="text-body-sm text-primary-hover font-semibold mt-0.5 tabular-nums">+18.4% vs prior period</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-5">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Instructor Payouts</span>
+          <p id="kpi-payouts" class="font-headline font-bold text-headline-md text-on-surface tabular-nums mt-1">$129,444</p>
+          <p class="text-body-sm text-on-surface-muted mt-0.5 tabular-nums">70% creator revenue share</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-5">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">New Enrollments</span>
+          <p id="kpi-enrollments" class="font-headline font-bold text-headline-md text-on-surface tabular-nums mt-1">4,280</p>
+          <p class="text-body-sm text-primary-hover font-semibold mt-0.5 tabular-nums">+14.2% vs prior period</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-5">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Avg. Completion Rate</span>
+          <p id="kpi-completion" class="font-headline font-bold text-headline-md text-on-surface tabular-nums mt-1">78.4%</p>
+          <p class="text-body-sm text-primary-hover font-semibold mt-0.5 tabular-nums">+3.1% across all crafts</p>
+        </article>
+      </section>
+
+      <!-- Revenue Report + Enrollment Report -->
+      <section class="grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg">
+
+        <!-- Revenue Report (7 cols) -->
+        <article aria-label="Revenue report" class="xl:col-span-7 bg-surface-card border border-outline-subtle rounded-lg p-6 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="font-headline font-semibold text-headline-sm uppercase tracking-wide text-on-surface">Revenue Report</h2>
+              <p class="text-body-sm text-on-surface-muted">Daily gross sales &amp; membership revenue across the selected range</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold tabular-nums">
+              Net Platform Fee: $55,476
+            </span>
+          </div>
+
+          <!-- Warm Artisan Line Chart -->
+          <div class="w-full pt-2">
+            <svg viewBox="0 0 640 210" class="w-full h-52 overflow-visible" role="img" aria-label="Revenue trend chart from Nov 18 to Dec 18">
+              <defs>
+                <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#A66032" stop-opacity="0.22"></stop>
+                  <stop offset="100%" stop-color="#A66032" stop-opacity="0.01"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Horizontal Grid Lines -->
+              <line x1="44" y1="20" x2="620" y2="20" stroke="#E8DDD1" stroke-dasharray="4 4"></line>
+              <line x1="44" y1="70" x2="620" y2="70" stroke="#E8DDD1" stroke-dasharray="4 4"></line>
+              <line x1="44" y1="120" x2="620" y2="120" stroke="#E8DDD1" stroke-dasharray="4 4"></line>
+              <line x1="44" y1="170" x2="620" y2="170" stroke="#BBA38D"></line>
+
+              <!-- Y-Axis Labels -->
+              <text x="0" y="24" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">$8k</text>
+              <text x="0" y="74" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">$6k</text>
+              <text x="0" y="124" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">$4k</text>
+              <text x="0" y="174" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">$2k</text>
+
+              <!-- Area + Line -->
+              <path d="M44,142 L116,128 L188,108 L260,115 L332,84 L404,92 L476,58 L548,44 L620,32 L620,170 L44,170 Z" fill="url(#revGrad)"></path>
+              <path d="M44,142 L116,128 L188,108 L260,115 L332,84 L404,92 L476,58 L548,44 L620,32" fill="none" stroke="#A66032" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+
+              <!-- Data Points -->
+              <circle cx="44" cy="142" r="4" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+              <circle cx="188" cy="108" r="4" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+              <circle cx="332" cy="84" r="4" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+              <circle cx="476" cy="58" r="4" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+              <circle cx="620" cy="32" r="5" fill="#A66032" stroke="#FFFCF9" stroke-width="2"></circle>
+
+              <!-- X-Axis Labels -->
+              <text x="44" y="192" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">Nov 18</text>
+              <text x="180" y="192" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">Nov 26</text>
+              <text x="322" y="192" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">Dec 04</text>
+              <text x="466" y="192" fill="#6B615A" font-size="11" font-family="DM Sans, sans-serif">Dec 11</text>
+              <text x="588" y="192" fill="#211B17" font-weight="600" font-size="11" font-family="DM Sans, sans-serif">Dec 18</text>
+            </svg>
+          </div>
+
+          <!-- Revenue Breakdown Strip -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-outline-subtle">
+            <div class="p-3 rounded-md bg-surface">
+              <p class="text-label-sm text-on-surface-muted font-semibold">Course Purchases</p>
+              <p class="text-title-lg text-on-surface font-semibold tabular-nums mt-0.5">$142,180</p>
+              <p class="text-body-sm text-primary-hover font-semibold">76.9% of gross</p>
+            </div>
+            <div class="p-3 rounded-md bg-surface">
+              <p class="text-label-sm text-on-surface-muted font-semibold">Studio Memberships</p>
+              <p class="text-title-lg text-on-surface font-semibold tabular-nums mt-0.5">$42,740</p>
+              <p class="text-body-sm text-on-surface-muted">23.1% of gross</p>
+            </div>
+            <div class="p-3 rounded-md bg-surface">
+              <p class="text-label-sm text-on-surface-muted font-semibold">Refunds Issued</p>
+              <p class="text-title-lg text-error font-semibold tabular-nums mt-0.5">-$2,140</p>
+              <p class="text-body-sm text-on-surface-muted">1.1% refund rate</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Enrollment Report (5 cols) -->
+        <article aria-label="Enrollment report" class="xl:col-span-5 bg-surface-card border border-outline-subtle rounded-lg p-6 space-y-5">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h2 class="font-headline font-semibold text-headline-sm uppercase tracking-wide text-on-surface">Enrollment Report</h2>
+              <p class="text-body-sm text-on-surface-muted">4,280 new student enrollments by craft category</p>
+            </div>
+            <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold tabular-nums">
+              +14.2%
+            </span>
+          </div>
+
+          <div class="space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Crochet</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">1,140</strong> • 82% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 88%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Pottery &amp; Clay</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">960</strong> • 79% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 76%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Painting</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">790</strong> • 74% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 64%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Embroidery</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">540</strong> • 81% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 48%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Candle Making</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">465</strong> • 76% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 40%"></div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-body-sm">
+                <span class="font-semibold text-on-surface">Macramé &amp; Jewelry</span>
+                <span class="text-on-surface-muted tabular-nums"><strong class="text-on-surface">385</strong> • 73% completion</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full rounded-full bg-primary" style="width: 34%"></div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- Top Instructors Table -->
+      <section aria-label="Top instructors report" class="bg-surface-card border border-outline-subtle rounded-lg overflow-hidden">
+        <div class="px-6 py-4 border-b border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline font-semibold text-headline-sm uppercase tracking-wide text-on-surface">Top Instructors</h2>
+            <p class="text-body-sm text-on-surface-muted">Ranked by gross course revenue and verified student enrollments</p>
+          </div>
+          <a href="CraftoraAdminInstructorsDesktop.html" class="inline-flex items-center gap-1.5 text-label-lg font-semibold text-primary-hover hover:underline">
+            <span>View all instructors</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-muted text-on-surface text-label-sm uppercase tracking-wider">
+                <th scope="col" class="py-3.5 pl-6 pr-3 font-semibold">Instructor</th>
+                <th scope="col" class="py-3.5 px-3 font-semibold">Craft Specialty</th>
+                <th scope="col" class="py-3.5 px-3 font-semibold">Courses</th>
+                <th scope="col" class="py-3.5 px-3 font-semibold">Enrollments</th>
+                <th scope="col" class="py-3.5 px-3 font-semibold">Avg. Rating</th>
+                <th scope="col" class="py-3.5 px-3 font-semibold">Gross Revenue</th>
+                <th scope="col" class="py-3.5 pl-3 pr-6 font-semibold text-right">Creator Payout (70%)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-subtle text-body-md">
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="py-3.5 pl-6 pr-3">
+                  <div class="flex items-center gap-3">
+                    <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div>
+                      <p class="font-semibold text-on-surface">Elena Rostova</p>
+                      <p class="text-body-sm text-on-surface-muted">elena@craftora.art</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">Pottery &amp; Clay</span>
+                </td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface font-semibold">1,240</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4.9 ★</td>
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">$61,200</td>
+                <td class="py-3.5 pl-3 pr-6 tabular-nums font-semibold text-primary-hover text-right">$42,840</td>
+              </tr>
+
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="py-3.5 pl-6 pr-3">
+                  <div class="flex items-center gap-3">
+                    <img src="../../images/instructor_marcus.jpg" alt="Marcus Vance" class="w-9 h-9 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div>
+                      <p class="font-semibold text-on-surface">Marcus Vance</p>
+                      <p class="text-body-sm text-on-surface-muted">marcus@craftora.art</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">Crochet</span>
+                </td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">3</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface font-semibold">980</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4.8 ★</td>
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">$44,100</td>
+                <td class="py-3.5 pl-3 pr-6 tabular-nums font-semibold text-primary-hover text-right">$30,870</td>
+              </tr>
+
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="py-3.5 pl-6 pr-3">
+                  <div class="flex items-center gap-3">
+                    <img src="../../images/instructor_clara.jpg" alt="Clara Lin" class="w-9 h-9 rounded-full object-cover border border-outline-subtle shrink-0">
+                    <div>
+                      <p class="font-semibold text-on-surface">Clara Lin</p>
+                      <p class="text-body-sm text-on-surface-muted">clara@craftora.art</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">Painting</span>
+                </td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">5</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface font-semibold">860</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4.9 ★</td>
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">$38,700</td>
+                <td class="py-3.5 pl-3 pr-6 tabular-nums font-semibold text-primary-hover text-right">$27,090</td>
+              </tr>
+
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="py-3.5 pl-6 pr-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-surface-muted text-secondary font-semibold flex items-center justify-center text-label-sm shrink-0">MP</span>
+                    <div>
+                      <p class="font-semibold text-on-surface">Maya Patel</p>
+                      <p class="text-body-sm text-on-surface-muted">maya@craftora.art</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">Embroidery</span>
+                </td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">2</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface font-semibold">540</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4.7 ★</td>
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">$22,140</td>
+                <td class="py-3.5 pl-3 pr-6 tabular-nums font-semibold text-primary-hover text-right">$15,498</td>
+              </tr>
+
+              <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+                <td class="py-3.5 pl-6 pr-3">
+                  <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-full bg-surface-muted text-secondary font-semibold flex items-center justify-center text-label-sm shrink-0">JB</span>
+                    <div>
+                      <p class="font-semibold text-on-surface">Julian Brooks</p>
+                      <p class="text-body-sm text-on-surface-muted">julian@craftora.art</p>
+                    </div>
+                  </div>
+                </td>
+                <td class="py-3.5 px-3">
+                  <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">Candle Making</span>
+                </td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">2</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface font-semibold">410</td>
+                <td class="py-3.5 px-3 tabular-nums text-on-surface">4.8 ★</td>
+                <td class="py-3.5 px-3 tabular-nums font-semibold text-on-surface">$18,780</td>
+                <td class="py-3.5 pl-3 pr-6 tabular-nums font-semibold text-primary-hover text-right">$13,146</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const preset = document.getElementById('date-preset');
+      const startInput = document.getElementById('date-start');
+      const endInput = document.getElementById('date-end');
+      const rangeBadge = document.getElementById('range-badge');
+      const kpiRevenue = document.getElementById('kpi-revenue');
+      const kpiPayouts = document.getElementById('kpi-payouts');
+      const kpiEnrollments = document.getElementById('kpi-enrollments');
+      const toast = document.getElementById('export-toast');
+      const toastMsg = document.getElementById('export-toast-msg');
+
+      const presets = {
+        '30d': { start: '2026-11-18', end: '2026-12-18', label: 'Nov 18 – Dec 18, 2026', rev: '$184,920', pay: '$129,444', enr: '4,280' },
+        '90d': { start: '2026-09-19', end: '2026-12-18', label: 'Sep 19 – Dec 18, 2026', rev: '$512,400', pay: '$358,680', enr: '11,940' },
+        'ytd': { start: '2026-01-01', end: '2026-12-18', label: 'Jan 1 – Dec 18, 2026', rev: '$1,842,600', pay: '$1,289,820', enr: '42,610' }
+      };
+
+      preset.addEventListener('change', () => {
+        const p = presets[preset.value];
+        if (!p) return;
+        startInput.value = p.start;
+        endInput.value = p.end;
+        rangeBadge.textContent = p.label;
+        kpiRevenue.textContent = p.rev;
+        kpiPayouts.textContent = p.pay;
+        kpiEnrollments.textContent = p.enr;
+      });
+
+      function showExport(format) {
+        toastMsg.textContent = `Craftora Admin Report (${rangeBadge.textContent}) exported as ${format}.`;
+        toast.hidden = false;
+      }
+
+      document.getElementById('export-csv-btn').addEventListener('click', () => showExport('CSV'));
+      document.getElementById('export-pdf-btn').addEventListener('click', () => showExport('PDF'));
+      document.getElementById('close-toast').addEventListener('click', () => { toast.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

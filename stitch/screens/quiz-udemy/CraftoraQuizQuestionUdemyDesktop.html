@@ -1,0 +1,463 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Quiz Question (Udemy Layout)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- UDEMY-STYLE DARK COURSE PLAYER HEADER -->
+  <header class="sticky top-0 z-30 bg-secondary text-on-secondary border-b border-on-secondary/15">
+    <div class="w-full px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="CraftoraQuizIntroUdemyDesktop.html" class="flex items-center gap-2.5 text-on-secondary shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-base tracking-wider">C</span>
+          <span class="font-headline font-bold text-lg tracking-wide uppercase">Craftora</span>
+        </a>
+        <span class="h-5 w-px bg-on-secondary/20 shrink-0" aria-hidden="true"></span>
+        <span class="text-body-md font-semibold text-on-secondary truncate">Clay Moisture &amp; Kiln Safety Quiz</span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-on-secondary/10 border border-on-secondary/20 text-on-secondary" aria-live="polite">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">timer</span>
+          <span id="quiz-timer" class="font-semibold text-label-lg tabular-nums">08:42</span>
+        </div>
+        <a href="CraftoraQuizIntroUdemyDesktop.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-on-secondary/30 text-label-sm font-semibold text-on-secondary hover:bg-on-secondary/10 transition-colors duration-state-change">
+          <span>Save &amp; Exit</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- UDEMY SPLIT PLAYER: MAIN QUIZ STAGE + RIGHT COURSE CONTENT SIDEBAR -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- MAIN QUIZ STAGE -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between bg-surface">
+
+      <!-- Top Progress Bar (Udemy Practice Test Strip) -->
+      <div class="border-b border-outline-subtle bg-surface-card px-6 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <span id="q-counter-label" class="text-label-lg font-semibold text-on-surface">Question 1 of 5 • Multiple Choice</span>
+          <div class="hidden sm:flex items-center gap-1.5">
+            <button type="button" data-q-dot="0" class="q-dot w-8 h-8 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center" aria-current="step">1</button>
+            <button type="button" data-q-dot="1" class="q-dot w-8 h-8 rounded-full border border-outline bg-surface text-on-surface-muted text-label-sm font-semibold flex items-center justify-center hover:bg-surface-muted">2</button>
+            <button type="button" data-q-dot="2" class="q-dot w-8 h-8 rounded-full border border-outline bg-surface text-on-surface-muted text-label-sm font-semibold flex items-center justify-center hover:bg-surface-muted">3</button>
+            <button type="button" data-q-dot="3" class="q-dot w-8 h-8 rounded-full border border-outline bg-surface text-on-surface-muted text-label-sm font-semibold flex items-center justify-center hover:bg-surface-muted">4</button>
+            <button type="button" data-q-dot="4" class="q-dot w-8 h-8 rounded-full border border-outline bg-surface text-on-surface-muted text-label-sm font-semibold flex items-center justify-center hover:bg-surface-muted">5</button>
+          </div>
+        </div>
+
+        <button type="button" class="flag-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-label-sm font-semibold text-on-surface-muted hover:text-primary-hover hover:bg-surface-muted transition-colors">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+          <span>Flag for Review</span>
+        </button>
+      </div>
+
+      <!-- Question Content Area -->
+      <div class="max-w-[780px] w-full mx-auto px-6 lg:px-12 py-10 flex-1">
+
+        <!-- Variant 1: Multiple Choice (Q1) -->
+        <div id="question-panel-0" class="question-panel">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-4">
+            Multiple Choice • 1 Point
+          </span>
+          <h1 class="font-headline font-semibold text-headline-md text-on-surface leading-snug">
+            When trimming a wheel-thrown mug, what tactile cue tells you the clay has reached the ideal leather-hard stage?
+          </h1>
+          <p class="text-body-md text-on-surface-muted mt-2">
+            Select the single best answer based on Module 2 studio demonstrations.
+          </p>
+
+          <div class="mt-7 space-y-3" role="radiogroup" aria-label="Multiple choice options">
+            <button type="button" data-option="A" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+              <span class="text-body-md text-on-surface flex-1">A. The rim bends easily under gentle finger pressure and leaves clay residue on your palm.</span>
+            </button>
+
+            <button type="button" data-option="B" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border-2 border-primary bg-surface-muted/70 transition-colors duration-state-change" aria-checked="true">
+              <span class="w-5 h-5 rounded-full border-[6px] border-primary bg-surface-card shrink-0"></span>
+              <span class="text-body-md font-semibold text-on-surface flex-1">B. The mug holds its shape firmly, feels cool like cheddar cheese, and produces clean ribbon curls when trimmed.</span>
+            </button>
+
+            <button type="button" data-option="C" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+              <span class="text-body-md text-on-surface flex-1">C. The surface has turned pale and chalky, creating fine dust when brushed with a trimming loop.</span>
+            </button>
+
+            <button type="button" data-option="D" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+              <span class="text-body-md text-on-surface flex-1">D. Water still pools inside the foot ring when the mug is inverted on the wheel head.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Variant 2: True / False (Q2) -->
+        <div id="question-panel-1" class="question-panel" hidden>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-4">
+            True or False • 1 Point
+          </span>
+          <h2 class="font-headline font-semibold text-headline-md text-on-surface leading-snug">
+            Loading a mug with thicker, damp handles directly into a fast bisque firing is safe as long as the mug body feels dry to the touch.
+          </h2>
+          <p class="text-body-md text-on-surface-muted mt-2">
+            Choose whether this studio statement is True or False.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7" role="radiogroup" aria-label="True or False">
+            <button type="button" data-tf="true" class="tf-option flex flex-col items-start justify-between p-6 min-h-[112px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-muted" aria-hidden="true">check_circle</span>
+              <div class="text-left mt-3">
+                <p class="font-headline font-semibold text-headline-sm uppercase text-on-surface">True</p>
+                <p class="text-body-sm text-on-surface-muted">Safe to bisque immediately</p>
+              </div>
+            </button>
+            <button type="button" data-tf="false" class="tf-option flex flex-col items-start justify-between p-6 min-h-[112px] rounded-md border-2 border-primary bg-surface-muted/70 transition-colors" aria-checked="true">
+              <span class="material-symbols-outlined text-[24px] text-primary-hover" aria-hidden="true">cancel</span>
+              <div class="text-left mt-3">
+                <p class="font-headline font-semibold text-headline-sm uppercase text-on-surface">False</p>
+                <p class="text-body-sm text-on-surface-muted">Trapped moisture risks cracking</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Variant 3: Short-Answer Textarea (Q3) -->
+        <div id="question-panel-2" class="question-panel" hidden>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-4">
+            Short Answer • AI Coach Reviewed
+          </span>
+          <h2 class="font-headline font-semibold text-headline-md text-on-surface leading-snug">
+            In 2–3 sentences, explain why slow preheating (candling) at 80–95°C prevents clay steam explosions during bisque firing.
+          </h2>
+          <p class="text-body-md text-on-surface-muted mt-2">
+            Write in your own words. Craftora&#39;s AI Craft Coach will review your explanation and give personalized studio feedback.
+          </p>
+
+          <div class="mt-7">
+            <label for="short-answer-input" class="block text-label-lg font-semibold text-on-surface mb-2">Your Answer</label>
+            <textarea id="short-answer-input" rows="5" class="w-full rounded-md border border-outline bg-surface-card p-4 text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary">Holding the kiln just below 100°C lets any hidden moisture in the base or handle join evaporate slowly as vapor before it turns into pressurized steam. When the temperature rises too fast, trapped water boils inside the clay pores and can blow apart thick sections.</textarea>
+            <div class="flex flex-wrap items-center justify-between gap-2 mt-2">
+              <span class="inline-flex items-center gap-1.5 text-body-sm text-on-surface-muted">
+                <span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">auto_awesome</span>
+                Evaluated on moisture physics &amp; kiln venting clarity
+              </span>
+              <span id="char-count" class="text-body-sm text-on-surface-muted tabular-nums">268 / 500 characters</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Variant 4: Multiple Choice (Q4) -->
+        <div id="question-panel-3" class="question-panel" hidden>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-4">
+            Multiple Choice • 1 Point
+          </span>
+          <h2 class="font-headline font-semibold text-headline-md text-on-surface leading-snug">
+            Why should newly attached mug handles dry under a loose plastic tent for the first 24 hours?
+          </h2>
+          <div class="mt-7 space-y-3" role="radiogroup" aria-label="Question 4 options">
+            <button type="button" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border-2 border-primary bg-surface-muted/70">
+              <span class="w-5 h-5 rounded-full border-[6px] border-primary bg-surface-card shrink-0"></span>
+              <span class="text-body-md font-semibold text-on-surface flex-1">A. It equalizes moisture between the wetter handle and drier mug body so the join doesn&#39;t pull apart.</span>
+            </button>
+            <button type="button" class="mcq-option w-full text-left flex items-center gap-4 p-4 min-h-[60px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline">
+              <span class="w-5 h-5 rounded-full border-2 border-outline shrink-0"></span>
+              <span class="text-body-md text-on-surface flex-1">B. It accelerates surface evaporation so the mug can be glazed the same afternoon.</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Variant 5: True / False (Q5) -->
+        <div id="question-panel-4" class="question-panel" hidden>
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-4">
+            True or False • 1 Point
+          </span>
+          <h2 class="font-headline font-semibold text-headline-md text-on-surface leading-snug">
+            Leaving the top peephole plug slightly open during early bisque firing helps moisture and organic burnout gases escape cleanly.
+          </h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-7">
+            <button type="button" class="tf-option flex flex-col items-start justify-between p-6 min-h-[112px] rounded-md border-2 border-primary bg-surface-muted/70">
+              <span class="material-symbols-outlined text-[24px] text-primary-hover" aria-hidden="true">check_circle</span>
+              <div class="text-left mt-3">
+                <p class="font-headline font-semibold text-headline-sm uppercase text-on-surface">True</p>
+                <p class="text-body-sm text-on-surface-muted">Proper venting prevents steaming</p>
+              </div>
+            </button>
+            <button type="button" class="tf-option flex flex-col items-start justify-between p-6 min-h-[112px] rounded-md border border-outline-subtle bg-surface-card hover:border-outline">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-muted" aria-hidden="true">cancel</span>
+              <div class="text-left mt-3">
+                <p class="font-headline font-semibold text-headline-sm uppercase text-on-surface">False</p>
+                <p class="text-body-sm text-on-surface-muted">Kilns must stay sealed from 0°C</p>
+              </div>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Udemy-style Bottom Test Navigation Bar -->
+      <div class="border-t border-outline-subtle bg-surface-card px-6 lg:px-12 h-20 flex items-center justify-between gap-4">
+        <button id="prev-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-full border border-outline text-label-lg font-semibold text-on-surface hover:bg-surface-muted transition-colors duration-state-change disabled:opacity-40" disabled>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span>Previous</span>
+        </button>
+
+        <div class="hidden sm:flex items-center gap-1.5 bg-surface border border-outline-subtle rounded-full p-1">
+          <button type="button" data-q-jump="0" class="q-jump px-3 py-1 rounded-full text-label-sm font-semibold bg-surface-muted text-on-surface">MCQ</button>
+          <button type="button" data-q-jump="1" class="q-jump px-3 py-1 rounded-full text-label-sm font-semibold text-on-surface-muted hover:text-on-surface">True/False</button>
+          <button type="button" data-q-jump="2" class="q-jump px-3 py-1 rounded-full text-label-sm font-semibold text-on-surface-muted hover:text-on-surface">Short Answer</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button id="next-btn" type="button" class="inline-flex items-center justify-center gap-2 px-7 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold transition-colors duration-state-change">
+            <span>Next Question</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </button>
+
+          <a id="submit-btn" href="CraftoraQuizResultUdemyDesktop.html" class="hidden inline-flex items-center justify-center gap-2 px-7 min-h-[44px] rounded-full bg-secondary hover:bg-primary-hover text-on-secondary text-label-lg font-semibold transition-colors duration-state-change">
+            <span>Finish Test</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT COURSE CONTENT CURRICULUM SIDEBAR -->
+    <aside class="w-full lg:w-80 xl:w-96 shrink-0 bg-surface-card border-t lg:border-t-0 lg:border-l border-outline-subtle flex flex-col">
+      <div class="px-5 h-14 border-b border-outline-subtle flex items-center justify-between">
+        <h2 class="font-title font-semibold text-title-md text-on-surface">Course content</h2>
+        <span class="text-label-sm font-semibold text-on-surface-muted tabular-nums">6 / 14</span>
+      </div>
+
+      <div class="divide-y divide-outline-subtle">
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title font-semibold text-body-md text-on-surface">Section 1: Wheel Throwing Foundations</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </div>
+          <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">4 / 4 • 42m</p>
+        </div>
+
+        <div>
+          <div class="p-4 bg-surface/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title font-semibold text-body-md text-on-surface">Section 2: Trimming, Handles &amp; Kiln Safety</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_less</span>
+            </div>
+            <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">3 / 4 • 38m</p>
+          </div>
+
+          <ul class="divide-y divide-outline-subtle/60">
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.1 Leather-Hard Trimming Cues</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">11m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.2 Pulling &amp; Attaching Mug Handles</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">14m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.3 Slow Preheating &amp; Moisture Venting</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">8m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3.5 bg-surface-muted flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" aria-hidden="true">quiz</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-semibold text-on-surface">2.4 Quiz: Clay Moisture &amp; Kiln Safety</p>
+                <p class="text-label-sm text-primary-hover font-semibold mt-0.5">In progress • 5 questions</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title font-semibold text-body-md text-on-surface">Section 3: Glazing &amp; Surface Texture</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </div>
+          <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">0 / 6 • 51m</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const labels = [
+        'Question 1 of 5 • Multiple Choice',
+        'Question 2 of 5 • True / False',
+        'Question 3 of 5 • Short Answer',
+        'Question 4 of 5 • Multiple Choice',
+        'Question 5 of 5 • True / False'
+      ];
+      let current = 0;
+      const panels = document.querySelectorAll('.question-panel');
+      const dots = document.querySelectorAll('.q-dot');
+      const jumps = document.querySelectorAll('.q-jump');
+      const counterLabel = document.getElementById('q-counter-label');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const submitBtn = document.getElementById('submit-btn');
+
+      function showQuestion(index) {
+        current = Math.max(0, Math.min(4, index));
+        panels.forEach((p, i) => {
+          if (i === current) p.removeAttribute('hidden');
+          else p.setAttribute('hidden', '');
+        });
+        dots.forEach((d, i) => {
+          if (i === current) {
+            d.className = 'q-dot w-8 h-8 rounded-full bg-primary text-on-primary text-label-sm font-semibold flex items-center justify-center';
+            d.setAttribute('aria-current', 'step');
+          } else {
+            d.className = 'q-dot w-8 h-8 rounded-full border border-outline bg-surface text-on-surface-muted text-label-sm font-semibold flex items-center justify-center hover:bg-surface-muted';
+            d.removeAttribute('aria-current');
+          }
+        });
+        jumps.forEach((j) => {
+          const target = Number(j.getAttribute('data-q-jump'));
+          j.className = target === current
+            ? 'q-jump px-3 py-1 rounded-full text-label-sm font-semibold bg-surface-muted text-on-surface'
+            : 'q-jump px-3 py-1 rounded-full text-label-sm font-semibold text-on-surface-muted hover:text-on-surface';
+        });
+        counterLabel.textContent = labels[current];
+        prevBtn.disabled = current === 0;
+        if (current === 4) {
+          nextBtn.classList.add('hidden');
+          submitBtn.classList.remove('hidden');
+        } else {
+          nextBtn.classList.remove('hidden');
+          submitBtn.classList.add('hidden');
+        }
+      }
+
+      dots.forEach((d) => d.addEventListener('click', () => showQuestion(Number(d.getAttribute('data-q-dot')))));
+      jumps.forEach((j) => j.addEventListener('click', () => showQuestion(Number(j.getAttribute('data-q-jump')))));
+      prevBtn.addEventListener('click', () => showQuestion(current - 1));
+      nextBtn.addEventListener('click', () => showQuestion(current + 1));
+
+      const textarea = document.getElementById('short-answer-input');
+      const charCount = document.getElementById('char-count');
+      if (textarea && charCount) {
+        textarea.addEventListener('input', () => {
+          charCount.textContent = textarea.value.length + ' / 500 characters';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

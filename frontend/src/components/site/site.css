@@ -1,0 +1,566 @@
+/* Shared styles of the public pages (home and courses).
+   The colours, radii and type sizes come from the Stitch design. */
+.site {
+  --brown: #3b281b;
+  --cream: #f8f5f0;
+  --card: #fffcf9;
+  --beige: #e8ddd1;
+  --primary: #a66032;
+  --primary-hover: #8f4d21;
+  --taupe: #bba38d;
+  --ink: #211b17;
+  --muted: #6b615a;
+  --headline: 'Oswald', sans-serif;
+
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 24px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.site main {
+  flex: 1;
+}
+
+.site h1,
+.site h2,
+.site h3,
+.site p {
+  margin: 0;
+}
+
+.site a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.site .visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+.site-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-right: 64px;
+  padding-left: 64px;
+}
+
+/* type */
+.site .headline {
+  font-family: var(--headline);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 48px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.site .eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: var(--primary-hover);
+}
+
+/* buttons */
+.site .pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 24px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--card);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.site .pill-button:hover {
+  background: var(--primary-hover);
+}
+
+.site .pill-button:active {
+  transform: scale(0.98);
+}
+
+.site .pill-button.is-outline {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.site .pill-button.is-outline:hover {
+  background: var(--beige);
+}
+
+.site .pill-button.is-light {
+  background: var(--card);
+  color: var(--ink);
+}
+
+.site .pill-button.is-light:hover {
+  background: var(--beige);
+}
+
+.site .pill-button.is-large {
+  min-height: 54px;
+  padding: 14px 34px;
+  font-size: 16px;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--beige);
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--ink);
+  transition: background-color 0.15s ease-out;
+}
+
+.icon-button:hover {
+  background: var(--beige);
+}
+
+/* logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.logo-name {
+  font-family: var(--headline);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.logo-light .logo-mark {
+  background: var(--cream);
+  color: var(--brown);
+}
+
+/* top bar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  border-bottom: 1px solid var(--beige);
+  background: var(--cream);
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  height: 80px;
+}
+
+.site-nav-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  min-width: 0;
+}
+
+.site-nav-browse {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.15s ease-out;
+}
+
+.site-nav-browse:hover,
+.site-nav-browse.active {
+  color: var(--primary-hover);
+}
+
+.site-nav-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 320px;
+}
+
+.site-nav-search svg {
+  position: absolute;
+  left: 14px;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.site-nav-search input {
+  width: 100%;
+  padding: 8px 16px 8px 40px;
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.site-nav-search input::placeholder {
+  color: var(--muted);
+}
+
+.site-nav-search input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+}
+
+/* the search icon stands in for the search box on narrow screens */
+.site-nav-search-button {
+  display: none;
+}
+
+.site-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-nav-login {
+  padding: 8px 12px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.site-nav-login:hover {
+  color: var(--primary-hover);
+}
+
+/* course card */
+.course-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(59, 40, 27, 0.06);
+}
+
+.course-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 192px;
+  background: var(--beige);
+  color: var(--primary);
+}
+
+.course-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.course-badge {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 252, 249, 0.95);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.course-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+}
+
+.site .course-body h3 {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  text-wrap: balance;
+}
+
+.course-instructor {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+/* the instructor's initial, in place of a photo */
+.course-instructor span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.course-rating {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.course-rating svg {
+  color: var(--primary);
+}
+
+.course-rating strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-top: 1px solid var(--beige);
+}
+
+.course-price {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.course-price.is-free {
+  color: var(--primary);
+}
+
+.site .course-footer .pill-button {
+  padding: 8px 20px;
+}
+
+.course-skeleton {
+  min-height: 420px;
+  border-radius: 24px;
+  background: linear-gradient(100deg, var(--beige) 30%, #f1e9df 50%, var(--beige) 70%);
+  background-size: 200% 100%;
+  animation: course-shimmer 1.400s linear infinite;
+}
+
+@keyframes course-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .course-skeleton {
+    animation: none;
+  }
+}
+
+.sample-note {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* footer */
+.site-footer {
+  margin-top: auto;
+  padding: 56px 0 32px;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 32px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid rgba(248, 245, 240, 0.15);
+}
+
+.site .site-footer h3 {
+  margin-bottom: 12px;
+  font-family: var(--headline);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+.site-footer ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 20px;
+  color: rgba(248, 245, 240, 0.8);
+}
+
+.site-footer ul button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  text-align: left;
+}
+
+.site-footer ul a:hover,
+.site-footer ul button:hover,
+.site-footer-bar a:hover {
+  color: var(--cream);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.site-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding-top: 32px;
+  font-size: 13px;
+  color: rgba(248, 245, 240, 0.7);
+}
+
+.site-footer :focus-visible {
+  outline-color: var(--cream);
+}
+
+/* smaller screens */
+@media (max-width: 1279px) {
+  .site-nav-teach {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .site-nav-search {
+    display: none;
+  }
+
+  .site-nav-search-button {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .site .headline {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .site-nav-left {
+    gap: 20px;
+  }
+
+  .site-footer {
+    padding-top: 48px;
+  }
+
+  .site-footer-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-nav-browse,
+  .site-nav-login {
+    display: none;
+  }
+
+  .site-nav-inner {
+    gap: 12px;
+  }
+
+  .site-nav-actions {
+    gap: 8px;
+  }
+
+  .site .site-nav .pill-button {
+    padding: 10px 16px;
+  }
+}

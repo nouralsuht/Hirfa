@@ -1,241 +1,938 @@
-/* shared */
-.eyebrow {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 2.5px;
-  text-transform: uppercase;
-  color: var(--terracotta);
-  margin-bottom: 16px;
+/* Home page sections, after the Stitch "Home" screen. Shared pieces (top bar,
+   buttons, footer) are in components/site/site.css. */
+
+.site [id] {
+  scroll-margin-top: 96px;
+}
+
+.band {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.band.is-small {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+
+.band.is-last {
+  padding-top: 0;
 }
 
 .section-head {
-  margin-bottom: 44px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
 }
 
-.section-head h2,
-.teach h2 {
-  font-size: clamp(34px, 4.4vw, 54px);
-  color: var(--maroon);
-  letter-spacing: -0.5px;
+.section-head > div {
+  display: grid;
+  gap: 8px;
 }
 
-/* hero */
+.site .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--primary-hover);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.site .text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 1. hero */
 .hero {
-  padding: 40px 0 90px;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 48px;
+  padding-top: 56px;
+  padding-bottom: 48px;
 }
 
-.hero-inner {
+.hero-text,
+.hero-copy {
+  display: grid;
+  gap: 24px;
+}
+
+.hero-copy {
+  gap: 12px;
+}
+
+.site .hero h1 {
+  font-family: var(--headline);
+  font-size: clamp(32px, 4.4vw, 64px);
+  font-weight: 700;
+  line-height: 1.07;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hero-lead {
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.signup-card {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: 0 1px 2px rgba(59, 40, 27, 0.06);
+}
+
+.signup-card form {
+  display: grid;
+  gap: 12px;
+}
+
+.site .signup-option {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid var(--taupe);
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 0.15s ease-out;
+}
+
+.site .signup-option:hover {
+  background: var(--beige);
+}
+
+.signup-option svg {
+  color: var(--primary-hover);
+}
+
+.signup-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.signup-or::before,
+.signup-or::after {
+  flex: 1;
+  height: 1px;
+  background: var(--beige);
+  content: '';
+}
+
+.signup-card input {
+  width: 100%;
+  padding: 12px 20px;
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--ink);
+  font: inherit;
+}
+
+.signup-card input::placeholder {
+  color: var(--muted);
+}
+
+.signup-card input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 0;
+}
+
+.site .signup-card .pill-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 14px 24px;
+  font-size: 14px;
+}
+
+.signup-terms {
+  padding-top: 4px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.site .signup-terms a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* photo collage */
+.mosaic {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: 16px;
+}
+
+.mosaic-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.mosaic-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.mosaic-tile {
+  position: relative;
+  display: block;
+  height: 192px;
+  margin: 0;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--beige);
+}
+
+.mosaic-tile.is-wide {
+  height: 288px;
+}
+
+.mosaic-tile.is-short {
+  height: 208px;
+}
+
+.mosaic-tile.is-feature {
+  flex: 1;
+  height: auto;
+  min-height: 200px;
+}
+
+.mosaic-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mosaic-tile figcaption {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(255, 252, 249, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.mosaic-tile.is-feature span,
+.craft-card span {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 16px;
+  background: linear-gradient(to top, rgba(59, 40, 27, 0.95), rgba(59, 40, 27, 0.65) 45%, rgba(59, 40, 27, 0) 80%);
+  color: var(--cream);
+}
+
+.mosaic-tile small,
+.craft-card small {
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.mosaic-tile strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.mosaic-tile.is-feature img,
+.craft-card img {
+  transition: transform 0.4s ease-out;
+}
+
+.mosaic-tile.is-feature:hover img,
+.craft-card:hover img {
+  transform: scale(1.04);
+}
+
+/* 2. category strip */
+.category-strip {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  border-top: 1px solid var(--beige);
+  border-bottom: 1px solid var(--beige);
+}
+
+.category-strip ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.category-strip button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--beige);
+  border-radius: 32px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: left;
+  transition: border-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+.category-strip button:hover {
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+
+.category-strip span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--primary);
+}
+
+.category-strip img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 3. creative learning made easy */
+.easy-panel {
   display: grid;
   grid-template-columns: 1fr 1fr;
   align-items: center;
   gap: 32px;
+  padding: 48px;
+  border: 1px solid var(--beige);
+  border-radius: 24px;
+  background: var(--card);
 }
 
-.hero h1 {
-  font-size: clamp(46px, 6.4vw, 88px);
-  color: var(--maroon);
-  letter-spacing: -1.5px;
-  line-height: 1.02;
+.easy-panel > div {
+  display: grid;
+  gap: 24px;
 }
 
-.hero-lead {
-  margin-top: 26px;
-  max-width: 480px;
-  font-size: 19px;
+.check-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 18px;
+  line-height: 28px;
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.check-list span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--primary-hover);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stat-grid li {
+  display: grid;
+  gap: 4px;
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--cream);
+}
+
+.stat-grid strong {
+  font-family: var(--headline);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 48px;
+  color: var(--primary-hover);
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-grid span {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.stat-grid small {
+  font-size: 13px;
+  line-height: 20px;
   color: var(--muted);
 }
 
-.hero-buttons {
+/* 4. courses */
+.course-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-top: 36px;
+  gap: 8px;
+  margin-bottom: 32px;
 }
 
-/* crafts */
-.crafts {
-  padding: 30px 0 100px;
+.course-tabs button {
+  padding: 8px 20px;
+  border: 1px solid var(--beige);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 0.15s ease-out;
 }
 
-.crafts-grid {
+.course-tabs button:hover {
+  background: var(--beige);
+}
+
+.course-tabs button[aria-pressed='true'] {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.class-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 
-.craft-card {
-  min-height: 190px;
-  padding: 28px;
-  border-radius: 18px;
+.class-grid .course-skeleton {
+  min-height: 330px;
+  border-radius: 16px;
+}
+
+.class-card {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+  transition: border-color 0.15s ease-out;
+}
+
+.class-card:hover {
+  border-color: var(--taupe);
+}
+
+.class-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 176px;
+  background: var(--beige);
+  color: var(--primary);
+}
+
+.class-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.class-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--brown);
+  color: var(--cream);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+
+.class-body {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+}
+
+.class-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.site .class-body h3 {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.site .class-body h3 a:hover {
+  color: var(--primary-hover);
+}
+
+.class-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px 16px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.class-foot-end {
+  display: flex;
+  align-items: center;
   gap: 8px;
 }
 
-.craft-card h3 {
-  font-size: 28px;
+.class-foot strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 
-.craft-card p {
-  font-size: 16px;
-  opacity: 0.85;
-}
-
-.craft-terracotta {
-  background: var(--terracotta);
-  color: var(--cream);
-}
-
-.craft-sand {
-  background: var(--sand);
-  color: var(--maroon);
-}
-
-.craft-olive {
-  background: var(--olive);
-  color: var(--cream);
-}
-
-.craft-rose {
-  background: var(--rose);
-  color: var(--maroon);
-}
-
-.craft-maroon {
-  background: var(--maroon);
-  color: var(--cream);
-}
-
-/* how it works */
-.steps {
-  padding: 100px 0;
-  background: var(--sand);
-}
-
-.steps-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.class-foot button {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
-}
-
-.step {
-  border-top: 1.5px solid var(--maroon);
-  padding-top: 24px;
-}
-
-.step-number {
-  display: block;
-  font-family: var(--serif);
-  font-size: 44px;
-  line-height: 1;
-  color: var(--terracotta);
-  margin-bottom: 18px;
-}
-
-.step h3 {
-  font-size: 26px;
-  color: var(--maroon);
-  margin-bottom: 10px;
-}
-
-.step p {
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
   color: var(--muted);
 }
 
-/* teach */
-.teach {
-  padding: 100px 0;
-  background: var(--terracotta);
+.class-foot button:hover {
+  background: var(--beige);
+}
+
+.class-foot button[aria-pressed='true'] {
+  color: var(--primary-hover);
+}
+
+.grid-empty {
+  padding: 48px 24px;
+  border: 1px dashed var(--taupe);
+  border-radius: 16px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.band .sample-note {
+  margin-top: 20px;
+}
+
+/* 5. dark panel */
+.dark-panel,
+.teach-panel {
+  border-radius: 24px;
+  background: var(--brown);
   color: var(--cream);
 }
 
-.teach-inner {
+.dark-panel {
+  padding: 56px;
+}
+
+.dark-panel .section-head {
+  margin-bottom: 40px;
+}
+
+.site .dark-panel .eyebrow,
+.site .teach-panel .eyebrow {
+  color: rgba(248, 245, 240, 0.75);
+}
+
+.dark-panel :focus-visible,
+.teach-panel :focus-visible {
+  outline-color: var(--cream);
+}
+
+.journey-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 48px;
-  align-items: end;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.teach .eyebrow {
-  color: var(--sand);
+.journey-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid rgba(248, 245, 240, 0.15);
+  border-radius: 16px;
+  background: rgba(255, 252, 249, 0.1);
 }
 
-.teach h2 {
+.journey-grid img {
+  width: 100%;
+  height: 176px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.site .journey-grid h3 {
+  font-family: var(--headline);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+.journey-grid p {
+  color: rgba(248, 245, 240, 0.85);
+}
+
+/* 6. tall photo cards */
+.section-intro {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.section-intro p {
+  max-width: 42rem;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--muted);
+}
+
+.craft-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.craft-card {
+  position: relative;
+  display: block;
+  height: 384px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: var(--beige);
+}
+
+.craft-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.craft-card span {
+  padding: 24px;
+  color: rgba(248, 245, 240, 0.9);
+}
+
+.craft-card small {
+  color: var(--cream);
+  letter-spacing: 1.6px;
+}
+
+.craft-card strong {
+  font-family: var(--headline);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 34px;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
   color: var(--cream);
 }
 
-.teach-text p {
-  font-size: 19px;
-  margin-bottom: 28px;
+/* 7. reasons */
+.site .reasons-title {
+  margin-bottom: 32px;
 }
 
-/* footer */
-.footer {
-  background: var(--ink);
-  color: var(--sand);
-  padding: 44px 0;
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.footer-inner {
+.reason-grid li {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  flex-direction: column;
   justify-content: space-between;
   gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
 }
 
-.footer-logo {
-  font-family: var(--serif);
-  font-size: 28px;
-  color: var(--cream);
+.reason-grid strong {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--primary-hover);
 }
 
-.footer-links {
+/* 8. become an instructor */
+.teach-panel {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  align-items: center;
+  overflow: hidden;
+}
+
+.teach-panel > div {
+  display: grid;
+  justify-items: start;
+  gap: 20px;
+  padding: 56px;
+}
+
+.teach-panel p:not(.eyebrow) {
+  max-width: 36rem;
+  font-size: 18px;
+  line-height: 28px;
+  color: rgba(248, 245, 240, 0.85);
+}
+
+.teach-panel img {
+  width: 100%;
+  height: 384px;
+  object-fit: cover;
+}
+
+/* 9. questions */
+.faq {
+  display: grid;
+  gap: 12px;
+  max-width: 48rem;
+  margin: 0 auto;
+}
+
+.site .faq .headline {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.faq-item {
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.faq-item button {
   display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-  font-size: 15px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 20px 24px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
 }
 
-.footer-links a:hover {
-  color: var(--cream);
+.faq-item button:focus-visible {
+  outline-offset: -4px;
+  border-radius: 16px;
 }
 
-.footer-copy {
-  font-size: 14px;
-  opacity: 0.7;
+.faq-item svg {
+  flex: none;
+  transition: transform 0.15s ease-out;
+}
+
+.faq-item button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+.faq-item p {
+  padding: 0 24px 20px;
+  color: var(--muted);
 }
 
 /* smaller screens */
-@media (max-width: 900px) {
-  .hero-inner,
-  .teach-inner {
+@media (max-width: 1023px) {
+  .hero {
     grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 40px;
   }
 
-  .hero-art {
-    max-width: 460px;
-  }
-
-  .crafts-grid {
+  .reason-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .steps-list {
+  .easy-panel,
+  .teach-panel {
     grid-template-columns: 1fr;
+  }
+
+  .class-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .teach-panel img {
+    height: 288px;
   }
 }
 
-@media (max-width: 560px) {
-  .crafts-grid {
+@media (max-width: 900px) {
+  .easy-panel,
+  .dark-panel,
+  .teach-panel > div {
+    padding: 32px;
+  }
+
+  .journey-grid,
+  .craft-grid {
     grid-template-columns: 1fr;
   }
 
   .craft-card {
-    min-height: 150px;
+    height: 320px;
+  }
+
+  .section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .band {
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .band.is-last {
+    padding-top: 0;
+  }
+
+  .easy-panel,
+  .dark-panel,
+  .teach-panel > div {
+    padding: 24px 20px;
+  }
+
+  .category-strip ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .class-grid,
+  .reason-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mosaic,
+  .mosaic-pair,
+  .mosaic-column {
+    gap: 10px;
+  }
+
+  .mosaic-tile {
+    height: 130px;
+  }
+
+  .mosaic-tile.is-wide {
+    height: 200px;
+  }
+
+  .mosaic-tile.is-short {
+    height: 150px;
+  }
+
+  .mosaic-tile.is-feature {
+    min-height: 0;
+  }
+
+  .stat-grid li {
+    padding: 16px;
+  }
+
+  .stat-grid strong {
+    font-size: 30px;
+    line-height: 34px;
+  }
+
+  .check-list {
+    font-size: 16px;
+    line-height: 24px;
   }
 }

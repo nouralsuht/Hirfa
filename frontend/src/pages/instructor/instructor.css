@@ -1,0 +1,51 @@
+/* The instructor dashboard. It reuses the cards and tables of the admin area
+   (components/admin/admin.css) under a top bar instead of a sidebar. */
+
+.site.admin.instructor {
+  flex-direction: column;
+}
+
+.in-waiting {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.in-waiting li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3ede5;
+  font-size: 14px;
+}
+
+.in-waiting svg {
+  color: var(--primary);
+}
+
+.in-waiting strong {
+  min-width: 36px;
+  font-family: var(--headline);
+  font-size: 30px;
+  font-variant-numeric: tabular-nums;
+  line-height: 36px;
+}
+
+.in-photo {
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--beige);
+}
+
+.in-photo img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+}
