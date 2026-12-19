@@ -1,0 +1,552 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Instructor Studio Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .star-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Sticky Top Nav (80px) -->
+  <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-sm border-b border-outline-subtle">
+    <div class="max-w-[1440px] mx-auto px-page-x-mobile lg:px-page-x h-20 flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-lg">
+        <a href="../home/CraftoraHomeDesktop.html" class="flex items-center gap-2.5 text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+          <span class="w-9 h-9 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-headline font-bold text-lg tracking-wider">C</span>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase">Craftora</span>
+        </a>
+        <nav aria-label="Instructor navigation" class="hidden md:flex items-center gap-6">
+          <a href="#" class="text-label-lg font-semibold text-on-surface border-b-2 border-primary pb-0.5">Instructor Studio</a>
+          <a href="../courses/CraftoraCoursesDesktop.html" class="text-label-lg font-semibold text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">My Courses</a>
+          <a href="../student-project/CraftoraStudentProjectDesktop.html" class="text-label-lg font-semibold text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Submissions</a>
+          <a href="../reviews/CraftoraReviewsDesktop.html" class="text-label-lg font-semibold text-on-surface-muted hover:text-on-surface transition-colors duration-state-change">Reviews</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <div class="flex items-center gap-2.5 pr-2">
+          <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+          <div class="hidden sm:block text-left">
+            <p class="text-label-sm font-semibold text-on-surface leading-tight">Elena Rostova</p>
+            <p class="text-body-sm text-on-surface-muted leading-tight">Master Ceramicist</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-x-mobile lg:px-page-x py-section-sm space-y-gutter-xl">
+
+    <!-- Header & Quick Actions -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+      <div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider mb-3">
+          Instructor Studio • Pottery &amp; Clay
+        </span>
+        <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+          Welcome Back, Elena Rostova
+        </h1>
+        <p class="text-body-lg text-on-surface-muted mt-1">
+          Track your enrollments, review student ceramic projects, and publish new studio lessons.
+        </p>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="../quiz/CraftoraQuizIntroDesktop.html" class="inline-flex items-center justify-center gap-2 px-6 min-h-[48px] rounded-full border border-outline bg-surface-card text-label-lg font-semibold text-on-surface hover:bg-surface-muted transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+          <span>Create Quiz</span>
+        </a>
+        <button type="button" class="inline-flex items-center justify-center gap-2 px-7 min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span>Create Course</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 4 Stats Cards -->
+    <section aria-label="Studio key metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Total Students</span>
+          <span class="w-9 h-9 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          </span>
+        </div>
+        <p class="font-headline font-bold text-headline-lg text-on-surface">1,482</p>
+        <p class="text-body-sm text-primary-hover font-semibold mt-1">+14% this month</p>
+      </article>
+
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Active Courses</span>
+          <span class="w-9 h-9 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+          </span>
+        </div>
+        <p class="font-headline font-bold text-headline-lg text-on-surface">4</p>
+        <p class="text-body-sm text-on-surface-muted mt-1">3 published • 1 draft</p>
+      </article>
+
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Revenue (MTD)</span>
+          <span class="w-9 h-9 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          </span>
+        </div>
+        <p class="font-headline font-bold text-headline-lg text-on-surface">$12,840</p>
+        <p class="text-body-sm text-primary-hover font-semibold mt-1">+18% vs. last month</p>
+      </article>
+
+      <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Average Rating</span>
+          <span class="w-9 h-9 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center">
+            <span class="material-symbols-outlined star-filled text-[18px]" aria-hidden="true">star</span>
+          </span>
+        </div>
+        <p class="font-headline font-bold text-headline-lg text-on-surface">4.9</p>
+        <p class="text-body-sm text-on-surface-muted mt-1">Across 312 reviews</p>
+      </article>
+    </section>
+
+    <!-- 3 Charts Row -->
+    <section aria-label="Studio analytics charts" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+      <!-- Chart 1: Enrollments Over Time (Line Chart) -->
+      <article class="lg:col-span-6 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Enrollments Over Time</h2>
+            <p class="text-body-sm text-on-surface-muted">Monthly new student enrollments (Jul – Dec)</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">+284 in Dec</span>
+        </div>
+
+        <div class="w-full pt-2">
+          <svg viewBox="0 0 520 190" class="w-full h-48 overflow-visible" aria-label="Enrollments over time line chart">
+            <!-- Horizontal Grid Lines -->
+            <line x1="36" y1="20" x2="505" y2="20" stroke="#E8DDD1" stroke-width="1"></line>
+            <line x1="36" y1="65" x2="505" y2="65" stroke="#E8DDD1" stroke-width="1"></line>
+            <line x1="36" y1="110" x2="505" y2="110" stroke="#E8DDD1" stroke-width="1"></line>
+            <line x1="36" y1="155" x2="505" y2="155" stroke="#E8DDD1" stroke-width="1"></line>
+
+            <!-- Y Axis Labels -->
+            <text x="0" y="24" fill="#6B615A" font-size="11" font-family="DM Sans">300</text>
+            <text x="0" y="69" fill="#6B615A" font-size="11" font-family="DM Sans">200</text>
+            <text x="0" y="114" fill="#6B615A" font-size="11" font-family="DM Sans">100</text>
+            <text x="12" y="159" fill="#6B615A" font-size="11" font-family="DM Sans">0</text>
+
+            <!-- Soft Area Fill -->
+            <polygon points="50,104 138,92 226,78 314,68 402,48 490,28 490,155 50,155" fill="#E8DDD1" fill-opacity="0.45"></polygon>
+
+            <!-- Caramel Line -->
+            <polyline fill="none" stroke="#A66032" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="50,104 138,92 226,78 314,68 402,48 490,28"></polyline>
+
+            <!-- Data Points -->
+            <circle cx="50" cy="104" r="5" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+            <circle cx="138" cy="92" r="5" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+            <circle cx="226" cy="78" r="5" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+            <circle cx="314" cy="68" r="5" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+            <circle cx="402" cy="48" r="5" fill="#FFFCF9" stroke="#A66032" stroke-width="2.5"></circle>
+            <circle cx="490" cy="28" r="6" fill="#A66032" stroke="#FFFCF9" stroke-width="2"></circle>
+
+            <!-- X Axis Labels -->
+            <text x="40" y="178" fill="#6B615A" font-size="12" font-family="DM Sans">Jul</text>
+            <text x="126" y="178" fill="#6B615A" font-size="12" font-family="DM Sans">Aug</text>
+            <text x="214" y="178" fill="#6B615A" font-size="12" font-family="DM Sans">Sep</text>
+            <text x="302" y="178" fill="#6B615A" font-size="12" font-family="DM Sans">Oct</text>
+            <text x="390" y="178" fill="#6B615A" font-size="12" font-family="DM Sans">Nov</text>
+            <text x="478" y="178" fill="#211B17" font-weight="600" font-size="12" font-family="DM Sans">Dec</text>
+          </svg>
+        </div>
+      </article>
+
+      <!-- Chart 2: Rating Trend -->
+      <article class="lg:col-span-3 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between">
+        <div>
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Rating Trend</h2>
+          <p class="text-body-sm text-on-surface-muted">6-month average score</p>
+          <div class="flex items-baseline gap-2 mt-3">
+            <span class="font-headline font-bold text-headline-md text-on-surface">4.9</span>
+            <span class="text-body-sm font-semibold text-primary-hover">+0.2 since July</span>
+          </div>
+        </div>
+
+        <svg viewBox="0 0 240 130" class="w-full h-36 mt-3" aria-label="Rating trend chart">
+          <line x1="10" y1="25" x2="230" y2="25" stroke="#E8DDD1" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="10" y1="65" x2="230" y2="65" stroke="#E8DDD1" stroke-width="1" stroke-dasharray="3 3"></line>
+          <line x1="10" y1="100" x2="230" y2="100" stroke="#E8DDD1" stroke-width="1"></line>
+
+          <polyline fill="none" stroke="#3B281B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="20,82 60,74 100,62 140,56 180,40 220,28"></polyline>
+          <circle cx="20" cy="82" r="4" fill="#3B281B"></circle>
+          <circle cx="60" cy="74" r="4" fill="#3B281B"></circle>
+          <circle cx="100" cy="62" r="4" fill="#3B281B"></circle>
+          <circle cx="140" cy="56" r="4" fill="#3B281B"></circle>
+          <circle cx="180" cy="40" r="4" fill="#3B281B"></circle>
+          <circle cx="220" cy="28" r="5" fill="#A66032" stroke="#FFFCF9" stroke-width="2"></circle>
+
+          <text x="12" y="120" fill="#6B615A" font-size="11" font-family="DM Sans">4.7</text>
+          <text x="208" y="120" fill="#211B17" font-weight="600" font-size="11" font-family="DM Sans">4.9</text>
+        </svg>
+      </article>
+
+      <!-- Chart 3: Student Progress Distribution (Bar Chart) -->
+      <article class="lg:col-span-3 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col justify-between">
+        <div>
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Progress Distribution</h2>
+          <p class="text-body-sm text-on-surface-muted">Active students by completion %</p>
+        </div>
+
+        <div class="space-y-3 mt-4">
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-1">
+              <span class="font-semibold text-on-surface">76–100%</span>
+              <span class="text-on-surface-muted tabular-nums">38%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 38%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-1">
+              <span class="font-semibold text-on-surface">51–75%</span>
+              <span class="text-on-surface-muted tabular-nums">29%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full bg-primary rounded-full" style="width: 29%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-1">
+              <span class="font-semibold text-on-surface">26–50%</span>
+              <span class="text-on-surface-muted tabular-nums">21%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full bg-accent rounded-full" style="width: 21%;"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between text-body-sm mb-1">
+              <span class="font-semibold text-on-surface">0–25%</span>
+              <span class="text-on-surface-muted tabular-nums">12%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-muted overflow-hidden">
+              <div class="h-full bg-secondary rounded-full" style="width: 12%;"></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Top Courses Table (with beige header row) -->
+    <section class="bg-surface-card border border-outline-subtle rounded-lg overflow-hidden">
+      <div class="p-gutter-lg border-b border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Top Courses Performance</h2>
+          <p class="text-body-sm text-on-surface-muted">Enrollments, average completion, and revenue across your studio catalog</p>
+        </div>
+        <a href="../courses/CraftoraCoursesDesktop.html" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-full border border-outline text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors">
+          <span>Manage All Courses</span>
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-muted text-on-surface text-label-sm font-semibold uppercase tracking-wider">
+              <th class="py-3.5 px-gutter-lg">Course</th>
+              <th class="py-3.5 px-4">Students</th>
+              <th class="py-3.5 px-4">Avg. Progress</th>
+              <th class="py-3.5 px-4">Rating</th>
+              <th class="py-3.5 px-4">Revenue</th>
+              <th class="py-3.5 px-gutter-lg text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-subtle text-body-sm">
+            <tr class="hover:bg-surface/60 transition-colors">
+              <td class="py-4 px-gutter-lg">
+                <div class="flex items-center gap-3">
+                  <img src="../../images/course_ceramic_mugs.jpg" alt="Handmade Ceramic Mugs" class="w-11 h-11 rounded-sm object-cover border border-outline-subtle shrink-0">
+                  <div>
+                    <p class="font-semibold text-on-surface">Handmade Ceramic Mugs</p>
+                    <p class="text-on-surface-muted">Pottery &amp; Clay • 18 lessons</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">648</td>
+              <td class="py-4 px-4">
+                <div class="flex items-center gap-2.5 min-w-[140px]">
+                  <div class="flex-1 h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 78%;"></div>
+                  </div>
+                  <span class="font-semibold text-on-surface tabular-nums">78%</span>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface">4.9 ★</td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">$5,420</td>
+              <td class="py-4 px-gutter-lg text-right">
+                <span class="inline-flex px-3 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface/60 transition-colors">
+              <td class="py-4 px-gutter-lg">
+                <div class="flex items-center gap-3">
+                  <img src="../../images/cat_pottery.jpg" alt="Wheel-Throwing Fundamentals" class="w-11 h-11 rounded-sm object-cover border border-outline-subtle shrink-0">
+                  <div>
+                    <p class="font-semibold text-on-surface">Wheel-Throwing Fundamentals</p>
+                    <p class="text-on-surface-muted">Pottery &amp; Clay • 14 lessons</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">492</td>
+              <td class="py-4 px-4">
+                <div class="flex items-center gap-2.5 min-w-[140px]">
+                  <div class="flex-1 h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+                  </div>
+                  <span class="font-semibold text-on-surface tabular-nums">64%</span>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface">4.8 ★</td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">$3,890</td>
+              <td class="py-4 px-gutter-lg text-right">
+                <span class="inline-flex px-3 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-surface/60 transition-colors">
+              <td class="py-4 px-gutter-lg">
+                <div class="flex items-center gap-3">
+                  <img src="../../images/gallery_1.jpg" alt="Botanical Glaze Chemistry" class="w-11 h-11 rounded-sm object-cover border border-outline-subtle shrink-0">
+                  <div>
+                    <p class="font-semibold text-on-surface">Botanical Glaze Chemistry</p>
+                    <p class="text-on-surface-muted">Pottery &amp; Clay • 12 lessons</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">342</td>
+              <td class="py-4 px-4">
+                <div class="flex items-center gap-2.5 min-w-[140px]">
+                  <div class="flex-1 h-2 rounded-full bg-surface-muted overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 71%;"></div>
+                  </div>
+                  <span class="font-semibold text-on-surface tabular-nums">71%</span>
+                </div>
+              </td>
+              <td class="py-4 px-4 font-semibold text-on-surface">4.9 ★</td>
+              <td class="py-4 px-4 font-semibold text-on-surface tabular-nums">$3,530</td>
+              <td class="py-4 px-gutter-lg text-right">
+                <span class="inline-flex px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Draft Update</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Bottom 2-Column Split: Pending Submissions to Grade & Recent Reviews -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+      <!-- Pending Submissions to Grade (7/12) -->
+      <section class="lg:col-span-7 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <div>
+            <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Pending Submissions to Grade</h2>
+            <p class="text-body-sm text-on-surface-muted">3 student projects pre-checked by AI Craft Coach</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-error/10 text-error text-label-sm font-semibold">3 Pending</span>
+        </div>
+
+        <div class="space-y-3">
+          <!-- Submission 1 -->
+          <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="../../images/gallery_1.jpg" alt="Maya Patel submission" class="w-14 h-14 rounded-sm object-cover border border-outline-subtle shrink-0">
+              <div>
+                <p class="text-title-md font-semibold text-on-surface">Maya Patel • Stoneware Mug Trio (Stage 2)</p>
+                <p class="text-body-sm text-on-surface-muted">Submitted 2 hours ago • AI symmetry score: 94%</p>
+              </div>
+            </div>
+            <a href="../student-project/CraftoraStudentProjectDesktop.html" class="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors shrink-0">
+              Grade Now
+            </a>
+          </article>
+
+          <!-- Submission 2 -->
+          <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="../../images/gallery_2.jpg" alt="Liam O&#39;Connor submission" class="w-14 h-14 rounded-sm object-cover border border-outline-subtle shrink-0">
+              <div>
+                <p class="text-title-md font-semibold text-on-surface">Liam O&#39;Connor • Wheel-Thrown Pitcher (Stage 1)</p>
+                <p class="text-body-sm text-on-surface-muted">Submitted 5 hours ago • AI wall ratio: Balanced</p>
+              </div>
+            </div>
+            <a href="../student-project/CraftoraStudentProjectDesktop.html" class="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors shrink-0">
+              Grade Now
+            </a>
+          </article>
+
+          <!-- Submission 3 -->
+          <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <img src="../../images/course_ceramic_mugs.jpg" alt="Sofia Lindqvist submission" class="w-14 h-14 rounded-sm object-cover border border-outline-subtle shrink-0">
+              <div>
+                <p class="text-title-md font-semibold text-on-surface">Sofia Lindqvist • Glaze Test Tiles (Stage 3)</p>
+                <p class="text-body-sm text-on-surface-muted">Submitted yesterday • Ready for final approval</p>
+              </div>
+            </div>
+            <a href="../student-project/CraftoraStudentProjectDesktop.html" class="inline-flex items-center justify-center px-5 min-h-[44px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface hover:bg-surface-muted transition-colors shrink-0">
+              Grade Now
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Recent Reviews (5/12) -->
+      <section class="lg:col-span-5 bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Recent Reviews</h2>
+          <a href="../reviews/CraftoraReviewsDesktop.html" class="text-label-sm font-semibold text-primary-hover hover:underline">View All</a>
+        </div>
+
+        <div class="space-y-3">
+          <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-body-sm text-on-surface">Maya Patel</span>
+              <span class="text-primary-hover font-semibold text-body-sm">5.0 ★</span>
+            </div>
+            <p class="text-body-sm text-on-surface-muted">
+              &#34;Elena breaks down clay moisture so clearly—the AI Craft Coach check saved me from a cracked handle join.&#34;
+            </p>
+            <p class="text-label-sm text-on-surface-muted">Handmade Ceramic Mugs • Dec 12</p>
+          </article>
+
+          <article class="p-gutter-md rounded-md bg-surface border border-outline-subtle space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-semibold text-body-sm text-on-surface">Liam O&#39;Connor</span>
+              <span class="text-primary-hover font-semibold text-body-sm">4.0 ★</span>
+            </div>
+            <p class="text-body-sm text-on-surface-muted">
+              &#34;Calm pacing and crystal-clear trimming demos. Helpful feedback within a day.&#34;
+            </p>
+            <p class="text-label-sm text-on-surface-muted">Handmade Ceramic Mugs • Dec 08</p>
+          </article>
+        </div>
+      </section>
+
+    </div>
+
+  </main>
+
+
+</body></html>

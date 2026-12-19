@@ -1,0 +1,886 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Instructor Approvals (Admin Desktop)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Admin Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Admin sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Admin Console</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Admin sections">
+        <a href="CraftoraAdminDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="CraftoraAdminUsersDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Users</span>
+        </a>
+        <a href="#approvals-list" aria-current="page" class="flex items-center justify-between gap-2 px-3 min-h-[44px] rounded-md bg-primary text-on-primary transition-colors text-label-lg font-semibold">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span>
+            <span class="truncate">Instructor Approvals</span>
+          </span>
+          <span id="sidebar-pending-badge" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold tabular-nums shrink-0">8</span>
+        </a>
+        <a href="CraftoraAdminCoursesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Courses</span>
+        </a>
+        <a href="CraftoraAdminCategoriesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span>Categories</span>
+        </a>
+        <a href="../checkout/CraftoraCheckoutDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+          <span>Payments</span>
+        </a>
+        <a href="CraftoraAdminReportsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Reports</span>
+        </a>
+        <a href="#" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_clara.jpg" alt="Clara Lin" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Clara Lin</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Platform Admin</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar: Search, Notifications, Admin Avatar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <div class="relative flex-1 max-w-[420px]">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search Craftora admin..." aria-label="Global admin search" class="w-full min-h-10 pl-10 pr-4 rounded-full bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-surface-muted flex items-center justify-center text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2.5" aria-hidden="true"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-subtle">
+            <img src="../../images/instructor_clara.jpg" alt="Clara Lin" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+            <div class="hidden xl:block">
+              <p class="text-label-sm font-semibold text-on-surface leading-tight">Clara Lin</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">Admin</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-8 py-7 space-y-6">
+
+      <!-- Toast Notification -->
+      <div id="approval-toast" hidden role="status" class="flex items-center justify-between gap-3 px-4 py-3 rounded-md bg-emerald-800/10 border border-emerald-800/25 text-body-sm font-semibold text-emerald-900">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span id="toast-message">Instructor approved — they can now publish courses</span>
+        </div>
+        <button type="button" id="close-toast" aria-label="Dismiss notification" class="text-emerald-900/70 hover:text-emerald-900">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Page Header -->
+      <section class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+            Instructor Approvals
+          </h1>
+          <p class="text-body-md text-on-surface-muted mt-0.5">
+            Review new instructor requests before they can publish courses
+          </p>
+        </div>
+
+        <!-- View State Preview Controls -->
+        <div class="flex flex-wrap items-center gap-1 bg-surface-card border border-outline-subtle rounded-full p-1">
+          <span class="px-2.5 text-label-sm font-semibold text-on-surface-muted">Preview:</span>
+          <button type="button" data-view-state="default" class="state-btn px-3 min-h-[36px] rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">List</button>
+          <button type="button" data-view-state="loading" class="state-btn px-3 min-h-[36px] rounded-full text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">Loading</button>
+          <button type="button" data-view-state="empty" class="state-btn px-3 min-h-[36px] rounded-full text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">Empty</button>
+          <button type="button" data-view-state="no-results" class="state-btn px-3 min-h-[36px] rounded-full text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">No Results</button>
+          <button type="button" data-view-state="error" class="state-btn px-3 min-h-[36px] rounded-full text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">Error</button>
+        </div>
+      </section>
+
+      <!-- Summary Row of 3 Small Cards -->
+      <section aria-label="Approval summary" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-primary/10 border border-primary/40 rounded-lg p-5 flex items-center justify-between">
+          <div>
+            <p class="text-label-sm font-semibold uppercase tracking-wider text-primary-hover">Pending</p>
+            <p id="kpi-pending" class="font-headline font-bold text-headline-md text-on-surface mt-1 tabular-nums">8</p>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">hourglass_top</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline-subtle rounded-lg p-5 flex items-center justify-between">
+          <div>
+            <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Approved this month</p>
+            <p id="kpi-approved" class="font-headline font-bold text-headline-md text-on-surface mt-1 tabular-nums">14</p>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-surface-muted text-secondary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">verified</span>
+          </span>
+        </div>
+
+        <div class="bg-surface-card border border-outline-subtle rounded-lg p-5 flex items-center justify-between">
+          <div>
+            <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Rejected this month</p>
+            <p id="kpi-rejected" class="font-headline font-bold text-headline-md text-on-surface mt-1 tabular-nums">3</p>
+          </div>
+          <span class="w-11 h-11 rounded-full bg-surface-muted text-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cancel</span>
+          </span>
+        </div>
+      </section>
+
+      <!-- Approvals Container (#approvals-list) -->
+      <section id="approvals-list" class="bg-surface-card border border-outline-subtle rounded-lg overflow-hidden">
+
+        <!-- TOOLBAR: Tabs + Search + Filters + Sort -->
+        <div class="p-4 border-b border-outline-subtle space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <!-- Status Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Filter by approval status">
+              <button type="button" role="tab" data-tab="pending" aria-selected="true" class="status-tab px-4 min-h-10 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold tabular-nums">
+                Pending (<span id="tab-pending-count">8</span>)
+              </button>
+              <button type="button" role="tab" data-tab="approved" aria-selected="false" class="status-tab px-4 min-h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">
+                Approved
+              </button>
+              <button type="button" role="tab" data-tab="rejected" aria-selected="false" class="status-tab px-4 min-h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">
+                Rejected
+              </button>
+              <button type="button" role="tab" data-tab="all" aria-selected="false" class="status-tab px-4 min-h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface text-label-sm font-semibold">
+                All
+              </button>
+            </div>
+
+            <!-- Bulk Select All -->
+            <label class="inline-flex items-center gap-2 text-label-sm font-semibold text-on-surface-muted cursor-pointer">
+              <input id="select-all-checkbox" type="checkbox" class="w-4 h-4 rounded border-outline text-primary focus:ring-primary">
+              <span>Select all visible</span>
+            </label>
+          </div>
+
+          <!-- Search + Specialization + Experience + Sort -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
+            <div class="md:col-span-5 relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="filter-search" type="search" placeholder="Search by name or email..." aria-label="Search by name or email" class="w-full min-h-10 pl-9 pr-3 rounded-DEFAULT bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+            </div>
+
+            <div class="md:col-span-3">
+              <select id="filter-specialization" aria-label="Filter by specialization" class="w-full min-h-10 rounded-DEFAULT bg-surface border border-outline-subtle px-3 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30">
+                <option value="all">All specializations</option>
+                <option value="Crochet">Crochet</option>
+                <option value="Pottery &amp; Clay">Pottery &amp; Clay</option>
+                <option value="Painting">Painting</option>
+                <option value="Embroidery">Embroidery</option>
+                <option value="Candle Making">Candle Making</option>
+                <option value="Jewelry Making">Jewelry Making</option>
+                <option value="Sewing">Sewing</option>
+                <option value="Macramé">Macramé</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <select id="filter-experience" aria-label="Filter by experience" class="w-full min-h-10 rounded-DEFAULT bg-surface border border-outline-subtle px-3 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30">
+                <option value="all">Any experience</option>
+                <option value="0-2">0–2 years</option>
+                <option value="3-5">3–5 years</option>
+                <option value="5+">5+ years</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-2">
+              <select id="filter-sort" aria-label="Sort requests" class="w-full min-h-10 rounded-DEFAULT bg-surface border border-outline-subtle px-3 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30">
+                <option value="newest">Newest</option>
+                <option value="oldest">Oldest</option>
+                <option value="experience">Most experience</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bulk Action Bar -->
+        <div id="bulk-action-bar" hidden class="px-4 py-2.5 bg-surface-muted border-b border-outline-subtle flex items-center justify-between gap-3">
+          <span class="text-body-sm font-semibold text-on-surface tabular-nums">
+            <span id="bulk-count">0</span> applicants selected
+          </span>
+          <div class="flex items-center gap-2">
+            <button type="button" id="bulk-clear-btn" class="px-3.5 min-h-[36px] rounded-full border border-outline bg-surface-card text-label-sm font-semibold text-on-surface">
+              Clear
+            </button>
+            <button type="button" id="bulk-approve-btn" class="inline-flex items-center gap-1.5 px-4 min-h-[36px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">done_all</span>
+              <span>Approve selected</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- LIST ROWS (8 items rendered) -->
+        <div id="rows-container" class="divide-y divide-outline-subtle"></div>
+
+        <!-- STATE: LOADING SKELETON -->
+        <div id="state-loading" hidden class="divide-y divide-outline-subtle p-4 space-y-3">
+          <div class="flex items-center justify-between gap-4 py-3 animate-pulse">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-11 h-11 rounded-full bg-surface-muted shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md">
+                <div class="h-4 bg-surface-muted rounded w-44"></div>
+                <div class="h-3 bg-surface-muted rounded w-72"></div>
+              </div>
+            </div>
+            <div class="h-9 bg-surface-muted rounded-full w-24"></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3 animate-pulse">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-11 h-11 rounded-full bg-surface-muted shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md">
+                <div class="h-4 bg-surface-muted rounded w-52"></div>
+                <div class="h-3 bg-surface-muted rounded w-64"></div>
+              </div>
+            </div>
+            <div class="h-9 bg-surface-muted rounded-full w-24"></div>
+          </div>
+          <div class="flex items-center justify-between gap-4 py-3 animate-pulse">
+            <div class="flex items-center gap-3 flex-1">
+              <div class="w-11 h-11 rounded-full bg-surface-muted shrink-0"></div>
+              <div class="space-y-2 flex-1 max-w-md">
+                <div class="h-4 bg-surface-muted rounded w-40"></div>
+                <div class="h-3 bg-surface-muted rounded w-80"></div>
+              </div>
+            </div>
+            <div class="h-9 bg-surface-muted rounded-full w-24"></div>
+          </div>
+        </div>
+
+        <!-- STATE: EMPTY PENDING -->
+        <div id="state-empty" hidden class="p-12 text-center space-y-3">
+          <div class="w-14 h-14 rounded-full bg-surface-muted text-primary-hover flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">task_alt</span>
+          </div>
+          <h2 class="font-headline font-semibold text-title-lg uppercase text-on-surface">
+            No pending requests — you&#39;re all caught up
+          </h2>
+          <p class="text-body-sm text-on-surface-muted max-w-md mx-auto">
+            Every instructor application has been reviewed. Switch to Approved or All to revisit past decisions.
+          </p>
+        </div>
+
+        <!-- STATE: NO SEARCH RESULTS -->
+        <div id="state-no-results" hidden class="p-12 text-center space-y-3">
+          <div class="w-14 h-14 rounded-full bg-surface-muted text-on-surface-muted flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">search_off</span>
+          </div>
+          <h2 class="font-headline font-semibold text-title-lg uppercase text-on-surface">
+            No matching requests
+          </h2>
+          <p class="text-body-sm text-on-surface-muted">
+            Try clearing your search or adjusting specialization and experience filters.
+          </p>
+          <button type="button" id="reset-filters-btn" class="inline-flex items-center px-5 min-h-[40px] rounded-full border border-outline text-label-sm font-semibold text-on-surface hover:bg-surface-muted">
+            Clear filters
+          </button>
+        </div>
+
+        <!-- STATE: ERROR WITH RETRY -->
+        <div id="state-error" hidden class="p-12 text-center space-y-3">
+          <div class="w-14 h-14 rounded-full bg-error/10 text-error flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">cloud_off</span>
+          </div>
+          <h2 class="font-headline font-semibold text-title-lg uppercase text-on-surface">
+            Unable to load approvals
+          </h2>
+          <p class="text-body-sm text-on-surface-muted">
+            A temporary network issue prevented fetching the latest instructor requests.
+          </p>
+          <button type="button" id="retry-load-btn" class="inline-flex items-center gap-1.5 px-6 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Retry</span>
+          </button>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination-bar" class="px-4 py-3 border-t border-outline-subtle flex items-center justify-between text-body-sm text-on-surface-muted">
+          <span class="tabular-nums">Showing <strong id="showing-range" class="text-on-surface">1–8</strong> of <strong id="total-count" class="text-on-surface">8</strong> requests</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" disabled class="px-3 min-h-[36px] rounded-full border border-outline-subtle text-label-sm font-semibold opacity-50 cursor-not-allowed">Previous</button>
+            <button type="button" class="w-9 h-9 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold tabular-nums">1</button>
+            <button type="button" class="w-9 h-9 rounded-full border border-outline-subtle hover:bg-surface-muted text-label-sm font-semibold text-on-surface tabular-nums">2</button>
+            <button type="button" class="px-3 min-h-[36px] rounded-full border border-outline-subtle hover:bg-surface-muted text-label-sm font-semibold text-on-surface">Next</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="detail-drawer" hidden class="fixed inset-0 z-40 flex justify-end bg-secondary/45 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="drawer-name">
+    <div class="w-full max-w-[540px] bg-surface-card border-l border-outline-subtle h-full flex flex-col justify-between overflow-y-auto">
+      <div class="p-6 space-y-6">
+        <!-- Drawer Header -->
+        <div class="flex items-start justify-between gap-3 pb-4 border-b border-outline-subtle">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <img id="drawer-avatar" src="../../images/instructor_elena.jpg" alt="Applicant" class="w-14 h-14 rounded-full object-cover border border-outline-subtle shrink-0">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="drawer-name" class="font-headline font-bold text-headline-sm uppercase text-on-surface">Elena Rostova</h2>
+                <span id="drawer-status-chip" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary-hover border border-primary/30 text-label-sm font-semibold">Pending</span>
+              </div>
+              <p id="drawer-email" class="text-body-sm text-on-surface-muted truncate">elena.rostova@craftora.art</p>
+              <p id="drawer-applied" class="text-label-sm text-on-surface-muted mt-0.5">Applied 2 days ago</p>
+            </div>
+          </div>
+          <button type="button" id="close-drawer-btn" aria-label="Close detail drawer" class="w-9 h-9 rounded-full border border-outline-subtle hover:bg-surface-muted flex items-center justify-center text-on-surface shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Specialization & Experience -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-md bg-surface border border-outline-subtle">
+            <p class="text-label-sm text-on-surface-muted">Specialization</p>
+            <p id="drawer-spec" class="text-body-md font-semibold text-on-surface mt-0.5">Pottery &amp; Clay</p>
+          </div>
+          <div class="p-3.5 rounded-md bg-surface border border-outline-subtle">
+            <p class="text-label-sm text-on-surface-muted">Experience</p>
+            <p id="drawer-exp" class="text-body-md font-semibold text-on-surface mt-0.5 tabular-nums">7 years</p>
+          </div>
+        </div>
+
+        <!-- Full Bio -->
+        <div class="space-y-1.5">
+          <h3 class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Full Bio</h3>
+          <p id="drawer-bio" class="text-body-md text-on-surface leading-relaxed"></p>
+        </div>
+
+        <!-- Portfolio & Sample Work -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Portfolio &amp; Sample Work</h3>
+            <a id="drawer-portfolio-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-label-sm font-semibold text-primary-hover hover:underline">
+              <span>Open portfolio</span>
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            </a>
+          </div>
+          <div id="drawer-samples" class="grid grid-cols-4 gap-2">
+            <img src="../../images/course_ceramic_mugs.jpg" alt="Sample 1" class="aspect-square w-full object-cover rounded-sm border border-outline-subtle">
+            <img src="../../images/cat_pottery.jpg" alt="Sample 2" class="aspect-square w-full object-cover rounded-sm border border-outline-subtle">
+            <img src="../../images/gallery_1.jpg" alt="Sample 3" class="aspect-square w-full object-cover rounded-sm border border-outline-subtle">
+            <img src="../../images/gallery_2.jpg" alt="Sample 4" class="aspect-square w-full object-cover rounded-sm border border-outline-subtle">
+          </div>
+        </div>
+
+        <!-- Account Info -->
+        <div class="p-3.5 rounded-md bg-surface border border-outline-subtle flex items-center justify-between text-body-sm">
+          <span class="inline-flex items-center gap-1.5 text-emerald-900 font-semibold">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+            Email verified
+          </span>
+          <span class="text-on-surface-muted tabular-nums">Joined Dec 14, 2026</span>
+        </div>
+
+        <!-- Internal Notes -->
+        <div>
+          <label for="drawer-notes" class="block text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1.5">Internal Notes</label>
+          <textarea id="drawer-notes" rows="2" placeholder="Add private notes for the admin team..." class="w-full rounded-DEFAULT bg-surface border border-outline-subtle p-3 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30"></textarea>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="space-y-2.5">
+          <h3 class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Activity Timeline</h3>
+          <ol class="space-y-2 text-body-sm border-l-2 border-outline-subtle pl-4 ml-1.5">
+            <li><strong class="text-on-surface">Submitted:</strong> <span class="text-on-surface-muted">Application &amp; portfolio uploaded</span></li>
+            <li><strong class="text-on-surface">Under review:</strong> <span class="text-on-surface-muted">Assigned to Clara Lin</span></li>
+            <li id="drawer-timeline-decision" class="text-on-surface-muted"><strong>Decision:</strong> Awaiting final approval</li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Sticky Footer Actions -->
+      <div class="sticky bottom-0 p-5 bg-surface-card border-t border-outline-subtle flex items-center gap-3">
+        <button type="button" id="drawer-reject-btn" class="flex-1 min-h-[44px] rounded-full border border-error/40 text-error hover:bg-error/10 text-label-lg font-semibold transition-colors">
+          Reject
+        </button>
+        <button type="button" id="drawer-approve-btn" class="flex-[2] min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold transition-colors">
+          Approve instructor
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REJECT MODAL -->
+  <div id="reject-modal" hidden class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-secondary/50 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div class="w-full max-w-[500px] bg-surface-card border border-outline-subtle rounded-lg p-6 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="reject-modal-title" class="font-headline font-bold text-headline-sm uppercase text-on-surface">Reject Instructor Request</h2>
+          <p id="reject-target-name" class="text-body-sm text-on-surface-muted mt-0.5">Select or write a reason to share with the applicant.</p>
+        </div>
+        <button type="button" id="close-reject-modal" aria-label="Close modal" class="w-9 h-9 rounded-full hover:bg-surface-muted flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <!-- Quick Reason Chips -->
+      <div class="flex flex-wrap gap-2">
+        <button type="button" class="quick-reason-chip px-3 py-1.5 rounded-full bg-surface border border-outline-subtle hover:border-primary text-label-sm font-semibold text-on-surface transition-colors">Incomplete portfolio</button>
+        <button type="button" class="quick-reason-chip px-3 py-1.5 rounded-full bg-surface border border-outline-subtle hover:border-primary text-label-sm font-semibold text-on-surface transition-colors">Not enough experience</button>
+        <button type="button" class="quick-reason-chip px-3 py-1.5 rounded-full bg-surface border border-outline-subtle hover:border-primary text-label-sm font-semibold text-on-surface transition-colors">Out of scope</button>
+      </div>
+
+      <!-- Required Rejection Reason Textarea + Counter -->
+      <div>
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="reject-reason-input" class="text-label-sm font-semibold text-on-surface">Rejection reason <span class="text-error">*</span></label>
+          <span id="reject-char-counter" class="text-label-sm text-on-surface-muted tabular-nums">0 / 300</span>
+        </div>
+        <textarea id="reject-reason-input" rows="4" maxlength="300" placeholder="Explain what needs to be updated before re-applying..." class="w-full rounded-DEFAULT bg-surface border border-outline p-3 text-body-sm text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30"></textarea>
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 pt-2">
+        <button type="button" id="cancel-reject-btn" class="px-5 min-h-[44px] rounded-full border border-outline text-label-lg font-semibold text-on-surface hover:bg-surface-muted">
+          Cancel
+        </button>
+        <button type="button" id="confirm-reject-btn" disabled class="px-6 min-h-[44px] rounded-full bg-error text-on-error text-label-lg font-semibold disabled:opacity-40 disabled:cursor-not-allowed transition-opacity">
+          Confirm rejection
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const applicants = [
+        { id: 1, name: 'Elena Rostova', email: 'elena.rostova@craftora.art', spec: 'Pottery & Clay', exp: 7, applied: 'Applied 2 days ago', status: 'pending', avatar: '../../images/instructor_elena.jpg', bio: 'Wheel-thrown stoneware ceramicist based in Portland with 7 years of studio teaching experience in mugs and natural ash glazes.', portfolio: 'https://elenarostova-ceramics.studio' },
+        { id: 2, name: 'Marcus Vance', email: 'marcus.vance@craftora.art', spec: 'Crochet', exp: 5, applied: 'Applied 3 days ago', status: 'pending', avatar: '../../images/instructor_marcus.jpg', bio: 'Textile artist specializing in chunky heirloom blankets, market bags, and beginner-friendly amigurumi stitch patterns.', portfolio: 'https://marcusvance.knit' },
+        { id: 3, name: 'Maya Patel', email: 'maya.patel@craftora.art', spec: 'Embroidery', exp: 6, applied: 'Applied 4 days ago', status: 'pending', avatar: '', initials: 'MP', bio: 'Botanical hand-embroidery instructor teaching thread painting on raw linen and natural-dyed hoop art.', portfolio: 'https://mayapatel.stitch' },
+        { id: 4, name: 'Julian Brooks', email: 'julian.brooks@craftora.art', spec: 'Candle Making', exp: 4, applied: 'Applied 5 days ago', status: 'pending', avatar: '', initials: 'JB', bio: 'Small-batch soy and beeswax chandler focused on essential oil blending, wooden wicks, and clean-burning vessels.', portfolio: 'https://hearthandwick.co' },
+        { id: 5, name: 'Sora Takahashi', email: 'sora.t@craftora.art', spec: 'Painting', exp: 9, applied: 'Applied 6 days ago', status: 'pending', avatar: '', initials: 'ST', bio: 'Botanical watercolorist and sketchbook mentor helping beginners master wet-on-wet washes and mineral pigments.', portfolio: 'https://soratakahashi.art' },
+        { id: 6, name: 'Nadia Al-Mansoor', email: 'nadia.m@craftora.art', spec: 'Jewelry Making', exp: 5, applied: 'Applied 1 week ago', status: 'pending', avatar: '', initials: 'NA', bio: 'Silversmith crafting bezel-set gemstone rings, hand-forged brass cuffs, and lost-wax cast pendants.', portfolio: 'https://nadiajewelry.studio' },
+        { id: 7, name: 'Hannah Lindqvist', email: 'hannah.l@craftora.art', spec: 'Sewing', exp: 8, applied: 'Applied 1 week ago', status: 'pending', avatar: '', initials: 'HL', bio: 'Zero-waste garment maker teaching linen apron tailoring, French seams, and sustainable capsule wardrobe basics.', portfolio: 'https://lindqvistsews.com' },
+        { id: 8, name: 'Diego Morales', email: 'diego.m@craftora.art', spec: 'Macramé', exp: 2, applied: 'Applied 2 weeks ago', status: 'pending', avatar: '', initials: 'DM', bio: 'Fiber knotwork artist designing architectural wall hangings, plant hangers, and woven cotton room dividers.', portfolio: 'https://moralesknots.studio' },
+        { id: 9, name: 'Claire Beaumont', email: 'claire.b@craftora.art', spec: 'Pottery & Clay', exp: 10, applied: 'Applied 3 weeks ago', status: 'approved', approvedMeta: 'Approved by Clara Lin · Dec 12, 2026', avatar: '../../images/instructor_clara.jpg', bio: 'Hand-built porcelain tableware artist and community kiln coordinator.', portfolio: 'https://beaumontclay.fr' },
+        { id: 10, name: 'Owen Gallagher', email: 'owen.g@craftora.art', spec: 'Candle Making', exp: 1, applied: 'Applied 3 weeks ago', status: 'rejected', rejectionReason: 'Incomplete portfolio: only 1 product photo provided and no process shots.', avatar: '', initials: 'OG', bio: 'Hobbyist candle maker exploring poured paraffin blends.', portfolio: 'https://owencandles.example' }
+      ];
+
+      let activeTab = 'pending';
+      let activeState = 'default';
+      let selectedIds = new Set();
+      let activeApplicantId = 1;
+      let rejectTargetId = null;
+
+      const rowsContainer = document.getElementById('rows-container');
+      const bulkBar = document.getElementById('bulk-action-bar');
+      const bulkCount = document.getElementById('bulk-count');
+      const toast = document.getElementById('approval-toast');
+      const toastMsg = document.getElementById('toast-message');
+      const drawer = document.getElementById('detail-drawer');
+      const rejectModal = document.getElementById('reject-modal');
+      const rejectInput = document.getElementById('reject-reason-input');
+      const confirmRejectBtn = document.getElementById('confirm-reject-btn');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toast.hidden = false;
+      }
+      document.getElementById('close-toast').addEventListener('click', () => { toast.hidden = true; });
+
+      function getFiltered() {
+        const q = document.getElementById('filter-search').value.trim().toLowerCase();
+        const spec = document.getElementById('filter-specialization').value;
+        const exp = document.getElementById('filter-experience').value;
+        const sort = document.getElementById('filter-sort').value;
+
+        let list = applicants.filter(a => {
+          if (activeTab !== 'all' && a.status !== activeTab) return false;
+          if (q && !a.name.toLowerCase().includes(q) && !a.email.toLowerCase().includes(q)) return false;
+          if (spec !== 'all' && a.spec !== spec) return false;
+          if (exp === '0-2' && a.exp > 2) return false;
+          if (exp === '3-5' && (a.exp < 3 || a.exp > 5)) return false;
+          if (exp === '5+' && a.exp < 5) return false;
+          return true;
+        });
+
+        if (sort === 'oldest') list = [...list].reverse();
+        if (sort === 'experience') list = [...list].sort((a, b) => b.exp - a.exp);
+        return list;
+      }
+
+      function render() {
+        const pendingCount = applicants.filter(a => a.status === 'pending').length;
+        document.getElementById('sidebar-pending-badge').textContent = pendingCount;
+        document.getElementById('kpi-pending').textContent = pendingCount;
+        document.getElementById('tab-pending-count').textContent = pendingCount;
+
+        document.getElementById('state-loading').hidden = activeState !== 'loading';
+        document.getElementById('state-empty').hidden = activeState !== 'empty';
+        document.getElementById('state-no-results').hidden = activeState !== 'no-results';
+        document.getElementById('state-error').hidden = activeState !== 'error';
+
+        const list = getFiltered();
+        const showList = activeState === 'default' && list.length > 0;
+        rowsContainer.hidden = !showList;
+        document.getElementById('pagination-bar').hidden = !showList;
+
+        if (activeState === 'default' && list.length === 0) {
+          if (activeTab === 'pending' && !document.getElementById('filter-search').value) {
+            document.getElementById('state-empty').hidden = false;
+          } else {
+            document.getElementById('state-no-results').hidden = false;
+          }
+        }
+
+        if (!showList) return;
+
+        document.getElementById('showing-range').textContent = `1–${list.length}`;
+        document.getElementById('total-count').textContent = list.length;
+
+        rowsContainer.innerHTML = list.map(a => {
+          const statusChip = a.status === 'pending'
+            ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary/15 text-primary-hover border border-primary/30 text-label-sm font-semibold">Pending</span>'
+            : a.status === 'approved'
+              ? '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-emerald-800/10 text-emerald-900 border border-emerald-800/25 text-label-sm font-semibold">Approved</span>'
+              : '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error/10 text-error border border-error/25 text-label-sm font-semibold">Rejected</span>';
+
+          const avatarHtml = a.avatar
+            ? `<img src="${a.avatar}" alt="${a.name}" class="w-11 h-11 rounded-full object-cover border border-outline-subtle shrink-0" />`
+            : `<span class="w-11 h-11 rounded-full bg-surface-muted text-secondary font-semibold flex items-center justify-center shrink-0">${a.initials}</span>`;
+
+          const subMeta = a.status === 'approved'
+            ? `<p class="text-label-sm text-emerald-900 font-medium mt-1">${a.approvedMeta}</p>`
+            : a.status === 'rejected'
+              ? `<p class="text-label-sm text-error mt-1 truncate">${a.rejectionReason} <button type="button" data-action="view-reason" data-id="${a.id}" class="underline font-semibold ml-1">View reason</button></p>`
+              : '';
+
+          return `
+            <article class="p-4 hover:bg-surface/60 transition-colors flex flex-col xl:flex-row xl:items-center justify-between gap-4">
+              <div class="flex items-start gap-3.5 min-w-0 flex-1">
+                <input type="checkbox" data-check-id="${a.id}" ${selectedIds.has(a.id) ? 'checked' : ''} aria-label="Select ${a.name}" class="row-checkbox mt-1.5 w-4 h-4 rounded border-outline text-primary focus:ring-primary shrink-0" />
+                ${avatarHtml}
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-title-md font-semibold text-on-surface">${a.name}</h3>
+                    <span class="text-body-sm text-on-surface-muted">${a.email}</span>
+                    ${statusChip}
+                  </div>
+                  <div class="flex flex-wrap items-center gap-2 mt-1">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-muted text-secondary text-label-sm font-semibold">${a.spec}</span>
+                    <span class="text-label-sm font-semibold text-on-surface tabular-nums">${a.exp} yrs experience</span>
+                    <a href="${a.portfolio}" target="_blank" rel="noopener noreferrer" title="Open portfolio" aria-label="Open ${a.name}'s portfolio" class="inline-flex items-center text-primary-hover hover:text-primary">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                    </a>
+                    <span class="text-label-sm text-on-surface-muted">&bull; ${a.applied}</span>
+                  </div>
+                  <p class="text-body-sm text-on-surface-muted mt-1.5 line-clamp-2">${a.bio}</p>
+                  ${subMeta}
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0 pl-8 xl:pl-0">
+                <button type="button" data-action="review" data-id="${a.id}" class="px-4 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors">
+                  Review
+                </button>
+                <button type="button" data-action="approve" data-id="${a.id}" title="Approve" aria-label="Approve ${a.name}" class="w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-emerald-800/10 hover:border-emerald-800/30 text-emerald-900 flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span>
+                </button>
+                <button type="button" data-action="reject" data-id="${a.id}" title="Reject" aria-label="Reject ${a.name}" class="w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-error/10 hover:border-error/30 text-error flex items-center justify-center transition-colors">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        bulkCount.textContent = selectedIds.size;
+        bulkBar.hidden = selectedIds.size === 0;
+      }
+
+      function openDrawer(id) {
+        const a = applicants.find(x => x.id === id);
+        if (!a) return;
+        activeApplicantId = id;
+        document.getElementById('drawer-name').textContent = a.name;
+        document.getElementById('drawer-email').textContent = a.email;
+        document.getElementById('drawer-applied').textContent = a.applied;
+        document.getElementById('drawer-spec').textContent = a.spec;
+        document.getElementById('drawer-exp').textContent = `${a.exp} years`;
+        document.getElementById('drawer-bio').textContent = a.bio;
+        document.getElementById('drawer-portfolio-link').href = a.portfolio;
+        if (a.avatar) document.getElementById('drawer-avatar').src = a.avatar;
+        drawer.hidden = false;
+      }
+
+      function openRejectModal(id) {
+        rejectTargetId = id;
+        const a = applicants.find(x => x.id === id);
+        document.getElementById('reject-target-name').textContent = a ? `Rejecting ${a.name} (${a.spec})` : '';
+        rejectInput.value = '';
+        document.getElementById('reject-char-counter').textContent = '0 / 300';
+        confirmRejectBtn.disabled = true;
+        rejectModal.hidden = false;
+      }
+
+      rowsContainer.addEventListener('click', e => {
+        const btn = e.target.closest('[data-action]');
+        if (!btn) return;
+        const id = Number(btn.dataset.id);
+        const action = btn.dataset.action;
+        if (action === 'review' || action === 'view-reason') openDrawer(id);
+        if (action === 'approve') {
+          const a = applicants.find(x => x.id === id);
+          if (a) { a.status = 'approved'; a.approvedMeta = 'Approved by Clara Lin · Dec 18, 2026'; }
+          selectedIds.delete(id);
+          render();
+          showToast('Instructor approved — they can now publish courses');
+        }
+        if (action === 'reject') openRejectModal(id);
+      });
+
+      rowsContainer.addEventListener('change', e => {
+        if (!e.target.classList.contains('row-checkbox')) return;
+        const id = Number(e.target.dataset.checkId);
+        if (e.target.checked) selectedIds.add(id);
+        else selectedIds.delete(id);
+        bulkCount.textContent = selectedIds.size;
+        bulkBar.hidden = selectedIds.size === 0;
+      });
+
+      document.getElementById('select-all-checkbox').addEventListener('change', e => {
+        const visible = getFiltered();
+        if (e.target.checked) visible.forEach(a => selectedIds.add(a.id));
+        else visible.forEach(a => selectedIds.delete(a.id));
+        render();
+      });
+
+      document.getElementById('bulk-clear-btn').addEventListener('click', () => { selectedIds.clear(); render(); });
+      document.getElementById('bulk-approve-btn').addEventListener('click', () => {
+        selectedIds.forEach(id => {
+          const a = applicants.find(x => x.id === id);
+          if (a) { a.status = 'approved'; a.approvedMeta = 'Approved by Clara Lin · Dec 18, 2026'; }
+        });
+        selectedIds.clear();
+        render();
+        showToast('Instructor approved — they can now publish courses');
+      });
+
+      document.querySelectorAll('.status-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.tab;
+          activeState = 'default';
+          document.querySelectorAll('.status-tab').forEach(t => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on);
+            t.className = on
+              ? 'status-tab px-4 min-h-10 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold tabular-nums'
+              : 'status-tab px-4 min-h-10 rounded-full bg-surface border border-outline-subtle text-on-surface-muted hover:text-on-surface text-label-sm font-semibold';
+          });
+          render();
+        });
+      });
+
+      ['filter-search', 'filter-specialization', 'filter-experience', 'filter-sort'].forEach(id => {
+        document.getElementById(id).addEventListener('input', render);
+        document.getElementById(id).addEventListener('change', render);
+      });
+
+      document.querySelectorAll('.state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeState = btn.dataset.viewState;
+          document.querySelectorAll('.state-btn').forEach(b => {
+            const on = b === btn;
+            b.className = on
+              ? 'state-btn px-3 min-h-[36px] rounded-full bg-secondary text-on-secondary text-label-sm font-semibold'
+              : 'state-btn px-3 min-h-[36px] rounded-full text-on-surface-muted hover:text-on-surface text-label-sm font-semibold';
+          });
+          render();
+        });
+      });
+
+      document.getElementById('reset-filters-btn').addEventListener('click', () => {
+        document.getElementById('filter-search').value = '';
+        document.getElementById('filter-specialization').value = 'all';
+        document.getElementById('filter-experience').value = 'all';
+        activeState = 'default';
+        render();
+      });
+
+      document.getElementById('retry-load-btn').addEventListener('click', () => { activeState = 'default'; render(); });
+      document.getElementById('close-drawer-btn').addEventListener('click', () => { drawer.hidden = true; });
+      document.getElementById('drawer-approve-btn').addEventListener('click', () => {
+        const a = applicants.find(x => x.id === activeApplicantId);
+        if (a) { a.status = 'approved'; a.approvedMeta = 'Approved by Clara Lin · Dec 18, 2026'; }
+        drawer.hidden = true;
+        render();
+        showToast('Instructor approved — they can now publish courses');
+      });
+      document.getElementById('drawer-reject-btn').addEventListener('click', () => {
+        drawer.hidden = true;
+        openRejectModal(activeApplicantId);
+      });
+
+      document.querySelectorAll('.quick-reason-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          rejectInput.value = chip.textContent.trim();
+          rejectInput.dispatchEvent(new Event('input'));
+        });
+      });
+
+      rejectInput.addEventListener('input', () => {
+        const len = rejectInput.value.trim().length;
+        document.getElementById('reject-char-counter').textContent = `${rejectInput.value.length} / 300`;
+        confirmRejectBtn.disabled = len === 0;
+      });
+
+      document.getElementById('close-reject-modal').addEventListener('click', () => { rejectModal.hidden = true; });
+      document.getElementById('cancel-reject-btn').addEventListener('click', () => { rejectModal.hidden = true; });
+      confirmRejectBtn.addEventListener('click', () => {
+        const a = applicants.find(x => x.id === rejectTargetId);
+        if (a) { a.status = 'rejected'; a.rejectionReason = rejectInput.value.trim(); }
+        rejectModal.hidden = true;
+        render();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

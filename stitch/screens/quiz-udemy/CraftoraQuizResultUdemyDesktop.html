@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Quiz Results (Udemy Layout)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- UDEMY-STYLE DARK COURSE PLAYER HEADER -->
+  <header class="sticky top-0 z-30 bg-secondary text-on-secondary border-b border-on-secondary/15">
+    <div class="w-full px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-4 min-w-0">
+        <a href="CraftoraQuizIntroUdemyDesktop.html" class="flex items-center gap-2.5 text-on-secondary shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-base tracking-wider">C</span>
+          <span class="font-headline font-bold text-lg tracking-wide uppercase">Craftora</span>
+        </a>
+        <span class="h-5 w-px bg-on-secondary/20 shrink-0" aria-hidden="true"></span>
+        <span class="text-body-md font-semibold text-on-secondary truncate">Clay Moisture &amp; Kiln Safety Quiz • Results</span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="hidden sm:inline-flex items-center bg-on-secondary/10 rounded-full p-1 border border-on-secondary/20">
+          <button type="button" id="state-passed-btn" class="px-3.5 py-1 rounded-full bg-surface-card text-on-surface text-label-sm font-semibold">Passed (92%)</button>
+          <button type="button" id="state-failed-btn" class="px-3.5 py-1 rounded-full text-on-secondary/80 text-label-sm font-semibold hover:text-on-secondary">Failed (60%)</button>
+        </div>
+
+        <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-on-secondary/30 text-label-sm font-semibold text-on-secondary hover:bg-on-secondary/10 transition-colors duration-state-change">
+          <span>Back to Course</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- UDEMY SPLIT PLAYER: MAIN RESULTS STAGE + RIGHT COURSE CONTENT SIDEBAR -->
+  <div class="flex-1 flex flex-col lg:flex-row">
+
+    <!-- MAIN RESULTS STAGE -->
+    <main class="flex-1 min-w-0 bg-surface">
+      <div class="max-w-[860px] mx-auto px-6 lg:px-12 py-10 space-y-8">
+
+        <!-- Udemy-style Result Summary Banner -->
+        <section class="bg-surface-card border border-outline-subtle rounded-lg p-8 flex flex-col md:flex-row items-center gap-8">
+          <div class="relative w-36 h-36 shrink-0 flex items-center justify-center">
+            <svg class="w-36 h-36 -rotate-90" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#E8DDD1" stroke-width="10"></circle>
+              <circle id="score-ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#A66032" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="26.1"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+              <span id="score-percent" class="font-headline font-bold text-headline-lg text-on-surface">92%</span>
+              <span id="score-sub" class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Passed</span>
+            </div>
+          </div>
+
+          <div class="flex-1 text-center md:text-left">
+            <span id="result-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold uppercase tracking-wider">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+              <span>Passed • 80% Required</span>
+            </span>
+
+            <h1 id="result-headline" class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface mt-3">
+              Great Studio Instincts!
+            </h1>
+            <p id="result-copy" class="text-body-md text-on-surface-muted mt-2 max-w-[56ch]">
+              You scored 4.6 out of 5 points in 06m 18s. Module 3 (Glazing &amp; Surface Texture) is now unlocked in your studio path.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-6 mt-5 pt-4 border-t border-outline-subtle text-body-sm">
+              <div><span class="text-on-surface-muted">Points:</span> <strong id="stat-points" class="font-semibold text-on-surface ml-1">4.6 / 5.0</strong></div>
+              <div><span class="text-on-surface-muted">Time Spent:</span> <strong class="font-semibold text-on-surface ml-1">06m 18s</strong></div>
+              <div><span class="text-on-surface-muted">Attempts Remaining:</span> <strong class="font-semibold text-on-surface ml-1">1 of 2</strong></div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-6">
+              <a href="CraftoraQuizQuestionUdemyDesktop.html" class="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-full border border-outline text-label-lg font-semibold text-on-surface hover:bg-surface-muted transition-colors">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">replay</span>
+                <span>Retake Test</span>
+              </a>
+              <a href="#" class="inline-flex items-center justify-center gap-2 px-7 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold transition-colors">
+                <span>Continue to Module 3</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- Udemy-style Question Filter Tabs + Review List -->
+        <section aria-labelledby="review-heading" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <h2 id="review-heading" class="font-headline font-bold text-headline-md uppercase tracking-wide text-on-surface">
+              Review Questions
+            </h2>
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter reviewed questions">
+              <button type="button" data-review-filter="all" class="review-tab px-4 py-1.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">All (3)</button>
+              <button type="button" data-review-filter="correct" class="review-tab px-4 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface text-label-sm font-semibold hover:bg-surface-muted">Correct (1)</button>
+              <button type="button" data-review-filter="incorrect" class="review-tab px-4 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface text-label-sm font-semibold hover:bg-surface-muted">Incorrect (1)</button>
+              <button type="button" data-review-filter="ai" class="review-tab px-4 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface text-label-sm font-semibold hover:bg-surface-muted">AI Reviewed (1)</button>
+            </div>
+          </div>
+
+          <!-- Question 1 -->
+          <article data-review-type="correct" class="review-item bg-surface-card border border-outline-subtle rounded-lg p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Question 1 • Multiple Choice</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">
+                <span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">check_circle</span>
+                <span>Correct (1/1 pt)</span>
+              </span>
+            </div>
+            <h3 class="font-title font-semibold text-title-md text-on-surface">
+              When trimming a wheel-thrown mug, what tactile cue tells you the clay has reached the ideal leather-hard stage?
+            </h3>
+            <div class="mt-3 p-4 rounded-md bg-surface border border-outline-subtle text-body-sm space-y-1.5">
+              <p><span class="text-on-surface-muted">Your answer:</span> <strong class="font-semibold text-on-surface">B. Holds its shape firmly, feels cool like cheddar cheese, and produces clean ribbon curls.</strong></p>
+              <p class="text-on-surface-muted pt-1">
+                <strong class="font-semibold text-on-surface">Explanation:</strong> Leather-hard clay has enough structural rigidity to support inverted trimming without warping, while retaining enough moisture to peel off in clean ribbons rather than brittle dust.
+              </p>
+            </div>
+          </article>
+
+          <!-- Question 2 -->
+          <article data-review-type="incorrect" class="review-item bg-surface-card border border-outline-subtle rounded-lg p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Question 2 • True or False</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error/10 text-error text-label-sm font-semibold">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cancel</span>
+                <span>Incorrect (0/1 pt)</span>
+              </span>
+            </div>
+            <h3 class="font-title font-semibold text-title-md text-on-surface">
+              Loading a mug with thicker, damp handles directly into a fast bisque firing is safe as long as the mug body feels dry to the touch.
+            </h3>
+            <div class="mt-3 p-4 rounded-md bg-surface border border-outline-subtle text-body-sm space-y-1.5">
+              <p><span class="text-error font-semibold">Your answer:</span> <span class="text-on-surface">True</span></p>
+              <p><span class="text-primary-hover font-semibold">Correct answer:</span> <strong class="font-semibold text-on-surface">False</strong></p>
+              <p class="text-on-surface-muted pt-1">
+                <strong class="font-semibold text-on-surface">Explanation:</strong> Thicker sections such as handle joins and foot rings dry much slower than thin walls. Rapid firing turns trapped core moisture into steam, causing cracking or popping.
+              </p>
+            </div>
+          </article>
+
+          <!-- Question 3 -->
+          <article data-review-type="ai" class="review-item bg-surface-card border border-outline-subtle rounded-lg p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Question 3 • Short Answer</span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">
+                <span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">auto_awesome</span>
+                <span>AI Reviewed (0.9/1 pt)</span>
+              </span>
+            </div>
+            <h3 class="font-title font-semibold text-title-md text-on-surface">
+              In 2–3 sentences, explain why slow preheating (candling) at 80–95°C prevents clay steam explosions during bisque firing.
+            </h3>
+
+            <div class="mt-3 p-4 rounded-md bg-surface border border-outline-subtle text-body-sm">
+              <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-1">Your Written Answer</p>
+              <p class="text-on-surface italic">
+                &#34;Holding the kiln just below 100°C lets any hidden moisture in the base or handle join evaporate slowly as vapor before it turns into pressurized steam. When the temperature rises too fast, trapped water boils inside the clay pores and can blow apart thick sections.&#34;
+              </p>
+            </div>
+
+            <div class="mt-3 p-4 rounded-md bg-surface-muted/60 border border-outline text-body-sm">
+              <div class="flex items-center gap-2 mb-1.5">
+                <span class="material-symbols-outlined text-[18px] text-primary-hover" aria-hidden="true">auto_awesome</span>
+                <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface">AI Craft Coach Feedback</span>
+              </div>
+              <p class="text-on-surface text-balance">
+                Strong explanation of steam pressure and moisture migration. You accurately identified why holding below 100°C protects thick bases and handle joins.
+              </p>
+              <p class="text-on-surface-muted mt-1.5">
+                <strong class="font-semibold text-on-surface">Tip to reach 100%:</strong> Mention leaving the top peephole vented during candling so the escaping water vapor exits the kiln chamber cleanly.
+              </p>
+            </div>
+          </article>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- RIGHT COURSE CONTENT CURRICULUM SIDEBAR -->
+    <aside class="w-full lg:w-80 xl:w-96 shrink-0 bg-surface-card border-t lg:border-t-0 lg:border-l border-outline-subtle flex flex-col">
+      <div class="px-5 h-14 border-b border-outline-subtle flex items-center justify-between">
+        <h2 class="font-title font-semibold text-title-md text-on-surface">Course content</h2>
+        <span class="text-label-sm font-semibold text-on-surface-muted tabular-nums">7 / 14</span>
+      </div>
+
+      <div class="divide-y divide-outline-subtle">
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title font-semibold text-body-md text-on-surface">Section 1: Wheel Throwing Foundations</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </div>
+          <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">4 / 4 • 42m</p>
+        </div>
+
+        <div>
+          <div class="p-4 bg-surface/60">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-title font-semibold text-body-md text-on-surface">Section 2: Trimming, Handles &amp; Kiln Safety</span>
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_less</span>
+            </div>
+            <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">4 / 4 • 38m</p>
+          </div>
+
+          <ul class="divide-y divide-outline-subtle/60">
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.1 Leather-Hard Trimming Cues</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">11m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.2 Pulling &amp; Attaching Mug Handles</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">14m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3 flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-medium text-on-surface">2.3 Slow Preheating &amp; Moisture Venting</p>
+                <p class="text-label-sm text-on-surface-muted mt-0.5">8m</p>
+              </div>
+            </li>
+            <li class="px-4 py-3.5 bg-surface-muted flex items-start gap-3">
+              <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+              <div class="min-w-0 flex-1">
+                <p class="text-body-sm font-semibold text-on-surface">2.4 Quiz: Clay Moisture &amp; Kiln Safety</p>
+                <p class="text-label-sm text-primary-hover font-semibold mt-0.5">Completed • 92%</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <div class="p-4">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-title font-semibold text-body-md text-on-surface">Section 3: Glazing &amp; Surface Texture</span>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">expand_more</span>
+          </div>
+          <p class="text-body-sm text-on-surface-muted mt-1 tabular-nums">0 / 6 • 51m</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+
+  <script>
+    (function () {
+      const passedBtn = document.getElementById('state-passed-btn');
+      const failedBtn = document.getElementById('state-failed-btn');
+      const arc = document.getElementById('score-ring-arc');
+      const percentEl = document.getElementById('score-percent');
+      const subEl = document.getElementById('score-sub');
+      const badgeEl = document.getElementById('result-badge');
+      const headlineEl = document.getElementById('result-headline');
+      const copyEl = document.getElementById('result-copy');
+      const pointsEl = document.getElementById('stat-points');
+
+      function setPassed(isPassed) {
+        if (isPassed) {
+          passedBtn.className = 'px-3.5 py-1 rounded-full bg-surface-card text-on-surface text-label-sm font-semibold';
+          failedBtn.className = 'px-3.5 py-1 rounded-full text-on-secondary/80 text-label-sm font-semibold hover:text-on-secondary';
+          arc.setAttribute('stroke', '#A66032');
+          arc.setAttribute('stroke-dashoffset', '26.1');
+          percentEl.textContent = '92%';
+          subEl.textContent = 'Passed';
+          badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold uppercase tracking-wider';
+          badgeEl.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span><span>Passed • 80% Required</span>';
+          headlineEl.textContent = 'Great Studio Instincts!';
+          copyEl.textContent = 'You scored 4.6 out of 5 points in 06m 18s. Module 3 (Glazing & Surface Texture) is now unlocked in your studio path.';
+          pointsEl.textContent = '4.6 / 5.0';
+        } else {
+          failedBtn.className = 'px-3.5 py-1 rounded-full bg-surface-card text-on-surface text-label-sm font-semibold';
+          passedBtn.className = 'px-3.5 py-1 rounded-full text-on-secondary/80 text-label-sm font-semibold hover:text-on-secondary';
+          arc.setAttribute('stroke', '#BA1A1A');
+          arc.setAttribute('stroke-dashoffset', '130.7');
+          percentEl.textContent = '60%';
+          subEl.textContent = 'Not Passed';
+          badgeEl.className = 'inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-error text-on-error text-label-sm font-semibold uppercase tracking-wider';
+          badgeEl.innerHTML = '<span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span><span>Needs Review • 80% Required</span>';
+          headlineEl.textContent = 'Almost There — Review & Retry';
+          copyEl.textContent = 'You scored 3.0 out of 5 points. Review the studio explanations below and use your remaining attempt when ready.';
+          pointsEl.textContent = '3.0 / 5.0';
+        }
+      }
+
+      if (passedBtn && failedBtn) {
+        passedBtn.addEventListener('click', () => setPassed(true));
+        failedBtn.addEventListener('click', () => setPassed(false));
+      }
+
+      const filterTabs = document.querySelectorAll('.review-tab');
+      const reviewItems = document.querySelectorAll('.review-item');
+      filterTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const f = tab.getAttribute('data-review-filter');
+          filterTabs.forEach((t) => {
+            t.className = 'review-tab px-4 py-1.5 rounded-full bg-surface-card border border-outline-subtle text-on-surface text-label-sm font-semibold hover:bg-surface-muted';
+          });
+          tab.className = 'review-tab px-4 py-1.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold';
+          reviewItems.forEach((item) => {
+            const type = item.getAttribute('data-review-type');
+            item.hidden = !(f === 'all' || type === f);
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

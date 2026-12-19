@@ -1,0 +1,765 @@
+/* Course details: a dark band with the title, the course sections on the left
+   and an enroll card on the right that floats over the band. */
+
+.cd-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 48px;
+}
+
+.cd button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.cd h2 {
+  font-size: 26px;
+  line-height: 34px;
+}
+
+.cd h3 {
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  text-transform: none;
+}
+
+.cd-muted {
+  color: var(--muted);
+}
+
+/* ---------- dark band ---------- */
+
+.cd-hero {
+  padding: 40px 0 48px;
+  background: var(--brown);
+  color: var(--cream);
+}
+
+.cd-hero-text {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+}
+
+.cd-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--taupe);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site .cd-crumbs a:hover,
+.site .cd-line a:hover {
+  text-decoration: underline;
+}
+
+.cd-hero h1 {
+  font-size: 40px;
+  line-height: 48px;
+  text-wrap: balance;
+}
+
+.cd-summary {
+  display: -webkit-box;
+  max-width: 720px;
+  overflow: hidden;
+  font-size: 17px;
+  line-height: 26px;
+  opacity: 0.9;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.cd-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  font-size: 14px;
+}
+
+.cd-line > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site .cd-line a {
+  color: #e9b48f;
+  font-weight: 600;
+}
+
+.cd-line.is-small {
+  gap: 6px 20px;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.cd-new {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--card);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cd-stars {
+  display: inline-flex;
+  gap: 1px;
+  color: #e0a25f;
+  vertical-align: middle;
+}
+
+/* ---------- body ---------- */
+
+.cd-body {
+  align-items: start;
+  padding-top: 40px;
+  padding-bottom: 80px;
+}
+
+.cd-main {
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+}
+
+.cd-main > section {
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 100px;
+}
+
+.cd-box {
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-outcomes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-outcomes li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.cd-outcomes svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.cd-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.cd-section-head p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.cd-text-button {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-hover);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-text-button:hover {
+  text-decoration: underline;
+}
+
+.cd-chip {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* lessons */
+.cd-outline {
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-outline details + details {
+  border-top: 1px solid var(--beige);
+}
+
+.cd-outline summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 20px;
+  background: #f3ede5;
+  cursor: pointer;
+  list-style: none;
+}
+
+.cd-outline summary::-webkit-details-marker {
+  display: none;
+}
+
+.cd-outline summary svg {
+  flex: none;
+  transition: transform 0.15s ease-out;
+}
+
+.cd-outline details[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.cd-outline summary strong {
+  flex: 1;
+  font-weight: 600;
+}
+
+.cd-outline summary span {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cd-outline ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cd-outline li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border-top: 1px solid var(--beige);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.cd-outline li svg {
+  flex: none;
+  color: var(--muted);
+}
+
+.cd-outline li > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.cd-outline li em {
+  color: var(--primary-hover);
+  font-size: 13px;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.cd-outline li small {
+  flex: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* materials */
+.cd-materials {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.cd-materials article {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  padding: 16px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-materials article > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.cd-materials p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.cd-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--beige);
+  color: var(--brown);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.cd-tag.is-required {
+  background: var(--primary);
+  color: var(--card);
+}
+
+/* instructor */
+.cd-instructor {
+  display: flex;
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-instructor > div {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cd-avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--beige);
+  color: var(--brown);
+  font-family: var(--headline);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.cd-avatar.is-small {
+  width: 40px;
+  height: 40px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.cd-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cd-role {
+  color: var(--primary-hover);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-instructor ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  margin: 0;
+  padding: 0;
+  color: var(--muted);
+  font-size: 13px;
+  list-style: none;
+}
+
+.cd-instructor li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cd-instructor li svg {
+  color: var(--primary);
+}
+
+.cd-prose {
+  font-size: 14px;
+  line-height: 22px;
+  white-space: pre-line;
+}
+
+/* reviews */
+.cd-rating {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 32px;
+  padding: 24px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-rating > div {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cd-rating > div > strong {
+  color: var(--ink);
+  font-family: var(--headline);
+  font-size: 56px;
+  line-height: 60px;
+}
+
+.cd-rating ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.cd-rating li {
+  display: grid;
+  grid-template-columns: 32px 1fr 40px;
+  align-items: center;
+  gap: 12px;
+}
+
+.cd-rating li span:last-child {
+  text-align: right;
+}
+
+.cd-bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--beige);
+}
+
+.cd-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+}
+
+.cd-reviews {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cd-reviews article {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-reviews header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cd-reviews header div {
+  display: grid;
+  line-height: 20px;
+}
+
+.cd-reviews header span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cd-reviews p {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* related courses */
+.cd-related {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cd-related article {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 16px;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.cd-related-cover {
+  display: grid;
+  place-items: center;
+  height: 120px;
+  margin-bottom: 6px;
+  background: var(--beige);
+  color: var(--primary);
+}
+
+.cd-related-cover img,
+.cd-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cd-related h3,
+.cd-related p,
+.cd-related article > div:last-child {
+  padding: 0 16px;
+}
+
+.cd-related h3 {
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.cd-related p {
+  flex: 1;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.cd-related article > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.site .cd-related .pill-button {
+  min-height: 36px;
+  padding: 6px 16px;
+  font-size: 13px;
+}
+
+/* ---------- enroll card ---------- */
+
+.cd-card {
+  position: sticky;
+  top: 104px;
+  z-index: 2;
+  margin-top: -300px;
+  overflow: hidden;
+  border: 1px solid var(--beige);
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: 0 16px 40px rgba(33, 27, 23, 0.16);
+}
+
+.cd-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  background: var(--beige);
+  color: var(--primary);
+}
+
+.cd-cover iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.cd-cover button {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  border: 0;
+  background: rgba(33, 27, 23, 0.45);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-cover button span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--card);
+  color: var(--brown);
+}
+
+.cd-cover button:hover {
+  background: rgba(33, 27, 23, 0.55);
+}
+
+.cd-card-body {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+}
+
+.cd-price {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.cd-price strong {
+  font-family: var(--headline);
+  font-size: 34px;
+  line-height: 40px;
+}
+
+.cd-price span,
+.cd-note {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.cd-note {
+  text-align: center;
+}
+
+.site .cd-note a {
+  color: var(--primary-hover);
+  font-weight: 600;
+}
+
+.cd-error {
+  color: #9b2c1f;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-includes {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid var(--beige);
+}
+
+.cd-includes h3 {
+  font-size: 14px;
+}
+
+.cd-includes ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  font-size: 14px;
+  list-style: none;
+}
+
+.cd-includes li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cd-includes svg {
+  flex: none;
+  color: var(--primary);
+}
+
+/* loading and "not found" */
+.cd-state {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 20px;
+  min-height: 50vh;
+  padding: 48px 24px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.cd-state div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ---------- smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .cd-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cd-body {
+    padding-top: 24px;
+  }
+
+  /* the card goes above the sections and stops floating */
+  .cd-card {
+    position: static;
+    order: -1;
+    max-width: 520px;
+    margin-top: 0;
+  }
+
+  .cd-hero h1 {
+    font-size: 32px;
+    line-height: 40px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cd-outcomes,
+  .cd-reviews,
+  .cd-related,
+  .cd-rating {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cd-instructor {
+    flex-direction: column;
+  }
+
+  .cd-outline summary span {
+    display: none;
+  }
+}

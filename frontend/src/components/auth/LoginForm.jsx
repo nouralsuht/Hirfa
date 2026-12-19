@@ -46,7 +46,7 @@ export default function LoginForm({ role, title, description }) {
         {error && <p className="form-error" role="alert">{validationErrors.email?.[0] || error}</p>}
         <button className="primary-button" type="submit" disabled={isLoading}>{isLoading ? 'Signing in…' : 'Sign in'}</button>
       </form>
-      {role !== 'admin' && <p className="auth-switch">New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>}
+      <p className="auth-switch">New to Hirfa? <Link to={role === 'student' ? '/register' : '/instructor/register'}>Create an account</Link></p>
     </AuthShell>
   )
 }

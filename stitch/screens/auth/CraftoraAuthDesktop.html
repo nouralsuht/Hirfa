@@ -1,0 +1,320 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Sign In or Create Your Studio Account</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col lg:flex-row">
+
+  <!-- LEFT HALF: Warm Craft Still-Life Image & Quote -->
+  <aside class="lg:w-5/12 xl:w-1/2 relative min-h-[320px] lg:min-h-screen bg-secondary flex flex-col justify-between p-gutter-xl overflow-hidden">
+    <img src="../../images/hero_still_life.jpg" alt="Handmade pottery, yarn, and painting tools in warm studio light" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-secondary/40" aria-hidden="true"></div>
+
+    <!-- Top Brand Pill (Opaque Scrim for Contrast) -->
+    <div class="relative z-10 flex items-center justify-between">
+      <a href="../home/CraftoraHomeDesktop.html" class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-secondary/95 text-on-secondary border border-outline/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-base">C</span>
+        <span class="font-headline font-bold text-lg tracking-wider uppercase">Craftora</span>
+      </a>
+    </div>
+
+    <!-- Bottom Quote Card (Opaque Scrim for Contrast) -->
+    <div class="relative z-10 bg-secondary/95 text-on-secondary border border-outline/40 rounded-lg p-gutter-lg max-w-[480px] mt-auto">
+      <p class="font-headline font-semibold text-headline-sm uppercase tracking-wide leading-snug">
+        &#34;There is quiet joy in shaping something lasting with your own two hands.&#34;
+      </p>
+      <p class="text-body-sm text-on-secondary/80 mt-2">
+        Elena Rostova • Master Ceramicist &amp; Craftora Instructor
+      </p>
+    </div>
+  </aside>
+
+  <!-- RIGHT HALF: Tabbed Login | Register Form -->
+  <main class="flex-1 flex items-center justify-center px-page-x-mobile sm:px-12 lg:px-16 py-section-sm">
+    <div class="w-full max-w-[520px] space-y-gutter-lg">
+
+      <!-- Tab Switcher (Login | Register) -->
+      <div class="inline-flex w-full bg-surface-muted rounded-full p-1 border border-outline-subtle" role="tablist" aria-label="Authentication mode">
+        <button type="button" role="tab" id="tab-login" aria-selected="false" class="auth-tab flex-1 min-h-[44px] rounded-full text-label-lg font-semibold text-on-surface-muted hover:text-on-surface transition-colors">
+          Login
+        </button>
+        <button type="button" role="tab" id="tab-register" aria-selected="true" class="auth-tab flex-1 min-h-[44px] rounded-full bg-surface-card text-on-surface text-label-lg font-semibold transition-colors">
+          Register
+        </button>
+      </div>
+
+      <!-- REGISTER FORM -->
+      <section id="panel-register" class="space-y-gutter-md">
+        <div>
+          <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+            Join the Studio
+          </h1>
+          <p class="text-body-md text-on-surface-muted mt-1">
+            Create your Craftora account to learn or teach handmade crafts.
+          </p>
+        </div>
+
+        <!-- Role Selector: 3 Large Selectable Cards -->
+        <div>
+          <p class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted mb-2">Choose Your Role</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="radiogroup" aria-label="Account role">
+            <button type="button" data-role="student" class="role-card text-left p-3.5 rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">school</span>
+              <p class="font-title font-semibold text-body-md text-on-surface mt-1.5">Student</p>
+              <p class="text-label-sm text-on-surface-muted">Learn &amp; earn</p>
+            </button>
+
+            <button type="button" data-role="instructor" class="role-card text-left p-3.5 rounded-md border-2 border-primary bg-surface-muted/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-checked="true">
+              <span class="material-symbols-outlined text-[20px] text-primary-hover" aria-hidden="true">palette</span>
+              <p class="font-title font-semibold text-body-md text-on-surface mt-1.5">Instructor</p>
+              <p class="text-label-sm text-on-surface-muted">Teach crafts</p>
+            </button>
+
+            <button type="button" disabled class="text-left p-3.5 rounded-md border border-outline-subtle bg-surface-muted/50 opacity-60 cursor-not-allowed" aria-disabled="true">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">lock</span>
+                <span class="text-label-sm font-semibold text-on-surface-muted">Invite</span>
+              </div>
+              <p class="font-title font-semibold text-body-md text-on-surface mt-1.5">Admin</p>
+              <p class="text-label-sm text-on-surface-muted">Invite-only</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Instructor Review Notice (Shown when Instructor is selected) -->
+        <div id="instructor-notice" class="p-3.5 rounded-md bg-surface-muted/70 border border-outline flex items-start gap-2.5 text-body-sm text-on-surface">
+          <span class="material-symbols-outlined text-[18px] text-primary-hover mt-0.5 shrink-0" aria-hidden="true">info</span>
+          <span>Your account will be reviewed by an admin before you can publish courses.</span>
+        </div>
+
+        <form id="register-form" class="space-y-4" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="reg-name" class="block text-label-sm font-semibold text-on-surface mb-1">Full Name</label>
+              <input id="reg-name" type="text" value="Clara Lin" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface-card px-3.5 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+            <div>
+              <label for="reg-phone" class="block text-label-sm font-semibold text-on-surface mb-1">Phone <span class="text-on-surface-muted font-normal">(optional)</span></label>
+              <input id="reg-phone" type="tel" placeholder="+1 (555) 234-5678" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface-card px-3.5 text-body-md text-on-surface placeholder:text-on-surface-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            </div>
+          </div>
+
+          <div>
+            <label for="reg-email" class="block text-label-sm font-semibold text-on-surface mb-1">Email Address</label>
+            <input id="reg-email" type="email" value="clara.lin@craftstudio" class="w-full min-h-[44px] rounded-DEFAULT border-2 border-error bg-surface-card px-3.5 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary" aria-invalid="true">
+            <p class="text-label-sm text-error mt-1 flex items-center gap-1">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">error</span>
+              <span>Please enter a valid email domain (e.g. clara.lin@craftstudio.com).</span>
+            </p>
+          </div>
+
+          <!-- Password with Strength Meter -->
+          <div>
+            <label for="reg-pass" class="block text-label-sm font-semibold text-on-surface mb-1">Password</label>
+            <input id="reg-pass" type="password" value="kilnClay2026!" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface-card px-3.5 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <div class="mt-2 space-y-1">
+              <div class="grid grid-cols-3 gap-1.5">
+                <div class="h-1.5 rounded-full bg-primary"></div>
+                <div class="h-1.5 rounded-full bg-primary"></div>
+                <div class="h-1.5 rounded-full bg-primary"></div>
+              </div>
+              <p class="text-label-sm text-primary-hover font-semibold">Strong password • 13 characters</p>
+            </div>
+          </div>
+
+          <button type="submit" id="register-submit-btn" class="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span id="reg-btn-text">Create Instructor Account</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- LOGIN FORM (Hidden by default, 1-click tab) -->
+      <section id="panel-login" class="space-y-gutter-md" hidden>
+        <div>
+          <h2 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+            Welcome Back
+          </h2>
+          <p class="text-body-md text-on-surface-muted mt-1">
+            Sign in to continue your craft lessons and studio projects.
+          </p>
+        </div>
+
+        <form class="space-y-4" onsubmit="return false;">
+          <div>
+            <label for="login-email" class="block text-label-sm font-semibold text-on-surface mb-1">Email Address</label>
+            <input id="login-email" type="email" value="elena.rostova@craftora.studio" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface-card px-3.5 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label for="login-pass" class="text-label-sm font-semibold text-on-surface">Password</label>
+              <a href="#" class="text-label-sm font-semibold text-primary-hover hover:underline">Forgot password?</a>
+            </div>
+            <input id="login-pass" type="password" value="••••••••••••" class="w-full min-h-[44px] rounded-DEFAULT border border-outline bg-surface-card px-3.5 text-body-md text-on-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+
+          <!-- Loading State Button Demo -->
+          <button type="submit" class="w-full min-h-[48px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-lg font-semibold flex items-center justify-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px] animate-spin" aria-hidden="true">progress_activity</span>
+            <span>Signing in...</span>
+          </button>
+        </form>
+      </section>
+
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const panelLogin = document.getElementById('panel-login');
+      const panelRegister = document.getElementById('panel-register');
+
+      function switchTab(mode) {
+        if (mode === 'login') {
+          panelLogin.removeAttribute('hidden');
+          panelRegister.setAttribute('hidden', '');
+          tabLogin.className = 'auth-tab flex-1 min-h-[44px] rounded-full bg-surface-card text-on-surface text-label-lg font-semibold transition-colors';
+          tabRegister.className = 'auth-tab flex-1 min-h-[44px] rounded-full text-on-surface-muted hover:text-on-surface text-label-lg font-semibold transition-colors';
+        } else {
+          panelRegister.removeAttribute('hidden');
+          panelLogin.setAttribute('hidden', '');
+          tabRegister.className = 'auth-tab flex-1 min-h-[44px] rounded-full bg-surface-card text-on-surface text-label-lg font-semibold transition-colors';
+          tabLogin.className = 'auth-tab flex-1 min-h-[44px] rounded-full text-on-surface-muted hover:text-on-surface text-label-lg font-semibold transition-colors';
+        }
+      }
+
+      tabLogin.addEventListener('click', () => switchTab('login'));
+      tabRegister.addEventListener('click', () => switchTab('register'));
+
+      const roleCards = document.querySelectorAll('.role-card');
+      const notice = document.getElementById('instructor-notice');
+      const btnText = document.getElementById('reg-btn-text');
+
+      roleCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const role = card.getAttribute('data-role');
+          roleCards.forEach((c) => {
+            c.className = 'role-card text-left p-3.5 rounded-md border border-outline-subtle bg-surface-card hover:border-outline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+            c.removeAttribute('aria-checked');
+          });
+          card.className = 'role-card text-left p-3.5 rounded-md border-2 border-primary bg-surface-muted/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary';
+          card.setAttribute('aria-checked', 'true');
+          if (role === 'instructor') {
+            notice.removeAttribute('hidden');
+            btnText.textContent = 'Create Instructor Account';
+          } else {
+            notice.setAttribute('hidden', '');
+            btnText.textContent = 'Create Student Account';
+          }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

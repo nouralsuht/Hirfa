@@ -49,21 +49,13 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        // Admins have no login tab of their own, so they may sign in from the
-        // student or instructor form. Everyone else must use their own form.
-        $signedIn = false;
-
-        foreach (array_unique([$this->input('role'), 'admin']) as $role) {
-            $signedIn = Auth::attempt([
-                ...$this->only('email', 'password'),
-                'role' => $role,
-                'status' => 'active',
-            ], $this->boolean('remember'));
-
-            if ($signedIn) {
-                break;
-            }
-        }
+        // The account decides where the user lands, not the form they used:
+        // a student, instructor or admin can sign in from any login form and is
+        // then sent to their own area. "role" only says which form was used.
+        $signedIn = Auth::attempt([
+            ...$this->only('email', 'password'),
+            'status' => 'active',
+        ], $this->boolean('remember'));
 
         if (! $signedIn) {
             RateLimiter::hit($this->throttleKey());

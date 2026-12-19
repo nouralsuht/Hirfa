@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import AuthShell from './AuthShell'
 import { clearAuthError, register } from '../../features/auth/authSlice'
 import { destinationFor } from '../../features/auth/authSelectors'
@@ -16,7 +16,9 @@ export default function RegisterForm({ role }) {
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const { isLoading, error, validationErrors } = useSelector((state) => state.auth)
-  const [details, setDetails] = useState({ name: '', email: '', password: '', password_confirmation: '', accept_terms: false })
+  // The home page's sign-up box passes the email typed there.
+  const location = useLocation()
+  const [details, setDetails] = useState({ name: '', email: location.state?.email || '', password: '', password_confirmation: '', accept_terms: false })
 
   function update(event) {
     const { name, type, checked, value } = event.target

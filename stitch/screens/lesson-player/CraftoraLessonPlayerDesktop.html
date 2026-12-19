@@ -1,0 +1,438 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson Player — Handmade Ceramic Mugs — Craftora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- FOCUSED LEARNING TOP BAR (Dark Chocolate Brown) -->
+    <header class="sticky top-0 z-40 bg-secondary text-on-secondary border-b border-on-secondary/15">
+      <div class="max-w-[1440px] mx-auto px-page-x-mobile lg:px-page-x h-20 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <a href="../home/CraftoraHomeDesktop.html" class="flex items-center gap-2.5 text-on-secondary flex-shrink-0">
+            <span class="w-9 h-9 rounded-full bg-on-secondary text-secondary flex items-center justify-center">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="8"></circle>
+                <path d="M7.5 8.5c3.5 1 6.5 4 7.5 7.5"></path>
+                <path d="M16.5 7.5c-1 3.5-4 6.5-7.5 7.5"></path>
+              </svg>
+            </span>
+            <span class="font-headline text-headline-sm uppercase tracking-wide" data-design-text-token="headline-sm">Craftora</span>
+          </a>
+
+          <span class="h-6 w-px bg-on-secondary/20 hidden sm:block"></span>
+
+          <span class="font-title text-title-md text-on-secondary truncate hidden sm:inline" data-design-text-token="title-md">
+            Handmade Ceramic Mugs
+          </span>
+        </div>
+
+        <div class="flex items-center gap-5">
+          <!-- Caramel Progress Indicator -->
+          <div class="hidden md:flex items-center gap-3 tabular-nums">
+            <div class="flex flex-col items-end gap-1">
+              <span class="font-body text-label-sm text-on-secondary" data-design-text-token="label-sm">6 of 14 lessons · 43%</span>
+              <div class="w-36 h-2 rounded-full bg-on-secondary/20 overflow-hidden">
+                <div class="h-full w-[43%] rounded-full bg-primary"></div>
+              </div>
+            </div>
+          </div>
+
+          <a href="../course-detail-udemy/CraftoraCourseDetailUdemyDesktop.html" class="min-h-[44px] inline-flex items-center gap-1.5 rounded-full border border-on-secondary/30 px-4 py-2 font-body text-label-sm text-on-secondary hover:bg-on-secondary/10 transition-colors">
+            <span class="material-symbols-outlined text-title-md">arrow_back</span>
+            <span data-design-text-token="label-sm">Course Overview</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN PLAYER + SIDEBAR WORKSPACE -->
+    <main class="flex-1 max-w-[1440px] w-full mx-auto px-page-x-mobile lg:px-page-x py-8">
+      <div class="grid grid-cols-12 gap-8 items-start">
+
+        <!-- LEFT 8 COLUMNS: VIDEO PLAYER + LESSON ACTIONS + TABS -->
+        <div class="col-span-12 lg:col-span-8 flex flex-col gap-6">
+
+          <!-- 16:9 VIDEO PLAYER -->
+          <div class="rounded-lg bg-secondary overflow-hidden border border-outline-subtle shadow-sm">
+            <div class="relative aspect-video">
+              <img src="../../images/course_ceramic_mugs.jpg" alt="Lesson 3: Coning Up and Down on the Wheel" class="w-full h-full object-cover opacity-85">
+              <div class="absolute inset-0 bg-secondary/35 flex items-center justify-center">
+                <button type="button" aria-label="Play or pause lesson" class="w-16 h-16 rounded-full bg-surface-card/95 text-primary flex items-center justify-center shadow-md hover:scale-105 transition-transform duration-state-change">
+                  <span class="material-symbols-outlined text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;">play_arrow</span>
+                </button>
+              </div>
+
+              <!-- Video Controls Bar -->
+              <div class="absolute inset-x-0 bottom-0 bg-secondary/90 px-5 py-3 flex flex-col gap-2">
+                <div class="w-full h-1.5 rounded-full bg-on-secondary/25 overflow-hidden cursor-pointer">
+                  <div class="h-full w-[38%] rounded-full bg-primary"></div>
+                </div>
+                <div class="flex items-center justify-between gap-4 text-on-secondary">
+                  <div class="flex items-center gap-4 tabular-nums">
+                    <button type="button" aria-label="Pause" class="hover:text-accent"><span class="material-symbols-outlined text-title-md">pause</span></button>
+                    <button type="button" aria-label="Volume" class="hover:text-accent"><span class="material-symbols-outlined text-title-md">volume_up</span></button>
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">06:42 / 24:10</span>
+                  </div>
+                  <div class="flex items-center gap-4">
+                    <span class="font-body text-label-sm px-2 py-0.5 rounded bg-on-secondary/15" data-design-text-token="label-sm">1.0x</span>
+                    <button type="button" aria-label="Captions" class="hover:text-accent"><span class="material-symbols-outlined text-title-md">closed_caption</span></button>
+                    <button type="button" aria-label="Fullscreen" class="hover:text-accent"><span class="material-symbols-outlined text-title-md">fullscreen</span></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- LESSON TITLE & QUICK ACTIONS -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-outline-subtle">
+            <div class="flex flex-col gap-1">
+              <span class="font-body text-label-sm uppercase tracking-widest text-primary-hover" data-design-text-token="label-sm">
+                SECTION 1 · LESSON 3
+              </span>
+              <h1 class="font-headline text-headline-md uppercase text-on-surface" data-design-text-token="headline-md">
+                CONING UP &amp; DOWN ON THE WHEEL
+              </h1>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button id="mark-complete-btn" type="button" class="min-h-[44px] inline-flex items-center gap-2 rounded-full border border-secondary px-5 py-2.5 font-body text-label-lg text-on-surface hover:bg-surface-muted transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md">check_circle</span>
+                <span data-design-text-token="label-lg">Mark Complete</span>
+              </button>
+              <button type="button" class="min-h-[44px] inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-body text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">Next Lesson</span>
+                <span class="material-symbols-outlined text-title-md">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- LESSON TABS (Overview, Q&A, Resources) -->
+          <div class="flex flex-col gap-5">
+            <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Lesson details">
+              <button type="button" role="tab" aria-selected="true" data-ltab="overview" class="l-tab min-h-[44px] rounded-full bg-secondary text-on-secondary px-5 py-2 font-body text-label-lg">
+                <span data-design-text-token="label-lg">Lesson Notes</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-ltab="qa" class="l-tab min-h-[44px] rounded-full bg-surface-card border border-outline-subtle text-on-surface px-5 py-2 font-body text-label-lg hover:bg-surface-muted">
+                <span data-design-text-token="label-lg">Q&amp;A (2)</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" data-ltab="resources" class="l-tab min-h-[44px] rounded-full bg-surface-card border border-outline-subtle text-on-surface px-5 py-2 font-body text-label-lg hover:bg-surface-muted">
+                <span data-design-text-token="label-lg">Resources</span>
+              </button>
+            </div>
+
+            <!-- Notes -->
+            <div id="ltab-overview" class="l-panel rounded-lg bg-surface-card border border-outline-subtle p-6 flex flex-col gap-4">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Key Centering Checkpoints</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+                Keep your left elbow anchored into your hip bone while applying steady inward pressure. Coning up twice aligns the clay platelets and removes subtle wobble before opening the mug floor.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                <div class="rounded-md bg-surface p-4 border border-outline-subtle flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-title-md">speed</span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Wheel speed: 75% (medium-fast)</span>
+                </div>
+                <div class="rounded-md bg-surface p-4 border border-outline-subtle flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-title-md">water_drop</span>
+                  <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Slip level: Thin &amp; silky, never pooling</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Q&A -->
+            <div id="ltab-qa" hidden class="l-panel rounded-lg bg-surface-card border border-outline-subtle p-6 flex flex-col gap-4">
+              <div class="pb-4 border-b border-outline-subtle flex flex-col gap-1.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Why does the top of my cone twist slightly?</span>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                  Elena Rostova: Usually your hands are releasing pressure too quickly at the top. Hold steady for two full wheel rotations before lifting off.
+                </p>
+              </div>
+              <div class="flex flex-col gap-1.5">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Can I use 1.25 lb clay for smaller espresso mugs?</span>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                  Elena Rostova: Yes! 1.25 lb gives a comfortable 8 oz fired mug once trimmed.
+                </p>
+              </div>
+            </div>
+
+            <!-- Resources -->
+            <div id="ltab-resources" hidden class="l-panel rounded-lg bg-surface-card border border-outline-subtle p-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-4 p-3 rounded-md bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-title-md">description</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Mug Wall Thickness &amp; Shrinkage Guide (PDF)</span>
+                </div>
+                <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">1.4 MB</span>
+              </div>
+              <div class="flex items-center justify-between gap-4 p-3 rounded-md bg-surface border border-outline-subtle">
+                <div class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-primary text-title-md">description</span>
+                  <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Cone 6 Glaze Layering Chart (PDF)</span>
+                </div>
+                <span class="font-body text-label-sm text-primary-hover" data-design-text-token="label-sm">890 KB</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- RIGHT 4 COLUMNS: COURSE CONTENT + AI CRAFT COACH SIDEBAR -->
+        <aside class="col-span-12 lg:col-span-4 rounded-lg bg-surface-card border border-outline-subtle overflow-hidden flex flex-col">
+          <!-- Sidebar Mode Switcher -->
+          <div class="grid grid-cols-2 border-b border-outline-subtle bg-surface-muted/50" role="tablist" aria-label="Workspace sidebar">
+            <button type="button" role="tab" aria-selected="true" data-stab="content" class="s-tab min-h-[48px] px-4 py-3 font-body text-label-lg text-on-surface border-b-2 border-primary bg-surface-card">
+              <span data-design-text-token="label-lg">Course Content</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-stab="coach" class="s-tab min-h-[48px] px-4 py-3 font-body text-label-lg text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center gap-1.5">
+              <span class="material-symbols-outlined text-primary text-title-md">auto_awesome</span>
+              <span data-design-text-token="label-lg">AI Craft Coach</span>
+            </button>
+          </div>
+
+          <!-- SIDEBAR PANEL 1: COURSE CONTENT -->
+          <div id="stab-content" class="s-panel divide-y divide-outline-subtle">
+            <details open>
+              <summary class="px-5 py-3.5 bg-surface-muted/40 cursor-pointer flex items-center justify-between list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">1. Clay Prep &amp; Centering</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">2/4</span>
+              </summary>
+              <div class="divide-y divide-outline-subtle">
+                <div class="px-5 py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">1. Choosing Stoneware Clay</span>
+                  </div>
+                  <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">12:40</span>
+                </div>
+                <div class="px-5 py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+                    <span class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">2. Spiral Wedging</span>
+                  </div>
+                  <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">18:15</span>
+                </div>
+                <div class="px-5 py-3 bg-surface-muted flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;">play_circle</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">3. Coning Up &amp; Down</span>
+                  </div>
+                  <span class="font-body text-label-sm text-primary-hover tabular-nums" data-design-text-token="label-sm">24:10</span>
+                </div>
+                <div class="px-5 py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="material-symbols-outlined text-on-surface-muted text-title-md">radio_button_unchecked</span>
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">4. Opening the Mug Floor</span>
+                  </div>
+                  <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">19:55</span>
+                </div>
+              </div>
+            </details>
+
+            <details>
+              <summary class="px-5 py-3.5 bg-surface-muted/40 cursor-pointer flex items-center justify-between list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">2. Throwing &amp; Trimming</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">0/5</span>
+              </summary>
+              <div class="px-5 py-3 font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                5 lessons · 2h 05m
+              </div>
+            </details>
+
+            <details>
+              <summary class="px-5 py-3.5 bg-surface-muted/40 cursor-pointer flex items-center justify-between list-none">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">3. Handles &amp; Glazing</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums" data-design-text-token="label-sm">0/5</span>
+              </summary>
+              <div class="px-5 py-3 font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                5 lessons · 1h 50m
+              </div>
+            </details>
+          </div>
+
+          <!-- SIDEBAR PANEL 2: AI CRAFT COACH -->
+          <div id="stab-coach" hidden class="s-panel p-5 flex flex-col gap-4">
+            <div class="rounded-md bg-surface border border-outline-subtle p-4 flex flex-col gap-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Photo Symmetry Check</span>
+                <span class="rounded-full bg-surface-muted text-primary-hover px-2.5 py-0.5 font-body text-label-sm tabular-nums" data-design-text-token="label-sm">92% Match</span>
+              </div>
+              <img src="../../images/gallery_1.jpg" alt="Student ceramic cylinder check" class="w-full h-36 rounded-md object-cover">
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">
+                Your cylinder walls are even! Compress the top rim gently with a damp chamois before cutting off the bat.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="rounded-full bg-surface-muted text-on-surface px-3 py-1.5 font-body text-label-sm hover:bg-outline-subtle">
+                <span data-design-text-token="label-sm">Why is my clay wobbling?</span>
+              </button>
+              <button type="button" class="rounded-full bg-surface-muted text-on-surface px-3 py-1.5 font-body text-label-sm hover:bg-outline-subtle">
+                <span data-design-text-token="label-sm">Check rim thickness</span>
+              </button>
+            </div>
+
+            <form class="flex items-center gap-2 pt-2 border-t border-outline-subtle" onsubmit="event.preventDefault();">
+              <input type="text" placeholder="Ask Craftora AI Coach..." class="flex-1 min-h-[44px] rounded-full bg-surface border border-outline-subtle px-4 py-2 font-body text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+              <button type="submit" aria-label="Send question" class="w-11 h-11 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-hover">
+                <span class="material-symbols-outlined text-title-md">send</span>
+              </button>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <script>
+    (function () {
+      var lTabs = document.querySelectorAll('.l-tab');
+      var lPanels = document.querySelectorAll('.l-panel');
+      lTabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var id = 'ltab-' + t.getAttribute('data-ltab');
+          lTabs.forEach(function (x) {
+            var active = x === t;
+            x.setAttribute('aria-selected', String(active));
+            x.className = active
+              ? 'l-tab min-h-[44px] rounded-full bg-secondary text-on-secondary px-5 py-2 font-body text-label-lg'
+              : 'l-tab min-h-[44px] rounded-full bg-surface-card border border-outline-subtle text-on-surface px-5 py-2 font-body text-label-lg hover:bg-surface-muted';
+          });
+          lPanels.forEach(function (p) { p.hidden = p.id !== id; });
+        });
+      });
+
+      var sTabs = document.querySelectorAll('.s-tab');
+      var sPanels = document.querySelectorAll('.s-panel');
+      sTabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          var id = 'stab-' + t.getAttribute('data-stab');
+          sTabs.forEach(function (x) {
+            var active = x === t;
+            x.setAttribute('aria-selected', String(active));
+            x.className = active
+              ? 's-tab min-h-[48px] px-4 py-3 font-body text-label-lg text-on-surface border-b-2 border-primary bg-surface-card inline-flex items-center justify-center gap-1.5'
+              : 's-tab min-h-[48px] px-4 py-3 font-body text-label-lg text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center gap-1.5';
+          });
+          sPanels.forEach(function (p) { p.hidden = p.id !== id; });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
