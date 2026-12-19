@@ -32,3 +32,8 @@ Use this index to find the desktop HTML exports by feature.
 ## Certificates
 
 - [Certificate](../stitch/screens/certificate/CraftoraCertificateDesktop.html)
+
+## Course builder overview and curriculum
+
+- [Course Builder Curriculum](../stitch/screens/course-builder/CraftoraCourseBuilderCurriculumDesktop.html)
+- [Course Builder](../stitch/screens/course-builder/CraftoraCourseBuilderDesktop.html)
