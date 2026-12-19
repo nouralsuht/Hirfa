@@ -25,7 +25,9 @@ class ImportScrapedPlaylistTest extends TestCase
         $course = Course::query()->firstOrFail();
         $this->assertSame('draft', $course->status);
         $this->assertSame('beginner', $course->level);
-        $this->assertSame(1, $course->sections()->count());
+        $this->assertSame(2, $course->sections()->count());
+        $this->assertSame(['الدروس 1–12', 'الدروس 13–24'],
+            $course->sections()->orderBy('position_order')->pluck('title')->all());
         $this->assertDatabaseCount('courses', 1);
         $this->assertDatabaseCount('lessons', 24);
 
@@ -36,9 +38,10 @@ class ImportScrapedPlaylistTest extends TestCase
 
         $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
         $this->assertDatabaseCount('courses', 1);
-        $this->assertDatabaseCount('sections', 1);
+        $this->assertDatabaseCount('sections', 2);
         $this->assertDatabaseCount('lessons', 24);
         $this->assertSame($originalIds, Lesson::query()->orderBy('order')->pluck('id')->all());
+        $this->assertSame(range(1, 24), $course->orderedLessons()->pluck('order')->all());
     }
 
     public function test_import_saves_video_metadata_and_updates_without_duplicates(): void
@@ -54,7 +57,8 @@ class ImportScrapedPlaylistTest extends TestCase
         $this->assertSame('candle-making', $course->category->slug);
         $this->assertNotEmpty($course->description);
         $this->assertStringStartsWith('https://i.ytimg.com/vi/', $course->thumbnail);
-        $this->assertSame(14, $course->sections()->firstOrFail()->lessons()->count());
+        $this->assertSame(2, $course->sections()->count());
+        $this->assertSame(12, $course->sections()->orderBy('position_order')->firstOrFail()->lessons()->count());
 
         $lesson = Lesson::query()->orderBy('order')->firstOrFail();
         $this->assertSame(1, $lesson->order);
@@ -66,6 +70,7 @@ class ImportScrapedPlaylistTest extends TestCase
         $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
         $this->assertDatabaseCount('courses', 1);
         $this->assertDatabaseCount('lessons', 14);
+        $this->assertDatabaseCount('sections', 2);
         $this->assertSame($lessonId, Lesson::query()->orderBy('order')->firstOrFail()->id);
     }
 
@@ -85,6 +90,7 @@ class ImportScrapedPlaylistTest extends TestCase
         $this->assertSame('Crochetbear', $course->instructor->name);
         $this->assertSame('pending', $course->instructor->instructorProfile->approval_status);
         $this->assertDatabaseCount('lessons', 18);
+        $this->assertDatabaseCount('sections', 2);
 
         $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
         $this->assertDatabaseCount('users', 1);

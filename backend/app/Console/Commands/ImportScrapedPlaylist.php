@@ -14,6 +14,8 @@ use JsonException;
 
 class ImportScrapedPlaylist extends Command
 {
+    private const LESSONS_PER_SECTION = 12;
+
     protected $signature = 'hirfa:import-playlist {file}
         {--instructor= : Existing instructor email}
         {--channel-instructor : Create or reuse a local demo instructor for the source channel}
@@ -21,7 +23,7 @@ class ImportScrapedPlaylist extends Command
         {--publish : Publish the course}
         {--reassign-instructor : Allow an existing course to move to the selected instructor}';
 
-    protected $description = 'Import a scraped playlist as one draft course with ordered lessons';
+    protected $description = 'Import a scraped playlist as a course with ordered lesson sections';
 
     public function handle(): int
     {
@@ -191,31 +193,38 @@ class ImportScrapedPlaylist extends Command
                 $course->thumbnail = $lessons[$firstVideoId]['thumbnail'];
             }
             $course->save();
-            $section = $course->sections()->firstOrCreate(
-                ['position_order' => 1],
-                ['title' => 'Playlist lessons'],
-            );
+            $existingLessons = $course->lessons()->get()->keyBy('video_url');
+            foreach (array_chunk($lessons, self::LESSONS_PER_SECTION, true) as $sectionIndex => $sectionLessons) {
+                $first = reset($sectionLessons)['order'];
+                $last = end($sectionLessons)['order'];
+                $section = $course->sections()->firstOrCreate(
+                    ['position_order' => $sectionIndex + 1],
+                    ['title' => "الدروس {$first}–{$last}"],
+                );
+                $section->title = "الدروس {$first}–{$last}";
+                $section->save();
 
-            foreach ($lessons as $videoId => $lessonData) {
-                $lesson = Lesson::firstOrNew([
-                    'section_id' => $section->id,
-                    'video_url' => 'https://www.youtube.com/watch?v='.$videoId,
-                ]);
-                if (! $lesson->exists) {
-                    $created++;
+                foreach ($sectionLessons as $videoId => $lessonData) {
+                    $videoUrl = 'https://www.youtube.com/watch?v='.$videoId;
+                    $lesson = $existingLessons->get($videoUrl) ?? new Lesson;
+                    if (! $lesson->exists) {
+                        $created++;
+                    }
+                    $lesson->section_id = $section->id;
+                    $lesson->video_url = $videoUrl;
+                    $lesson->title = $lessonData['title'];
+                    $lesson->order = $lessonData['order'];
+                    if ($lessonData['description'] !== null) {
+                        $lesson->description = $lessonData['description'];
+                    }
+                    if ($lessonData['duration'] !== null) {
+                        $lesson->duration = $lessonData['duration'];
+                    }
+                    if ($lessonData['thumbnail'] !== null) {
+                        $lesson->thumbnail = $lessonData['thumbnail'];
+                    }
+                    $lesson->save();
                 }
-                $lesson->title = $lessonData['title'];
-                $lesson->order = $lessonData['order'];
-                if ($lessonData['description'] !== null) {
-                    $lesson->description = $lessonData['description'];
-                }
-                if ($lessonData['duration'] !== null) {
-                    $lesson->duration = $lessonData['duration'];
-                }
-                if ($lessonData['thumbnail'] !== null) {
-                    $lesson->thumbnail = $lessonData['thumbnail'];
-                }
-                $lesson->save();
             }
         });
 
