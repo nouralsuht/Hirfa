@@ -65,3 +65,8 @@ Use this index to find the desktop HTML exports by feature.
 ## Instructor quizzes
 
 - [Instructor Quizzes](../stitch/screens/instructor-dashboard/CraftoraInstructorQuizzesDesktop.html)
+
+## Instructor grading
+
+- [Grading Overview](../stitch/screens/instructor-students/CraftoraGradingOverviewDesktop.html)
+- [Submission Grading](../stitch/screens/instructor-students/CraftoraSubmissionGradingDesktop.html)
