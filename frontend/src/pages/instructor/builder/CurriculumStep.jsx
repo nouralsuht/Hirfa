@@ -66,7 +66,7 @@ function LessonForm({ lesson, onSaved, onDelete }) {
   )
 }
 
-function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
+function Section({ section, index, collapsed, onToggle, openLesson, setOpenLesson, reload, ask }) {
   const save = useSave()
   const [title, setTitle] = useState(section.title)
   const [lessons, setLessons] = useState(section.lessons)
@@ -123,6 +123,15 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
         </span>
         <button
           type="button"
+          className={`cb-section-toggle${collapsed ? '' : ' is-expanded'}`}
+          aria-label={`${collapsed ? 'Expand' : 'Collapse'} section ${index + 1}`}
+          aria-expanded={!collapsed}
+          aria-controls={`cb-section-content-${section.id}`}
+          title={collapsed ? 'Show lessons' : 'Hide lessons'}
+          onClick={onToggle}
+        />
+        <button
+          type="button"
           className="ad-icon-button is-bad"
           aria-label={`Delete section ${index + 1}`}
           title="Delete section"
@@ -137,6 +146,7 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
         </button>
       </form>
 
+      <div id={`cb-section-content-${section.id}`} className="cb-section-content" hidden={collapsed}>
       <ul className="cb-lessons">
         {lessons.map((lesson, lessonIndex) => {
           const open = openLesson === lesson.id
@@ -207,6 +217,7 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
 
       <AddRow placeholder={`New lesson title for section ${index + 1}`} action="Add Lesson" busy={save.busy} onAdd={addLesson} />
       <FormError error={save.error} />
+      </div>
     </article>
   )
 }
@@ -216,6 +227,13 @@ export default function CurriculumStep({ course, reload }) {
   const save = useSave()
   const [openLesson, setOpenLesson] = useState(null)
   const [asking, setAsking] = useState(null)
+  const [collapsedSections, setCollapsedSections] = useState([])
+
+  function toggleSection(sectionId) {
+    setCollapsedSections((current) => current.includes(sectionId)
+      ? current.filter((id) => id !== sectionId)
+      : [...current, sectionId])
+  }
 
   async function addSection(title) {
     const result = await save.run(() => instructorService.createSection(course.id, { title }))
@@ -236,7 +254,7 @@ export default function CurriculumStep({ course, reload }) {
       {course.sections.length === 0 && <p className="ad-card ad-muted">No sections yet. Add the first one below, then add lessons to it.</p>}
 
       {course.sections.map((section, index) => (
-        <Section key={`${section.id}:${section.lessons.map((lesson) => `${lesson.id}-${lesson.order}-${lesson.updated_at}`).join(',')}`} section={section} index={index} openLesson={openLesson} setOpenLesson={setOpenLesson} reload={reload} ask={setAsking} />
+        <Section key={`${section.id}:${section.lessons.map((lesson) => `${lesson.id}-${lesson.order}-${lesson.updated_at}`).join(',')}`} section={section} index={index} collapsed={collapsedSections.includes(section.id)} onToggle={() => toggleSection(section.id)} openLesson={openLesson} setOpenLesson={setOpenLesson} reload={reload} ask={setAsking} />
       ))}
 
       <div className="ad-card">
