@@ -40,6 +40,7 @@ class PaymentController extends Controller
             $this->onlyMissingEnrollment($payments);
         }
 
+        // Summary totals are platform-wide and do not inherit the payment list's filters.
         $missing = Payment::query();
         $this->onlyMissingEnrollment($missing);
 
