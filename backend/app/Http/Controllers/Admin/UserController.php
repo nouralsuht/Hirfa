@@ -67,6 +67,7 @@ class UserController extends Controller
      */
     public function suspend(Request $request, User $user)
     {
+        // Protect every admin account, including when a different admin requests the suspension.
         if ($user->role === 'admin') {
             return response()->json(['message' => 'Admin accounts cannot be suspended.'], 422);
         }
