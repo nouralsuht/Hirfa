@@ -74,3 +74,9 @@ Use this index to find the desktop HTML exports by feature.
 ## Lesson player
 
 - [Lesson Player](../stitch/screens/lesson-player/CraftoraLessonPlayerDesktop.html)
+
+## Student quizzes
+
+- [Quiz Intro Udemy](../stitch/screens/quiz-udemy/CraftoraQuizIntroUdemyDesktop.html)
+- [Quiz Question Udemy](../stitch/screens/quiz-udemy/CraftoraQuizQuestionUdemyDesktop.html)
+- [Quiz Result Udemy](../stitch/screens/quiz-udemy/CraftoraQuizResultUdemyDesktop.html)
