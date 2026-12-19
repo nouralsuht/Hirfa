@@ -447,6 +447,41 @@
   border-color: var(--taupe);
 }
 
+.cb-lessons li.is-drop-target {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 2px var(--primary-hover);
+}
+
+.cb-lesson-line {
+  display: flex;
+  align-items: stretch;
+}
+
+.cb-drag-handle {
+  flex: none;
+  width: 36px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: none;
+  color: var(--primary-hover);
+  cursor: grab;
+  font-size: 22px;
+}
+
+.cb-drag-handle:active {
+  cursor: grabbing;
+}
+
+.cb-drag-handle:focus-visible {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: -2px;
+}
+
+.cb-reorder-hint {
+  margin: 0;
+  font-size: 13px;
+}
+
 .cb-lesson-row {
   display: flex;
   align-items: center;

@@ -40,6 +40,7 @@ export const instructorService = {
   deleteSection: (id) => remove(`/api/instructor/sections/${id}`),
 
   createLesson: (sectionId, details) => post(`/api/instructor/sections/${sectionId}/lessons`, details),
+  reorderLessons: (sectionId, lessonIds) => put(`/api/instructor/sections/${sectionId}/lessons/order`, { lesson_ids: lessonIds }),
   updateLesson: (id, details) => put(`/api/instructor/lessons/${id}`, details),
   deleteLesson: (id) => remove(`/api/instructor/lessons/${id}`),
 

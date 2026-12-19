@@ -24,6 +24,37 @@ class InstructorFlowTest extends TestCase
         return $instructor;
     }
 
+    public function test_instructor_reorders_lessons_without_losing_or_changing_them(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Painting', 'slug' => 'painting']);
+        $courseId = $this->actingAs($instructor)->postJson('/api/instructor/courses', [
+            'category_id' => $category->id, 'title' => 'Painting basics',
+            'description' => 'Learn painting.', 'level' => 'beginner', 'price' => 0,
+        ])->assertCreated()->json('course.id');
+        $sectionId = $this->actingAs($instructor)->postJson("/api/instructor/courses/$courseId/sections", ['title' => 'Start'])
+            ->assertCreated()->json('section.id');
+        $lessonIds = [];
+        foreach (['First', 'Second', 'Third'] as $title) {
+            $lessonIds[] = $this->actingAs($instructor)->postJson("/api/instructor/sections/$sectionId/lessons", ['title' => $title])
+                ->assertCreated()->json('lesson.id');
+        }
+        $url = "/api/instructor/sections/$sectionId/lessons/order";
+        $newOrder = [$lessonIds[2], $lessonIds[0], $lessonIds[1]];
+
+        $this->actingAs($other)->putJson($url, ['lesson_ids' => $newOrder])->assertForbidden();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => [$lessonIds[0], $lessonIds[0]]])->assertUnprocessable();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => [$lessonIds[0], $lessonIds[1]]])->assertUnprocessable();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => $newOrder])->assertOk();
+
+        $lessons = $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId")
+            ->assertOk()->json('sections.0.lessons');
+        $this->assertSame($newOrder, array_column($lessons, 'id'));
+        $this->assertSame([1, 2, 3], array_column($lessons, 'order'));
+        $this->assertSame(['Third', 'First', 'Second'], array_column($lessons, 'title'));
+    }
+
     public function test_instructor_builds_a_course_and_a_student_completes_it(): void
     {
         Storage::fake('local');
