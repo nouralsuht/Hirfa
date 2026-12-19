@@ -24,6 +24,41 @@ class InstructorFlowTest extends TestCase
         return $instructor;
     }
 
+    public function test_instructor_lists_can_be_filtered_and_paginated_without_other_instructors_data(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Painting', 'slug' => 'painting']);
+        $courseData = [
+            'category_id' => $category->id, 'description' => 'Learn painting.',
+            'level' => 'beginner', 'price' => 0,
+        ];
+        $first = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Watercolors'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $second = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Acrylic painting'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $this->actingAs($other)->postJson('/api/instructor/courses', ['title' => 'Private course'] + $courseData)->assertCreated();
+
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$second/quizzes", [
+            'title' => 'Color quiz', 'passing_score' => 50, 'time_limit' => 10,
+            'max_attempts' => 2, 'is_required' => false, 'status' => 'draft',
+        ])->assertCreated();
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$first/projects", [
+            'title' => 'Paint a bowl', 'description' => 'Use watercolor.', 'instructions' => 'Paint it.',
+            'total_stages' => 1, 'max_grade' => 100, 'passing_grade' => 50, 'is_required' => false,
+        ])->assertCreated();
+
+        $this->actingAs($instructor)->getJson('/api/instructor/courses?paginated=1&search=acrylic&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.id', $second)
+            ->assertJsonPath('summary.total', 2)->assertJsonCount(1, 'categories');
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&search=acrylic&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 1);
+        $this->actingAs($instructor)->getJson('/api/instructor/projects?paginated=1&course_id='.$first.'&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 1);
+        $this->actingAs($instructor)->getJson('/api/instructor/courses?paginated=1&per_page=500')
+            ->assertUnprocessable();
+    }
+
     public function test_instructor_reorders_lessons_without_losing_or_changing_them(): void
     {
         $instructor = $this->approvedInstructor();
