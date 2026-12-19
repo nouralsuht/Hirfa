@@ -42,6 +42,7 @@ class QuizController extends Controller
             'search' => ['nullable', 'string', 'max:100'],
             'status' => ['nullable', 'in:published,draft,archived'],
             'course_id' => ['nullable', 'integer'],
+            'sort' => ['nullable', 'in:recent,title,questions'],
             'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
             'page' => ['nullable', 'integer', 'min:1'],
         ]);
@@ -62,8 +63,14 @@ class QuizController extends Controller
 
         $attempts = QuizAttempt::whereIn('quiz_id', (clone $ownedQuizzes)->select('id'))->where('status', 'graded');
 
+        match ($filters['sort'] ?? 'recent') {
+            'title' => $query->orderBy('title')->orderBy('id'),
+            'questions' => $query->orderByDesc('questions_count')->orderByDesc('id'),
+            default => $query->latest(),
+        };
+
         return [
-            'items' => $query->latest()->paginate($filters['per_page'] ?? 10),
+            'items' => $query->paginate($filters['per_page'] ?? 10),
             'summary' => [
                 'total' => (clone $ownedQuizzes)->count(),
                 'published' => (clone $ownedQuizzes)->where('status', 'published')->count(),

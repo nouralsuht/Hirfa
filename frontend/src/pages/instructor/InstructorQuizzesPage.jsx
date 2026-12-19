@@ -23,6 +23,7 @@ export default function InstructorQuizzesPage() {
   const status = filters.get('status')
   const search = filters.get('search')
   const courseId = filters.get('course_id')
+  const sort = filters.get('sort', 'recent')
   // How many quiz attempts have written answers that wait for a grade.
   const waiting = useOutletContext()?.data?.stats.quizzes_to_grade || 0
 
@@ -88,6 +89,14 @@ export default function InstructorQuizzesPage() {
                   {courses.map((course) => (
                     <option key={course.id} value={course.id}>{course.title}</option>
                   ))}
+                </select>
+              </label>
+              <label className="ad-select">
+                <span className="visually-hidden">Sort quizzes</span>
+                <select value={sort} onChange={(event) => filters.set('sort', event.target.value)}>
+                  <option value="recent">Sort: Recently created</option>
+                  <option value="questions">Sort: Most questions</option>
+                  <option value="title">Sort: Title A–Z</option>
                 </select>
               </label>
             </InstructorFilters>

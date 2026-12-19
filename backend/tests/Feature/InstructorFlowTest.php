@@ -43,6 +43,10 @@ class InstructorFlowTest extends TestCase
             'title' => 'Color quiz', 'passing_score' => 50, 'time_limit' => 10,
             'max_attempts' => 2, 'is_required' => false, 'status' => 'draft',
         ])->assertCreated();
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$first/quizzes", [
+            'title' => 'Basics quiz', 'passing_score' => 50, 'time_limit' => 10,
+            'max_attempts' => 2, 'is_required' => false, 'status' => 'draft',
+        ])->assertCreated();
         $this->actingAs($instructor)->postJson("/api/instructor/courses/$first/projects", [
             'title' => 'Paint a bowl', 'description' => 'Use watercolor.', 'instructions' => 'Paint it.',
             'total_stages' => 1, 'max_grade' => 100, 'passing_grade' => 50, 'is_required' => false,
@@ -52,7 +56,10 @@ class InstructorFlowTest extends TestCase
             ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.id', $second)
             ->assertJsonPath('summary.total', 2)->assertJsonCount(1, 'categories');
         $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&search=acrylic&per_page=10')
-            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 1);
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 2);
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&sort=title')
+            ->assertOk()->assertJsonPath('items.data.0.title', 'Basics quiz');
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&sort=invalid')->assertUnprocessable();
         $this->actingAs($instructor)->getJson('/api/instructor/projects?paginated=1&course_id='.$first.'&per_page=10')
             ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 1);
         $this->actingAs($instructor)->getJson('/api/instructor/courses?paginated=1&per_page=500')
