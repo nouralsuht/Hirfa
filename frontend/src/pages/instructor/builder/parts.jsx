@@ -4,11 +4,12 @@ import { messageOf } from '../../../features/admin/adminService'
 import { instructorService } from '../../../features/instructor/instructorService'
 
 // A label with its input under it.
-export function Field({ label, hint, children }) {
+export function Field({ label, hint, error, required = false, children }) {
   return (
     <label className="ad-field">
-      <span>{label}</span>
+      <span>{label}{required && <abbr className="ad-required" title="Required"> *</abbr>}</span>
       {children}
+      {error && <small className="ad-field-error" role="alert">{error}</small>}
       {hint && <small>{hint}</small>}
     </label>
   )
