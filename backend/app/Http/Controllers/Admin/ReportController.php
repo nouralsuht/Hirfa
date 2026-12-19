@@ -114,6 +114,7 @@ class ReportController extends Controller
         $report = [];
 
         foreach ($projects as $project) {
+            // Pending submissions must not lower the approval rate before an instructor reviews them.
             $reviewed = $project->approved_count + $project->revision_count;
 
             $report[] = [
