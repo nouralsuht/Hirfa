@@ -62,14 +62,21 @@ class AuthenticationTest extends TestCase
         $response->assertNoContent();
     }
 
-    public function test_role_mismatch_does_not_create_a_session(): void
+    public function test_any_login_form_signs_the_user_in_to_their_own_area(): void
     {
-        $user = User::factory()->create(['role' => 'student']);
+        $student = User::factory()->create(['role' => 'student']);
 
-        $this->post('/login', ['email' => $user->email, 'password' => 'password', 'role' => 'admin'])
-            ->assertSessionHasErrors('email');
+        $this->postJson('/login', ['email' => $student->email, 'password' => 'password', 'role' => 'instructor'])
+            ->assertOk()->assertJsonPath('user.role', 'student')
+            ->assertJsonPath('redirect_to', '/student/dashboard');
+        $this->post('/logout')->assertNoContent();
 
-        $this->assertGuest();
+        $instructor = User::factory()->create(['role' => 'instructor']);
+        $instructor->instructorProfile()->create(['approval_status' => 'approved', 'specialization' => 'Pottery']);
+
+        $this->postJson('/login', ['email' => $instructor->email, 'password' => 'password', 'role' => 'student'])
+            ->assertOk()->assertJsonPath('user.role', 'instructor')
+            ->assertJsonPath('redirect_to', '/instructor/dashboard');
     }
 
     public function test_role_is_required_and_valid(): void
