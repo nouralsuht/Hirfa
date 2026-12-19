@@ -822,6 +822,21 @@ button.cb-lesson-row:hover {
   font-size: 14px;
 }
 
+.in-module-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.in-module-head .cb-section-toggle {
+  width: 30px;
+  height: 30px;
+}
+
+.in-module ul[hidden] {
+  display: none;
+}
+
 .in-module ul {
   margin: 0;
   padding: 0;
