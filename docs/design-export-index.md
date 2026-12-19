@@ -10,3 +10,8 @@ Use this index to find the desktop HTML exports by feature.
 
 - [Admin Approvals](../stitch/screens/admin-dashboard/CraftoraAdminApprovalsDesktop.html)
 - [Admin Reports](../stitch/screens/admin-dashboard/CraftoraAdminReportsDesktop.html)
+
+## Admin catalog
+
+- [Admin Categories](../stitch/screens/admin-dashboard/CraftoraAdminCategoriesDesktop.html)
+- [Admin Courses](../stitch/screens/admin-dashboard/CraftoraAdminCoursesDesktop.html)
