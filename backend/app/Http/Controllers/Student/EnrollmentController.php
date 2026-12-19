@@ -57,6 +57,7 @@ class EnrollmentController extends Controller
             return response()->json(['message' => 'You are already enrolled in this course.'], 422);
         }
 
+        // Paid enrollment is handled after checkout confirmation, outside this free enrollment route.
         if ($course->price > 0) {
             return response()->json(['message' => 'This course is paid. Please go to the checkout.'], 422);
         }

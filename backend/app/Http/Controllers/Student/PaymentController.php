@@ -45,6 +45,7 @@ class PaymentController extends Controller
         }
 
         $student = $request->user();
+        // Use current catalog prices for checkout because the browser may have cached an older price.
         $courses = Course::whereIn('id', $data['course_ids'])->where('status', 'published')->get();
 
         if ($courses->count() !== count($data['course_ids'])) {

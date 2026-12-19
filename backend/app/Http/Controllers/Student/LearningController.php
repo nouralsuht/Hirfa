@@ -124,6 +124,7 @@ class LearningController extends Controller
             return response()->json(['message' => 'Complete the previous lesson first.'], 403);
         }
 
+        // Replaying a lesson reuses the progress record for this enrollment.
         $progress = $enrollment->lessonProgress()->firstOrCreate(['lesson_id' => $lesson->id]);
 
         if (! $progress->is_completed) {
