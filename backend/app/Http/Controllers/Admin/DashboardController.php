@@ -45,6 +45,7 @@ class DashboardController extends Controller
                 'completed' => Enrollment::where('status', 'completed')->count(),
                 'certificates' => Certificate::count(),
             ],
+            // Revenue excludes pending, failed and refunded payments.
             'revenue' => (float) Payment::where('status', 'completed')->sum('amount'),
 
             // The crafts and courses with the most students.

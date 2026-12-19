@@ -36,6 +36,7 @@ class ModerationController extends Controller
      */
     public function gallery()
     {
+        // Hidden submissions leave this moderation list but remain in the student's project history.
         return Submission::where('is_public', true)
             ->with(['student:id,name', 'project:id,title,course_id', 'project.course:id,title'])
             ->latest('submitted_at')

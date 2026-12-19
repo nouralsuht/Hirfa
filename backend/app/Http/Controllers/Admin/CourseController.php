@@ -84,6 +84,7 @@ class CourseController extends Controller
             return response()->json(['message' => 'Only archived courses can be restored.'], 422);
         }
 
+        // Restoration publishes immediately; it does not return the course to a draft review step.
         $course->update(['status' => 'published']);
 
         return ['message' => 'Course restored.', 'course' => $course];

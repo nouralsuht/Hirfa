@@ -76,6 +76,7 @@ class CourseCatalogController extends Controller
      */
     public function show(Course $course)
     {
+        // Direct links follow the same visibility rule as the public course listing.
         abort_if($course->status !== 'published', 404);
 
         $course->load([

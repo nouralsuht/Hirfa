@@ -35,6 +35,7 @@ class CategoryController extends Controller
         // The slug is the name in URL form, for example "Candle making" becomes "candle-making".
         $data['slug'] = Str::slug($data['name']);
 
+        // Distinct names can normalize to the same slug, so name uniqueness alone is insufficient.
         if (Category::where('slug', $data['slug'])->exists()) {
             return response()->json(['message' => 'A category with a very similar name already exists.'], 422);
         }
