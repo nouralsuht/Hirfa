@@ -6,9 +6,9 @@ import AppRoutes from './routes/AppRoutes'
 
 export default function App() {
   const dispatch = useDispatch()
-  const { isInitialized, error, user } = useSelector((state) => state.auth)
+  const { isInitialized, initializationError, user } = useSelector((state) => state.auth)
   useEffect(() => { dispatch(fetchCurrentUser()) }, [dispatch])
   if (!isInitialized) return <main className="center-page" role="status">Loading your session…</main>
-  if (error && !user) return <main className="center-page"><h1>Connection unavailable</h1><p>{error}</p><button onClick={() => dispatch(fetchCurrentUser())}>Try again</button></main>
+  if (initializationError && !user) return <main className="center-page"><h1>Connection unavailable</h1><p>{initializationError}</p><button onClick={() => dispatch(fetchCurrentUser())}>Try again</button></main>
   return <BrowserRouter><AppRoutes /></BrowserRouter>
 }

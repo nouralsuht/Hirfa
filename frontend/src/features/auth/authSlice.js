@@ -42,7 +42,7 @@ export const logout = createAsyncThunk('auth/logout', async (_, { rejectWithValu
 
 const initialState = {
   user: null, redirectTo: null, isInitialized: false, isLoading: false,
-  error: null, validationErrors: {}, requestId: null,
+  error: null, initializationError: null, validationErrors: {}, requestId: null,
 }
 
 const authSlice = createSlice({
@@ -56,6 +56,7 @@ const authSlice = createSlice({
         state.requestId = action.meta.requestId
         state.isLoading = true
         state.error = null
+        state.initializationError = null
       })
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
         if (state.requestId !== action.meta.requestId) return
@@ -64,6 +65,7 @@ const authSlice = createSlice({
         state.isInitialized = true
         state.isLoading = false
         state.error = null
+        state.initializationError = null
       })
       .addCase(fetchCurrentUser.rejected, (state, action) => {
         if (state.requestId !== action.meta.requestId) return
@@ -71,7 +73,7 @@ const authSlice = createSlice({
           state.user = null
           state.redirectTo = null
         } else {
-          state.error = action.payload?.message
+          state.initializationError = action.payload?.message
         }
         state.isInitialized = true
         state.isLoading = false

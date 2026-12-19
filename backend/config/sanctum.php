@@ -5,6 +5,14 @@ use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;
 use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
 use Laravel\Sanctum\Sanctum;
 
+$frontendUrls = explode(',', env('FRONTEND_URLS', env('FRONTEND_URL', 'http://localhost:5173')));
+$frontendDomains = array_map(function ($url) {
+    $host = parse_url(trim($url), PHP_URL_HOST);
+    $port = parse_url(trim($url), PHP_URL_PORT);
+
+    return $host.($port ? ':'.$port : '');
+}, $frontendUrls);
+
 return [
 
     /*
@@ -18,12 +26,16 @@ return [
     |
     */
 
-    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
-        '%s%s%s',
-        'localhost,localhost:5173,127.0.0.1,127.0.0.1:5173,127.0.0.1:8000,::1',
-        Sanctum::currentApplicationUrlWithPort(),
-        env('FRONTEND_URL') ? ','.parse_url(env('FRONTEND_URL'), PHP_URL_HOST).(parse_url(env('FRONTEND_URL'), PHP_URL_PORT) ? ':'.parse_url(env('FRONTEND_URL'), PHP_URL_PORT) : '') : ''
-    ))),
+    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', implode(',', array_unique(array_filter([
+        'localhost',
+        'localhost:5173',
+        '127.0.0.1',
+        '127.0.0.1:5173',
+        '127.0.0.1:8000',
+        '::1',
+        trim(Sanctum::currentApplicationUrlWithPort(), ','),
+        ...$frontendDomains,
+    ]))))),
 
     /*
     |--------------------------------------------------------------------------
