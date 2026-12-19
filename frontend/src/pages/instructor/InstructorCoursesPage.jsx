@@ -1,38 +1,31 @@
 import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, ListState, Notice, PageHead, Pager, StatCard, Tabs } from '../../components/admin/ui'
 import { priceLabel } from '../../components/landing/price'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
-import { usePages } from '../../features/admin/usePages'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useInstructorListParams } from '../../features/instructor/useInstructorListParams'
 import { levelNames } from '../../features/learning/format'
 import { fileUrl } from '../../features/learning/learningService'
-
-const sorts = {
-  recent: (a, b) => new Date(b.updated_at) - new Date(a.updated_at),
-  students: (a, b) => b.enrollments_count - a.enrollments_count,
-  title: (a, b) => a.title.localeCompare(b.title),
-}
 
 // Every course of the instructor, published or not, each opening its own details page.
 export default function InstructorCoursesPage() {
   const location = useLocation()
-  const list = useLoad('courses', instructorService.courses)
-  const [status, setStatus] = useState('')
-  const [search, setSearch] = useState('')
-  const [sort, setSort] = useState('recent')
+  const filters = useInstructorListParams()
+  const list = useLoad(`courses-${filters.params}`, () => instructorService.courseList(Object.fromEntries(filters.params)))
   const [notice, setNotice] = useState(location.state?.notice || null)
 
-  const courses = list.data || []
-  const of = (wanted) => courses.filter((course) => course.status === wanted).length
-  const shown = courses
-    .filter((course) => !status || course.status === status)
-    .filter((course) => course.title.toLowerCase().includes(search.trim().toLowerCase()))
-    .sort(sorts[sort])
-
-  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${sort}`, 9)
+  const response = list.loading ? null : list.data
+  const courses = response?.items.data || []
+  const summary = response?.summary
+  const categories = response?.categories || []
+  const status = filters.get('status')
+  const search = filters.get('search')
+  const categoryId = filters.get('category_id')
+  const sort = filters.get('sort', 'recent')
 
   return (
     <div className="ad-page">
@@ -49,51 +42,70 @@ export default function InstructorCoursesPage() {
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 
-      {!list.data ? (
+      {!response ? (
         <ListState loading={list.loading} error={list.error} onRetry={list.reload} />
       ) : (
         <>
           <section className="ad-stats is-four" aria-label="Course numbers">
-            <StatCard label="Total Courses" icon="book" value={count(courses.length)} />
-            <StatCard label="Published" icon="check" value={count(of('published'))} note="Live for enrollment" />
-            <StatCard label="Drafts" icon="edit" value={count(of('draft'))} note="In the Course Builder" />
-            <StatCard label="Total Enrolled" icon="users" value={count(courses.reduce((sum, course) => sum + course.enrollments_count, 0))} note="Across all your courses" />
+            <StatCard label="Total Courses" icon="book" value={count(summary.total)} />
+            <StatCard label="Published" icon="check" value={count(summary.published)} note="Live for enrollment" />
+            <StatCard label="Drafts" icon="edit" value={count(summary.draft)} note="In the Course Builder" />
+            <StatCard label="Total Enrolled" icon="users" value={count(summary.enrollments)} note="Across all your courses" />
           </section>
 
-          <section className="ad-toolbar">
+          <div className="in-filter-panel">
             <Tabs
               label="Course status"
               value={status}
-              onChange={setStatus}
+              onChange={(value) => filters.set('status', value)}
               tabs={[
-                { value: '', label: 'All', count: courses.length },
-                { value: 'published', label: 'Published', count: of('published') },
-                { value: 'draft', label: 'Draft', count: of('draft') },
-                ...(of('archived') ? [{ value: 'archived', label: 'Archived', count: of('archived') }] : []),
+                { value: '', label: 'All', count: summary.total },
+                { value: 'published', label: 'Published', count: summary.published },
+                { value: 'draft', label: 'Draft', count: summary.draft },
+                ...(summary.archived ? [{ value: 'archived', label: 'Archived', count: summary.archived }] : []),
               ]}
             />
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search your courses…" aria-label="Search your courses" />
-            </label>
-            <label className="ad-select">
-              <span className="visually-hidden">Sort courses</span>
-              <select value={sort} onChange={(event) => setSort(event.target.value)}>
-                <option value="recent">Sort: Recently updated</option>
-                <option value="students">Sort: Most students</option>
-                <option value="title">Sort: Title A–Z</option>
-              </select>
-            </label>
-          </section>
+            <InstructorFilters
+              label="Course filters"
+              search={search}
+              onSearch={(value) => filters.set('search', value)}
+              placeholder="Search courses…"
+              shown={response.items.total}
+              total={summary.total}
+              noun="courses"
+              onClear={filters.clear}
+              debounce
+              perPage={filters.get('per_page', '10')}
+              onPerPageChange={(value) => filters.set('per_page', value)}
+            >
+              <label className="ad-select">
+                <span className="visually-hidden">Category</span>
+                <select value={categoryId} onChange={(event) => filters.set('category_id', event.target.value)}>
+                  <option value="">Category: All</option>
+                  {categories.map((category) => (
+                    <option key={category.id} value={category.id}>{category.name}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="ad-select">
+                <span className="visually-hidden">Sort courses</span>
+                <select value={sort} onChange={(event) => filters.set('sort', event.target.value)}>
+                  <option value="recent">Sort: Recently updated</option>
+                  <option value="students">Sort: Most students</option>
+                  <option value="title">Sort: Title A–Z</option>
+                </select>
+              </label>
+            </InstructorFilters>
+          </div>
 
-          {shown.length === 0 ? (
+          {response.items.total === 0 ? (
             <div className="ad-card">
-              <ListState empty={courses.length === 0 ? 'You have no courses yet. Add your first course to start building it.' : 'No courses match these filters.'} />
+              <ListState empty={summary.total === 0 ? 'You have no courses yet. Add your first course to start building it.' : 'No courses match these filters.'} />
             </div>
           ) : (
             <>
             <section className="in-courses">
-              {visible.map((course) => (
+              {courses.map((course) => (
                 <article key={course.id} className="ad-card">
                   <div className="in-course-cover">
                     {course.thumbnail ? <img src={fileUrl(course.thumbnail)} alt="" loading="lazy" /> : <AdminIcon name="book" size={40} />}
@@ -102,7 +114,7 @@ export default function InstructorCoursesPage() {
                   <div className="in-course-body">
                     <p className="ad-eyebrow">{course.category?.name || 'No category'} · {levelNames[course.level] || course.level}</p>
                     <h2><Link to={`/instructor/courses/${course.id}`}>{course.title}</Link></h2>
-                    {course.description && <p className="in-course-text">{course.description}</p>}
+                    <p className="in-course-text">{course.description || ''}</p>
                     <p className="ad-muted">
                       {count(course.enrollments_count)} {course.enrollments_count === 1 ? 'student' : 'students'} · {priceLabel(course.price)}
                     </p>
@@ -114,7 +126,7 @@ export default function InstructorCoursesPage() {
                 </article>
               ))}
             </section>
-            <div className="ad-card in-pager"><Pager list={pages} noun="courses" onChange={setPage} /></div>
+            <div className="ad-card in-pager"><Pager list={response.items} noun="courses" onChange={(page) => filters.set('page', page)} /></div>
             </>
           )}
         </>

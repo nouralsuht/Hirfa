@@ -1,36 +1,34 @@
 import { useState } from 'react'
 import { Link, useLocation, useOutletContext } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
-import { Confirm, ListState, Notice, PageHead, Pager } from '../../components/admin/ui'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
+import { Confirm, ListState, Notice, PageHead, Pager, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
-import { usePages } from '../../features/admin/usePages'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useInstructorListParams } from '../../features/instructor/useInstructorListParams'
 import { useSave } from './builder/useSave'
 
 // Every hands-on project of the instructor, across all courses.
 // A project opens in the project editor.
 export default function InstructorProjectsPage() {
   const location = useLocation()
-  const list = useLoad('projects', instructorService.projects)
+  const filters = useInstructorListParams()
+  const list = useLoad(`projects-${filters.params}`, () => instructorService.projectList(Object.fromEntries(filters.params)))
   const remove = useSave()
-  const [search, setSearch] = useState('')
-  const [courseId, setCourseId] = useState('')
   const [notice, setNotice] = useState(location.state?.notice || null)
   const [asking, setAsking] = useState(null) // the project about to be deleted
 
-  const projects = list.data || []
+  const response = list.loading ? null : list.data
+  const projects = response?.items.data || []
+  const summary = response?.summary
+  const courses = response?.courses || []
+  const search = filters.get('search')
+  const courseId = filters.get('course_id')
+  const sort = filters.get('sort', 'recent')
   // How many stage photos wait for a grade (the same number as in the sidebar).
   const waiting = useOutletContext()?.data?.stats.pending_submissions || 0
 
-  // The courses that have a project, for the course filter.
-  const courses = [...new Map(projects.map((project) => [project.course.id, project.course])).values()]
-
-  const shown = projects
-    .filter((project) => !courseId || String(project.course.id) === courseId)
-    .filter((project) => project.title.toLowerCase().includes(search.trim().toLowerCase()))
-
-  const { visible, pages, setPage } = usePages(shown, `${search}|${courseId}`, 8)
 
   async function deleteProject() {
     const project = asking
@@ -59,9 +57,18 @@ export default function InstructorProjectsPage() {
 
       <Notice notice={notice} onClose={() => setNotice(null)} />
 
-      {!list.data ? (
+      {response && (
+        <section className="ad-stats is-four" aria-label="Project numbers">
+          <StatCard label="Total Projects" icon="hammer" value={count(summary.total)} />
+          <StatCard label="Courses" icon="book" value={count(summary.courses)} note="With a project" />
+          <StatCard label="Submissions" icon="image" value={count(summary.submissions)} />
+          <StatCard label="Waiting for Review" icon="review" value={count(summary.waiting)} />
+        </section>
+      )}
+
+      {!response ? (
         <ListState loading={list.loading} error={list.error} onRetry={list.reload} />
-      ) : projects.length === 0 ? (
+      ) : summary.total === 0 ? (
         <div className="ad-card qe-empty">
           <AdminIcon name="hammer" size={40} />
           <h2>No Projects Yet</h2>
@@ -73,24 +80,40 @@ export default function InstructorProjectsPage() {
         </div>
       ) : (
         <>
-          <section className="ad-toolbar">
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search projects…" aria-label="Search projects" />
-            </label>
+          <InstructorFilters
+            label="Project filters"
+            search={search}
+            onSearch={(value) => filters.set('search', value)}
+            placeholder="Search projects…"
+            shown={response.items.total}
+            total={summary.total}
+            noun="projects"
+            onClear={filters.clear}
+            debounce
+            perPage={filters.get('per_page', '10')}
+            onPerPageChange={(value) => filters.set('per_page', value)}
+          >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
-              <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+              <select value={courseId} onChange={(event) => filters.set('course_id', event.target.value)}>
                 <option value="">Course: All courses</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.id}>{course.title}</option>
                 ))}
               </select>
             </label>
-          </section>
+            <label className="ad-select">
+              <span className="visually-hidden">Sort projects</span>
+              <select value={sort} onChange={(event) => filters.set('sort', event.target.value)}>
+                <option value="recent">Sort: Recently created</option>
+                <option value="submissions">Sort: Most submissions</option>
+                <option value="title">Sort: Title A–Z</option>
+              </select>
+            </label>
+          </InstructorFilters>
 
           <div className="ad-card">
-            {shown.length === 0 ? (
+            {response.items.total === 0 ? (
               <ListState empty="No projects match these filters." />
             ) : (
               <div className="ad-table-wrap">
@@ -107,7 +130,7 @@ export default function InstructorProjectsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((project) => (
+                    {projects.map((project) => (
                       <tr key={project.id}>
                         <td>
                           <Link to={`/instructor/projects/${project.id}`} className="pj-title">{project.title}</Link>
@@ -143,7 +166,7 @@ export default function InstructorProjectsPage() {
                 </table>
               </div>
             )}
-            <Pager list={pages} noun="projects" onChange={setPage} />
+            <Pager list={response.items} noun="projects" onChange={(page) => filters.set('page', page)} />
           </div>
         </>
       )}

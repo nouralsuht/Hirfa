@@ -24,6 +24,119 @@ class InstructorFlowTest extends TestCase
         return $instructor;
     }
 
+    public function test_instructor_lists_can_be_filtered_and_paginated_without_other_instructors_data(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Painting', 'slug' => 'painting']);
+        $courseData = [
+            'category_id' => $category->id, 'description' => 'Learn painting.',
+            'level' => 'beginner', 'price' => 0,
+        ];
+        $first = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Watercolors'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $second = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Acrylic painting'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $this->actingAs($other)->postJson('/api/instructor/courses', ['title' => 'Private course'] + $courseData)->assertCreated();
+
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$second/quizzes", [
+            'title' => 'Color quiz', 'passing_score' => 50, 'time_limit' => 10,
+            'max_attempts' => 2, 'is_required' => false, 'status' => 'draft',
+        ])->assertCreated();
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$first/quizzes", [
+            'title' => 'Basics quiz', 'passing_score' => 50, 'time_limit' => 10,
+            'max_attempts' => 2, 'is_required' => false, 'status' => 'draft',
+        ])->assertCreated();
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/$first/projects", [
+            'title' => 'Paint a bowl', 'description' => 'Use watercolor.', 'instructions' => 'Paint it.',
+            'total_stages' => 1, 'max_grade' => 100, 'passing_grade' => 50, 'is_required' => false,
+        ])->assertCreated();
+
+        $this->actingAs($instructor)->getJson('/api/instructor/courses?paginated=1&search=acrylic&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.id', $second)
+            ->assertJsonPath('summary.total', 2)->assertJsonCount(1, 'categories');
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&search=acrylic&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 2);
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&sort=title')
+            ->assertOk()->assertJsonPath('items.data.0.title', 'Basics quiz');
+        $this->actingAs($instructor)->getJson('/api/instructor/quizzes?paginated=1&sort=invalid')->assertUnprocessable();
+        $this->actingAs($instructor)->getJson('/api/instructor/projects?paginated=1&course_id='.$first.'&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('summary.total', 1);
+        $this->actingAs($instructor)->getJson('/api/instructor/courses?paginated=1&per_page=500')
+            ->assertUnprocessable();
+    }
+
+    public function test_instructor_student_list_is_paginated_and_scoped_to_owned_courses(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Crafts', 'slug' => 'crafts']);
+        $courseData = [
+            'category_id' => $category->id, 'description' => 'Learn a craft.',
+            'level' => 'beginner', 'price' => 0,
+        ];
+        $courseId = $this->actingAs($instructor)->postJson('/api/instructor/courses', ['title' => 'Acrylic'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $otherCourseId = $this->actingAs($other)->postJson('/api/instructor/courses', ['title' => 'Private'] + $courseData)
+            ->assertCreated()->json('course.id');
+        $student = User::factory()->create(['role' => 'student', 'name' => 'Mariam Paints']);
+        $privateStudent = User::factory()->create(['role' => 'student', 'name' => 'Private Student']);
+        Course::findOrFail($courseId)->enrollments()->create([
+            'student_id' => $student->id, 'status' => 'active', 'enrolled_at' => now(),
+        ]);
+        Course::findOrFail($otherCourseId)->enrollments()->create([
+            'student_id' => $privateStudent->id, 'status' => 'active', 'enrolled_at' => now(),
+        ]);
+
+        $this->actingAs($instructor)->getJson('/api/instructor/students?search=Mariam&per_page=10')
+            ->assertOk()->assertJsonPath('items.total', 1)
+            ->assertJsonPath('items.data.0.student.id', $student->id)
+            ->assertJsonPath('summary.people', 1);
+        $this->actingAs($instructor)->getJson('/api/instructor/students?course_id='.$otherCourseId)
+            ->assertOk()->assertJsonPath('items.total', 0);
+        $this->actingAs($instructor)->getJson('/api/instructor/students?per_page=500')->assertUnprocessable();
+
+        $secondStudent = User::factory()->create(['role' => 'student']);
+        Course::findOrFail($courseId)->enrollments()->create([
+            'student_id' => $secondStudent->id, 'status' => 'active', 'enrolled_at' => now()->addMinute(),
+        ]);
+        $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId/students?limit=1")
+            ->assertOk()->assertJsonCount(1)->assertJsonPath('0.student.id', $secondStudent->id);
+        $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId/students?limit=101")
+            ->assertUnprocessable();
+    }
+
+    public function test_instructor_reorders_lessons_without_losing_or_changing_them(): void
+    {
+        $instructor = $this->approvedInstructor();
+        $other = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Painting', 'slug' => 'painting']);
+        $courseId = $this->actingAs($instructor)->postJson('/api/instructor/courses', [
+            'category_id' => $category->id, 'title' => 'Painting basics',
+            'description' => 'Learn painting.', 'level' => 'beginner', 'price' => 0,
+        ])->assertCreated()->json('course.id');
+        $sectionId = $this->actingAs($instructor)->postJson("/api/instructor/courses/$courseId/sections", ['title' => 'Start'])
+            ->assertCreated()->json('section.id');
+        $lessonIds = [];
+        foreach (['First', 'Second', 'Third'] as $title) {
+            $lessonIds[] = $this->actingAs($instructor)->postJson("/api/instructor/sections/$sectionId/lessons", ['title' => $title])
+                ->assertCreated()->json('lesson.id');
+        }
+        $url = "/api/instructor/sections/$sectionId/lessons/order";
+        $newOrder = [$lessonIds[2], $lessonIds[0], $lessonIds[1]];
+
+        $this->actingAs($other)->putJson($url, ['lesson_ids' => $newOrder])->assertForbidden();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => [$lessonIds[0], $lessonIds[0]]])->assertUnprocessable();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => [$lessonIds[0], $lessonIds[1]]])->assertUnprocessable();
+        $this->actingAs($instructor)->putJson($url, ['lesson_ids' => $newOrder])->assertOk();
+
+        $lessons = $this->actingAs($instructor)->getJson("/api/instructor/courses/$courseId")
+            ->assertOk()->json('sections.0.lessons');
+        $this->assertSame($newOrder, array_column($lessons, 'id'));
+        $this->assertSame([1, 2, 3], array_column($lessons, 'order'));
+        $this->assertSame(['Third', 'First', 'Second'], array_column($lessons, 'title'));
+    }
+
     public function test_instructor_builds_a_course_and_a_student_completes_it(): void
     {
         Storage::fake('local');
@@ -155,7 +268,13 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
             ->assertJsonCount(1, 'rows')->assertJsonPath('rows.0.status', 'needs_grading')
             ->assertJsonPath('rows.0.student.id', $student->id)->assertJsonPath('stats.needs_grading', 1);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&work=projects&status=needs_grading&per_page=10")
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.status', 'needs_grading')
+            ->assertJsonPath('items.data.0.student.id', $student->id);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&work=quizzes")
+            ->assertOk()->assertJsonPath('items.total', 0);
         $this->actingAs($other)->getJson("$base/gradebook")->assertOk()->assertJsonCount(0, 'rows');
+        $this->actingAs($other)->getJson("$base/gradebook?paginated=1")->assertOk()->assertJsonPath('items.total', 0);
 
         $submissionId = $this->actingAs($instructor)->getJson("$base/submissions")->assertOk()->assertJsonCount(1, 'data')->json('data.0.id');
         $this->actingAs($other)->postJson("$base/submissions/$submissionId/review", ['decision' => 'approve'])->assertForbidden();
@@ -172,6 +291,8 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson("$base/gradebook")->assertOk()
             ->assertJsonPath('rows.0.status', 'graded')->assertJsonPath('rows.0.project_score', 90)
             ->assertJsonPath('rows.0.pending_submission', null)->assertJsonPath('stats.needs_grading', 0);
+        $this->actingAs($instructor)->getJson("$base/gradebook?paginated=1&status=graded")
+            ->assertOk()->assertJsonPath('items.total', 1)->assertJsonPath('items.data.0.project_score', 90);
 
         // The approval completed the course: the student has a certificate and can review
         $this->actingAs($student)->getJson('/api/student/certificates')->assertOk()->assertJsonCount(1);

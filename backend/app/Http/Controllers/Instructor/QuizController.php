@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Instructor;
 
 use App\Http\Controllers\Controller;
 use App\Models\Course;
+use App\Models\Question;
 use App\Models\Quiz;
+use App\Models\QuizAttempt;
 use Illuminate\Http\Request;
 
 /**
@@ -18,23 +20,68 @@ class QuizController extends Controller
      */
     public function index(Request $request)
     {
-        $courseIds = $request->user()->courses()->pluck('id');
-
         // Only graded attempts have a final score.
         $graded = function ($query) {
             $query->where('status', 'graded');
         };
 
-        return Quiz::whereIn('course_id', $courseIds)
+        $query = Quiz::whereIn('course_id', $request->user()->courses()->select('id'))
             ->with('course:id,title')
             ->withCount('questions')
             ->withCount(['quizAttempts as attempts_count' => $graded])
             ->withCount(['quizAttempts as passed_count' => function ($query) {
                 $query->where('status', 'graded')->where('is_passed', true);
             }])
-            ->withAvg(['quizAttempts as average_score' => $graded], 'score')
-            ->latest()
-            ->get();
+            ->withAvg(['quizAttempts as average_score' => $graded], 'score');
+
+        if (! $request->boolean('paginated')) {
+            return $query->latest()->get();
+        }
+
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:published,draft,archived'],
+            'course_id' => ['nullable', 'integer'],
+            'sort' => ['nullable', 'in:recent,title,questions'],
+            'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+        $ownedCourses = $request->user()->courses()->select('id');
+        $ownedQuizzes = Quiz::whereIn('course_id', $ownedCourses);
+
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+        if (! empty($filters['course_id'])) {
+            $query->where('course_id', $filters['course_id']);
+        }
+        if (! empty($filters['search'])) {
+            $term = '%'.trim($filters['search']).'%';
+            $query->where(fn ($search) => $search->where('title', 'like', $term)
+                ->orWhereHas('course', fn ($course) => $course->where('title', 'like', $term)));
+        }
+
+        $attempts = QuizAttempt::whereIn('quiz_id', (clone $ownedQuizzes)->select('id'))->where('status', 'graded');
+
+        match ($filters['sort'] ?? 'recent') {
+            'title' => $query->orderBy('title')->orderBy('id'),
+            'questions' => $query->orderByDesc('questions_count')->orderByDesc('id'),
+            default => $query->latest(),
+        };
+
+        return [
+            'items' => $query->paginate($filters['per_page'] ?? 10),
+            'summary' => [
+                'total' => (clone $ownedQuizzes)->count(),
+                'published' => (clone $ownedQuizzes)->where('status', 'published')->count(),
+                'draft' => (clone $ownedQuizzes)->where('status', 'draft')->count(),
+                'archived' => (clone $ownedQuizzes)->where('status', 'archived')->count(),
+                'questions' => Question::whereIn('quiz_id', (clone $ownedQuizzes)->select('id'))->count(),
+                'attempts' => (clone $attempts)->count(),
+                'passed' => (clone $attempts)->where('is_passed', true)->count(),
+            ],
+            'courses' => Course::whereIn('id', (clone $ownedQuizzes)->select('course_id'))->orderBy('title')->get(['id', 'title']),
+        ];
     }
 
     /**

@@ -3,7 +3,9 @@
 namespace App\Http\Controllers\Instructor;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Course;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 
@@ -18,11 +20,61 @@ class CourseController extends Controller
      */
     public function index(Request $request)
     {
-        return $request->user()->courses()
+        if (! $request->boolean('paginated')) {
+            return $request->user()->courses()
+                ->with('category:id,name')
+                ->withCount('enrollments')
+                ->latest()
+                ->get();
+        }
+
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'status' => ['nullable', 'in:published,draft,archived'],
+            'category_id' => ['nullable', 'integer'],
+            'sort' => ['nullable', 'in:recent,students,title'],
+            'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+        $instructorId = $request->user()->id;
+        $query = Course::where('instructor_id', $instructorId)
             ->with('category:id,name')
-            ->withCount('enrollments')
-            ->latest()
-            ->get();
+            ->withCount('enrollments');
+
+        if (! empty($filters['status'])) {
+            $query->where('status', $filters['status']);
+        }
+        if (! empty($filters['category_id'])) {
+            $query->where('category_id', $filters['category_id']);
+        }
+        if (! empty($filters['search'])) {
+            $term = '%'.trim($filters['search']).'%';
+            $query->where(function ($search) use ($term) {
+                $search->where('title', 'like', $term)
+                    ->orWhere('description', 'like', $term)
+                    ->orWhereHas('category', fn ($category) => $category->where('name', 'like', $term));
+            });
+        }
+
+        match ($filters['sort'] ?? 'recent') {
+            'students' => $query->orderByDesc('enrollments_count')->orderByDesc('id'),
+            'title' => $query->orderBy('title')->orderBy('id'),
+            default => $query->latest(),
+        };
+
+        $ownedCourses = Course::where('instructor_id', $instructorId);
+        return [
+            'items' => $query->paginate($filters['per_page'] ?? 10),
+            'summary' => [
+                'total' => (clone $ownedCourses)->count(),
+                'published' => (clone $ownedCourses)->where('status', 'published')->count(),
+                'draft' => (clone $ownedCourses)->where('status', 'draft')->count(),
+                'archived' => (clone $ownedCourses)->where('status', 'archived')->count(),
+                'enrollments' => Enrollment::whereIn('course_id', (clone $ownedCourses)->select('id'))->count(),
+            ],
+            'categories' => Category::whereHas('courses', fn ($courses) => $courses->where('instructor_id', $instructorId))
+                ->orderBy('name')->get(['id', 'name']),
+        ];
     }
 
     /**

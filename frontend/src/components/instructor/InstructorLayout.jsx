@@ -1,5 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import AdminIcon from '../admin/AdminIcon'
 import { Avatar } from '../admin/ui'
 import { useLoad } from '../../features/admin/useLoad'
@@ -26,6 +26,7 @@ const links = [
 export default function InstructorLayout() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
   const { user, isLoading } = useSelector((state) => state.auth)
   const dashboard = useLoad('dashboard', instructorService.dashboard)
 
@@ -38,7 +39,8 @@ export default function InstructorLayout() {
   }
 
   return (
-    <div className="site admin">
+    <div className="site admin instructor">
+      <a className="in-skip-link" href={`${location.pathname}${location.search}#instructor-main`}>Skip to main content</a>
       <aside className="ad-sidebar" aria-label="Instructor sidebar">
         <Link to="/instructor/dashboard" className="ad-brand">
           <span className="ad-brand-mark">H</span>
@@ -87,7 +89,7 @@ export default function InstructorLayout() {
         </div>
       </aside>
 
-      <main className="ad-main">
+      <main className="ad-main" id="instructor-main" tabIndex={-1}>
         <Outlet context={dashboard} />
       </main>
     </div>
