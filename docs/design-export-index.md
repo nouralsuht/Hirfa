@@ -46,3 +46,7 @@ Use this index to find the desktop HTML exports by feature.
 
 - [Course Builder Quizzes Projects](../stitch/screens/course-builder/CraftoraCourseBuilderQuizzesProjectsDesktop.html)
 - [Course Builder Review Publish](../stitch/screens/course-builder/CraftoraCourseBuilderReviewPublishDesktop.html)
+
+## Course detail
+
+- [Course Detail Udemy](../stitch/screens/course-detail-udemy/CraftoraCourseDetailUdemyDesktop.html)
