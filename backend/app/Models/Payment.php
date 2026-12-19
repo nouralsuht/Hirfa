@@ -10,6 +10,7 @@ class Payment extends Model
         'student_id',
         'course_id',
         'transaction_id',
+        'checkout_session_id',
         'amount',
         'currency',
         'payment_method',

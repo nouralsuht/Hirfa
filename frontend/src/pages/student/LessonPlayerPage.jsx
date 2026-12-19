@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
+import CraftCoach from '../../components/student/CraftCoach'
 import CourseOutline from '../../components/student/CourseOutline'
 import Icon from '../../components/student/Icon'
 import PageState from '../../components/student/PageState'
@@ -253,6 +254,9 @@ export default function LessonPlayerPage() {
 
         <CourseOutline courseId={courseId} outline={outline} current={{ type: 'lesson', id: lessonId }} />
       </main>
+
+      {/* key: every lesson starts a new conversation */}
+      {lesson && <CraftCoach key={lesson.id} courseId={courseId} lesson={lesson} />}
     </div>
   )
 }

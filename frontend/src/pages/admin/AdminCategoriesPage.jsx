@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import AdminIcon from '../../components/admin/AdminIcon'
-import { Confirm, ListState, Notice, Overlay, PageHead } from '../../components/admin/ui'
+import { Confirm, ListState, Notice, Overlay, PageHead, Pager } from '../../components/admin/ui'
 import CraftIcon from '../../components/landing/CraftIcon'
 import { adminService, messageOf } from '../../features/admin/adminService'
 import { count } from '../../features/admin/format'
@@ -22,9 +22,12 @@ function Thumb({ category }) {
   )
 }
 
+const PER_PAGE = 8
+
 export default function AdminCategoriesPage() {
   const list = useLoad('categories', adminService.categories)
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
   const [editing, setEditing] = useState(null) // null, or { id?, name, description, image }
   const [removing, setRemoving] = useState(null)
   const [busy, setBusy] = useState(false)
@@ -33,6 +36,13 @@ export default function AdminCategoriesPage() {
 
   const categories = list.data || []
   const shown = categories.filter((category) => `${category.name} ${category.slug}`.toLowerCase().includes(search.trim().toLowerCase()))
+
+  // All categories come in one answer, so the pages are cut here, 8 on each.
+  const lastPage = Math.max(1, Math.ceil(shown.length / PER_PAGE))
+  const currentPage = Math.min(page, lastPage) // a delete or a search can leave fewer pages
+  const start = (currentPage - 1) * PER_PAGE
+  const visible = shown.slice(start, start + PER_PAGE)
+  const pages = { current_page: currentPage, last_page: lastPage, from: start + 1, to: start + visible.length, total: shown.length }
 
   function open(category) {
     setFormError('')
@@ -95,9 +105,8 @@ export default function AdminCategoriesPage() {
       <section className="ad-toolbar">
         <label className="ad-search">
           <AdminIcon name="search" size={18} />
-          <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search categories…" aria-label="Search categories" />
+          <input type="search" value={search} onChange={(event) => { setSearch(event.target.value); setPage(1) }} placeholder="Search categories…" aria-label="Search categories" />
         </label>
-        <p className="ad-muted">Showing {shown.length} of {categories.length} craft categories</p>
       </section>
 
       <section className="ad-card is-table">
@@ -115,7 +124,7 @@ export default function AdminCategoriesPage() {
                 <tr><th>Image</th><th>Category Name</th><th>Slug</th><th>Courses</th><th className="ad-actions-head">Actions</th></tr>
               </thead>
               <tbody>
-                {shown.map((category) => (
+                {visible.map((category) => (
                   <tr key={category.id}>
                     <td><Thumb category={category} /></td>
                     <td>
@@ -149,6 +158,7 @@ export default function AdminCategoriesPage() {
             </table>
           </div>
         )}
+        {!list.loading && !list.error && <Pager list={pages} noun="categories" onChange={setPage} />}
       </section>
 
       {editing && (

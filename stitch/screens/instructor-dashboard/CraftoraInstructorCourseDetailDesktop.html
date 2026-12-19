@@ -1,0 +1,528 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Craftora — Instructor Course Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Oswald:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script data-stitch-original-src="97cb61a91a04bee0===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'dark-chocolate-brown': '#3B281B',
+        'warm-cream': '#F8F5F0',
+        'off-white': '#FFFCF9',
+        'light-beige': '#E8DDD1',
+        'caramel-brown': '#A66032',
+        'burnt-orange': '#B96A35',
+        'soft-taupe': '#BBA38D',
+        'primary-text': '#211B17',
+        'secondary-text': '#756B63',
+        'primary': '#A66032',
+        'on-primary': '#FFFCF9',
+        'primary-hover': '#8F4D21',
+        'secondary': '#3B281B',
+        'on-secondary': '#F8F5F0',
+        'accent': '#B96A35',
+        'on-accent': '#151515',
+        'surface': '#F8F5F0',
+        'surface-card': '#FFFCF9',
+        'surface-muted': '#E8DDD1',
+        'on-surface': '#211B17',
+        'on-surface-muted': '#6B615A',
+        'outline': '#BBA38D',
+        'outline-subtle': '#E8DDD1',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-x': '64px',
+        'page-x-mobile': '20px',
+      },
+      fontFamily: {
+        'display': ['"Oswald"', 'sans-serif'],
+        'headline': ['"Oswald"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['44px', { lineHeight: '48px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['30px', { lineHeight: '34px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'headline-sm': ['22px', { lineHeight: '28px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style>
+    [hidden] { display: none !important; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .star-filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+
+  <!-- Left Instructor Sidebar (#3B281B Dark Chocolate with Cream Text) -->
+  <aside aria-label="Instructor sidebar navigation" class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-secondary text-on-secondary sticky top-0 min-h-screen p-5 border-r border-secondary">
+    <div class="space-y-6">
+      <a href="../home-skillshare/CraftoraHomeSkillshareDesktop.html" class="flex items-center gap-2.5 text-on-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm py-1">
+        <span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-headline font-bold text-lg tracking-wider shrink-0">C</span>
+        <div>
+          <span class="font-headline font-bold text-xl tracking-wide uppercase block leading-none">Craftora</span>
+          <span class="text-label-sm text-on-secondary/75 font-semibold">Instructor Studio</span>
+        </div>
+      </a>
+
+      <nav class="space-y-1" aria-label="Instructor sections">
+        <a href="CraftoraInstructorDashboardDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="CraftoraInstructorCoursesDesktop.html" aria-current="page" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md bg-primary text-on-primary transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">collections_bookmark</span>
+          <span>My Courses</span>
+        </a>
+        <a href="../course-builder/CraftoraCourseBuilderDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span>
+          <span>Course Builder</span>
+        </a>
+        <a href="CraftoraInstructorQuizzesDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">quiz</span>
+          <span>Quizzes</span>
+        </a>
+        <a href="../ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          <span>AI Quiz Generator</span>
+        </a>
+        <a href="../instructor-students/CraftoraInstructorStudentsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+          <span>Students</span>
+        </a>
+        <a href="../instructor-students/CraftoraGradingOverviewDesktop.html" class="flex items-center justify-between gap-2 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="flex items-center gap-3 min-w-0">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">grading</span>
+            <span class="truncate">Grading</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-primary text-on-primary text-label-sm font-semibold tabular-nums shrink-0">3</span>
+        </a>
+        <a href="../reviews/CraftoraReviewsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
+          <span>Reviews</span>
+        </a>
+        <a href="../insights/CraftoraInsightsDesktop.html" class="flex items-center gap-3 px-3 min-h-[44px] rounded-md text-on-secondary/80 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors text-label-lg font-semibold">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Insights</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-4 border-t border-on-secondary/15 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-on-secondary/30 shrink-0">
+        <div class="min-w-0">
+          <p class="text-label-sm font-semibold text-on-secondary truncate">Elena Rostova</p>
+          <p class="text-label-sm text-on-secondary/70 truncate">Master Ceramicist</p>
+        </div>
+      </div>
+      <a href="../auth/CraftoraAuthDesktop.html" aria-label="Sign out" class="w-9 h-9 rounded-full flex items-center justify-center text-on-secondary/75 hover:text-on-secondary hover:bg-on-secondary/10 transition-colors shrink-0">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Right Content Shell -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- Top Bar -->
+    <header class="sticky top-0 z-30 bg-surface-card/95 backdrop-blur-sm border-b border-outline-subtle">
+      <div class="px-8 h-16 flex items-center justify-between gap-6">
+        <div class="relative flex-1 max-w-[420px]">
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" placeholder="Search Craftora studio..." aria-label="Global studio search" class="w-full min-h-10 pl-10 pr-4 rounded-full bg-surface border border-outline-subtle text-body-sm text-on-surface placeholder:text-on-surface-muted focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Notifications" class="relative w-10 h-10 rounded-full border border-outline-subtle bg-surface hover:bg-surface-muted flex items-center justify-center text-on-surface transition-colors">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="w-2 h-2 rounded-full bg-primary absolute top-2 right-2.5" aria-hidden="true"></span>
+          </button>
+          <div class="flex items-center gap-2.5 pl-2 border-l border-outline-subtle">
+            <img src="../../images/instructor_elena.jpg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-outline-subtle">
+            <div class="hidden xl:block">
+              <p class="text-label-sm font-semibold text-on-surface leading-tight">Elena Rostova</p>
+              <p class="text-label-sm text-on-surface-muted leading-tight">Instructor</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-[1360px] mx-auto px-8 py-7 space-y-gutter-xl">
+
+      <!-- Breadcrumb & Course Hero Card -->
+      <section class="space-y-4">
+        <a href="CraftoraInstructorCoursesDesktop.html" class="inline-flex items-center gap-1.5 text-label-sm font-semibold text-primary-hover hover:underline">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+          <span>Back to My Courses</span>
+        </a>
+
+        <div class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5 min-w-0">
+            <img src="../../images/course_ceramic_mugs.jpg" alt="Handmade Ceramic Mugs" class="w-full sm:w-44 h-32 rounded-md object-cover border border-outline-subtle shrink-0">
+            <div class="space-y-2 min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-muted text-on-surface text-label-sm font-semibold">Pottery &amp; Clay</span>
+                <span class="text-label-sm text-on-surface-muted">Updated Dec 12, 2026</span>
+              </div>
+              <h1 class="font-headline font-bold text-headline-lg uppercase tracking-wide text-on-surface">
+                Handmade Ceramic Mugs
+              </h1>
+              <p class="text-body-md text-on-surface-muted max-w-[640px]">
+                Master pinch, coil, and wheel-thrown mug forms with pulled handles and food-safe stoneware glazes.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="../course-detail/CraftoraCourseDetailDesktop.html" class="inline-flex items-center justify-center gap-2 px-5 min-h-[44px] rounded-full border border-outline bg-surface hover:bg-surface-muted text-label-sm font-semibold text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              <span>Preview Public Page</span>
+            </a>
+            <a href="../course-builder/CraftoraCourseBuilderDesktop.html" class="inline-flex items-center justify-center gap-2 px-6 min-h-[44px] rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+              <span>Open in Course Builder</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4 Course KPI Cards -->
+      <section aria-label="Course performance metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Enrolled Students</span>
+          <p class="font-headline font-bold text-headline-lg text-on-surface mt-1 tabular-nums">648</p>
+          <p class="text-body-sm text-primary-hover font-semibold mt-1">+42 this month</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Course Revenue</span>
+          <p class="font-headline font-bold text-headline-lg text-on-surface mt-1 tabular-nums">$5,420</p>
+          <p class="text-body-sm text-on-surface-muted mt-1">$49 per enrollment</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Average Rating</span>
+          <p class="font-headline font-bold text-headline-lg text-on-surface mt-1 tabular-nums">4.9 ★</p>
+          <p class="text-body-sm text-on-surface-muted mt-1">From 112 reviews</p>
+        </article>
+        <article class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg">
+          <span class="text-label-sm font-semibold uppercase tracking-wider text-on-surface-muted">Completion Rate</span>
+          <p class="font-headline font-bold text-headline-lg text-primary-hover mt-1 tabular-nums">78%</p>
+          <p class="text-body-sm text-on-surface-muted mt-1">18 lessons • 4h 20m</p>
+        </article>
+      </section>
+
+      <!-- 2-Column Content -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left Column (8/12): Curriculum & Quizzes -->
+        <div class="lg:col-span-8 space-y-gutter-lg">
+
+          <!-- Curriculum Modules -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Curriculum &amp; Lessons</h2>
+                <p class="text-body-sm text-on-surface-muted">3 modules • 18 lessons • 4h 20m total video</p>
+              </div>
+              <a href="../course-builder/CraftoraCourseBuilderCurriculumDesktop.html" class="inline-flex items-center gap-1.5 text-label-sm font-semibold text-primary-hover hover:underline">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">edit</span>
+                <span>Edit Curriculum</span>
+              </a>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Module 1 -->
+              <div class="rounded-md bg-surface border border-outline-subtle p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Module 1: Clay Prep &amp; Wedging</h3>
+                  <span class="text-label-sm font-semibold text-on-surface-muted tabular-nums">5 lessons • 52m</span>
+                </div>
+                <ul class="space-y-1.5 text-body-sm text-on-surface-muted">
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Choosing Stoneware Clay Bodies</span>
+                    <span class="tabular-nums">10:15</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Spiral &amp; Ram&#39;s Head Wedging</span>
+                    <span class="tabular-nums">14:30</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Module 2 -->
+              <div class="rounded-md bg-surface border border-outline-subtle p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Module 2: Throwing &amp; Pulling Handles</h3>
+                  <span class="text-label-sm font-semibold text-on-surface-muted tabular-nums">7 lessons • 1h 48m</span>
+                </div>
+                <ul class="space-y-1.5 text-body-sm text-on-surface-muted">
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Pulling Even Mug Cylinders</span>
+                    <span class="tabular-nums">18:40</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Pulling &amp; Attaching Ergonomic Handles</span>
+                    <span class="tabular-nums">22:10</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Module 3 -->
+              <div class="rounded-md bg-surface border border-outline-subtle p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Module 3: Trimming, Glazing &amp; Kiln Firing</h3>
+                  <span class="text-label-sm font-semibold text-on-surface-muted tabular-nums">6 lessons • 1h 40m</span>
+                </div>
+                <ul class="space-y-1.5 text-body-sm text-on-surface-muted">
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Leather-Hard Foot Ring Trimming</span>
+                    <span class="tabular-nums">16:20</span>
+                  </li>
+                  <li class="flex items-center justify-between gap-2 py-1 border-t border-outline-subtle">
+                    <span class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-primary-hover" aria-hidden="true">play_circle</span> Dipping Food-Safe Stoneware Glazes</span>
+                    <span class="tabular-nums">19:05</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Course Quizzes -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Course Quizzes</h2>
+                <p class="text-body-sm text-on-surface-muted">2 checkpoints attached to this course</p>
+              </div>
+              <a href="../ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html" class="inline-flex items-center justify-center gap-1.5 px-4 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Add New Quiz</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="p-4 rounded-md bg-surface border border-outline-subtle flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-label-sm font-semibold text-primary-hover">AI Generated</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+                  </div>
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Trimming, Drying &amp; Kiln Safety</h3>
+                  <p class="text-body-sm text-on-surface-muted tabular-nums">5 questions • 80% pass • 88% avg score</p>
+                </div>
+                <a href="../ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html" class="w-full min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface flex items-center justify-center gap-1.5 transition-colors">
+                  <span>Open in Quiz Generator</span>
+                </a>
+              </article>
+
+              <article class="p-4 rounded-md bg-surface border border-outline-subtle flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-label-sm font-semibold text-primary-hover">AI Generated</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+                  </div>
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Handle Pulling &amp; Attachment</h3>
+                  <p class="text-body-sm text-on-surface-muted tabular-nums">5 questions • 80% pass • 86% avg score</p>
+                </div>
+                <a href="../ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html" class="w-full min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface flex items-center justify-center gap-1.5 transition-colors">
+                  <span>Open in Quiz Generator</span>
+                </a>
+              </article>
+            </div>
+          </section>
+
+          <!-- Course Projects -->
+          <section id="course-projects-section" class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-subtle">
+              <div>
+                <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Course Projects</h2>
+                <p class="text-body-sm text-on-surface-muted">2 hands-on studio assignments for student photo submission</p>
+              </div>
+              <a href="CraftoraInstructorCreateProjectDesktop.html" class="inline-flex items-center justify-center gap-1.5 px-4 min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold transition-colors">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                <span>Add Project</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <article class="p-4 rounded-md bg-surface border border-outline-subtle flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-label-sm font-semibold text-primary-hover">Module 2 Assignment</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+                  </div>
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Pulled-Handle Stoneware Mug</h3>
+                  <p class="text-body-sm text-on-surface-muted tabular-nums">412 submissions • 2 pending review</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="../instructor-students/CraftoraGradingOverviewDesktop.html" class="min-h-10 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold flex items-center justify-center transition-colors">
+                    <span>Grade (2)</span>
+                  </a>
+                  <a href="CraftoraInstructorCreateProjectDesktop.html" class="min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface flex items-center justify-center transition-colors">
+                    <span>Edit Project</span>
+                  </a>
+                </div>
+              </article>
+
+              <article class="p-4 rounded-md bg-surface border border-outline-subtle flex flex-col justify-between gap-3">
+                <div class="space-y-1.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-label-sm font-semibold text-primary-hover">Final Capstone</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary text-label-sm font-semibold">Published</span>
+                  </div>
+                  <h3 class="font-title font-semibold text-title-md text-on-surface">Glazed &amp; Kiln-Fired Mug Set</h3>
+                  <p class="text-body-sm text-on-surface-muted tabular-nums">284 submissions • AI pre-checked</p>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <a href="../student-project/CraftoraStudentProjectDesktop.html" class="min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface flex items-center justify-center transition-colors">
+                    <span>View Gallery</span>
+                  </a>
+                  <a href="CraftoraInstructorCreateProjectDesktop.html" class="min-h-10 rounded-full border border-outline bg-surface-card hover:bg-surface-muted text-label-sm font-semibold text-on-surface flex items-center justify-center transition-colors">
+                    <span>Edit Project</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- Right Column (4/12): Course Info, Students & Reviews -->
+        <aside class="lg:col-span-4 space-y-gutter-lg">
+
+          <!-- Course Settings Summary -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-outline-subtle">
+              <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Course Info</h2>
+              <a href="../course-builder/CraftoraCourseBuilderMaterialsDesktop.html" class="text-label-sm font-semibold text-primary-hover hover:underline">Edit</a>
+            </div>
+            <dl class="space-y-2.5 text-body-sm">
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">Price</dt>
+                <dd class="font-semibold text-on-surface tabular-nums">$49.00</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">Skill Level</dt>
+                <dd class="font-semibold text-on-surface">Beginner Friendly</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">Category</dt>
+                <dd class="font-semibold text-on-surface">Pottery &amp; Clay</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">Certificate</dt>
+                <dd class="font-semibold text-on-surface">Enabled</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">AI Craft Coach</dt>
+                <dd class="font-semibold text-primary-hover">Active</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Students & Submissions -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-outline-subtle">
+              <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Students</h2>
+              <a href="../instructor-students/CraftoraInstructorStudentsDesktop.html" class="text-label-sm font-semibold text-primary-hover hover:underline">View all →</a>
+            </div>
+            <div class="p-3.5 rounded-md bg-surface border border-outline-subtle flex items-center justify-between gap-2">
+              <div>
+                <p class="text-body-sm font-semibold text-on-surface">2 Pending Submissions</p>
+                <p class="text-label-sm text-on-surface-muted">Final mug glaze photos</p>
+              </div>
+              <a href="../instructor-students/CraftoraGradingOverviewDesktop.html" class="px-3.5 min-h-9 rounded-full bg-primary hover:bg-primary-hover text-on-primary text-label-sm font-semibold inline-flex items-center">Grade</a>
+            </div>
+          </section>
+
+          <!-- Recent Reviews -->
+          <section class="bg-surface-card border border-outline-subtle rounded-lg p-gutter-lg space-y-4">
+            <div class="flex items-center justify-between pb-3 border-b border-outline-subtle">
+              <h2 class="font-headline font-bold text-headline-sm uppercase text-on-surface">Recent Reviews</h2>
+              <a href="../reviews/CraftoraReviewsDesktop.html" class="text-label-sm font-semibold text-primary-hover hover:underline">View all →</a>
+            </div>
+            <div class="space-y-3">
+              <article class="p-3.5 rounded-md bg-surface border border-outline-subtle space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-body-sm font-semibold text-on-surface">Clara Vance</p>
+                  <span class="text-label-sm font-semibold text-primary-hover">5.0 ★</span>
+                </div>
+                <p class="text-body-sm text-on-surface-muted">&#34;The handle-pulling lesson finally made sense! My first stoneware mug came out great.&#34;</p>
+              </article>
+              <article class="p-3.5 rounded-md bg-surface border border-outline-subtle space-y-1.5">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="text-body-sm font-semibold text-on-surface">Nadia Okafor</p>
+                  <span class="text-label-sm font-semibold text-primary-hover">5.0 ★</span>
+                </div>
+                <p class="text-body-sm text-on-surface-muted">&#34;Clear pacing and great glaze safety tips before loading the kiln.&#34;</p>
+              </article>
+            </div>
+          </section>
+
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+
+
+</body></html>

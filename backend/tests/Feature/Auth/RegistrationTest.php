@@ -42,6 +42,7 @@ class RegistrationTest extends TestCase
         $response->assertCreated();
         $response->assertJson(['redirect_to' => '/instructor/pending']);
         $this->assertDatabaseHas('instructor_profiles', ['specialization' => '', 'approval_status' => 'pending']);
+        $this->assertDatabaseHas('users', ['email' => 'instructor@example.com', 'status' => 'pending']);
     }
 
     public function test_users_can_not_register_as_admin(): void

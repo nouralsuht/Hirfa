@@ -7,7 +7,9 @@ use App\Models\Course;
 use App\Models\Submission;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\Client\Request as SentRequest;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -158,24 +160,53 @@ class StudentFlowTest extends TestCase
         $this->actingAs($student)->get("/api/submissions/{$stage2->id}/photo")->assertOk();
     }
 
-    public function test_paid_course_needs_checkout_and_payment(): void
+    public function test_paid_course_is_bought_with_stripe_checkout(): void
     {
-        $course = $this->makeCourse(25);
+        config(['services.stripe.secret' => 'sk_test_fake', 'services.stripe.frontend_url' => 'http://localhost:5173', 'services.stripe.currency' => 'usd', 'services.stripe.jod_rate' => 1.41]);
+
+        // Stripe: the page is made, then read twice: not paid yet, then paid
+        Http::fake([
+            'api.stripe.com/v1/checkout/sessions' => Http::response(['id' => 'cs_test_1', 'url' => 'https://checkout.stripe.com/pay/cs_test_1']),
+            'api.stripe.com/v1/checkout/sessions/cs_test_1' => Http::sequence()
+                ->push(['id' => 'cs_test_1', 'payment_status' => 'unpaid'])
+                ->push(['id' => 'cs_test_1', 'payment_status' => 'paid']),
+        ]);
+
+        $course = $this->makeCourse(18.5);
         $student = User::factory()->create(['role' => 'student']);
         $other = User::factory()->create(['role' => 'student']);
 
         $this->actingAs($student)->postJson("/api/student/courses/{$course->id}/enroll")->assertUnprocessable();
+        $this->actingAs($student)->postJson('/api/student/checkout', ['course_ids' => [999]])->assertUnprocessable();
+
+        $this->actingAs($student)->postJson('/api/student/checkout', ['course_ids' => [$course->id]])
+            ->assertCreated()->assertJsonPath('url', 'https://checkout.stripe.com/pay/cs_test_1');
+
+        // The price comes from the database: 18.50 JOD is 26.09 USD, sent in cents
+        Http::assertSent(function (SentRequest $request) {
+            return $request->method() === 'POST'
+                && $request->hasHeader('Authorization', 'Bearer sk_test_fake')
+                && $request['line_items[0][price_data][unit_amount]'] == 2609
+                && $request['line_items[0][price_data][currency]'] === 'usd'
+                && str_contains($request['success_url'], '/checkout/success?session_id={CHECKOUT_SESSION_ID}');
+        });
+        $this->assertDatabaseHas('payments', ['checkout_session_id' => 'cs_test_1', 'status' => 'pending', 'amount' => 18.5]);
+
+        // Starting the checkout does not give access, and neither does coming back unpaid
+        $this->actingAs($student)->getJson("/api/student/courses/{$course->id}/learn")->assertForbidden();
+        $this->actingAs($other)->postJson('/api/student/checkout/confirm', ['session_id' => 'cs_test_1'])->assertNotFound();
+        $this->actingAs($student)->postJson('/api/student/checkout/confirm', ['session_id' => 'cs_test_1'])->assertUnprocessable();
         $this->assertDatabaseCount('enrollments', 0);
 
-        $checkout = $this->actingAs($student)->postJson("/api/student/courses/{$course->id}/checkout", ['payment_method' => 'credit_card'])
-            ->assertCreated()->assertJsonPath('payment.status', 'pending');
-        $paymentId = $checkout->json('payment.id');
-        $this->actingAs($student)->getJson("/api/student/courses/{$course->id}/learn")->assertForbidden();
-
-        $this->actingAs($other)->postJson("/api/student/payments/{$paymentId}/confirm")->assertForbidden();
-        $this->actingAs($student)->postJson("/api/student/payments/{$paymentId}/confirm")->assertOk();
-        $this->actingAs($student)->postJson("/api/student/payments/{$paymentId}/confirm")->assertUnprocessable();
+        // Paid: enrolled. Asking again gives the same answer without asking Stripe.
+        $this->actingAs($student)->postJson('/api/student/checkout/confirm', ['session_id' => 'cs_test_1'])
+            ->assertOk()->assertJsonPath('courses.0.id', $course->id);
+        $this->actingAs($student)->postJson('/api/student/checkout/confirm', ['session_id' => 'cs_test_1'])->assertOk();
+        $this->assertDatabaseHas('payments', ['checkout_session_id' => 'cs_test_1', 'status' => 'completed']);
         $this->actingAs($student)->getJson("/api/student/courses/{$course->id}/learn")->assertOk();
+
+        // An owned course cannot be bought again
+        $this->actingAs($student)->postJson('/api/student/checkout', ['course_ids' => [$course->id]])->assertUnprocessable();
     }
 
     public function test_written_answers_wait_for_the_instructor(): void
@@ -207,5 +238,53 @@ class StudentFlowTest extends TestCase
         $this->getJson("/api/courses/{$course->id}")->assertNotFound();
         $this->getJson('/api/courses')->assertJsonCount(0, 'data');
         $this->actingAs($student)->postJson("/api/student/courses/{$course->id}/enroll")->assertNotFound();
+    }
+
+    public function test_craft_coach_answers_enrolled_students_only(): void
+    {
+        config(['services.gemini.key' => 'test-key', 'services.gemini.model' => 'test-model', 'services.gemini.fallback_model' => null]);
+        // Six good answers, then the AI fails
+        $answers = Http::sequence();
+        for ($i = 0; $i < 6; $i++) {
+            $answers->push(['candidates' => [['content' => ['parts' => [['text' => 'Wedge the clay '], ['text' => 'thirty times.']]]]]]);
+        }
+        $answers->push(['error' => ['message' => 'API key not valid']], 400);
+        Http::fake(['generativelanguage.googleapis.com/*' => $answers]);
+
+        $course = $this->makeCourse();
+        $lesson = $course->lessons()->first();
+        $lesson->update(['content' => 'Wedge the clay before centering.']);
+        $student = User::factory()->create(['role' => 'student']);
+        $url = "/api/student/courses/{$course->id}/chat";
+        $question = ['lesson_id' => $lesson->id, 'messages' => [['role' => 'user', 'text' => 'How long do I wedge?']]];
+
+        // Not enrolled: no answer, and nothing is sent to the AI
+        $this->actingAs($student)->postJson($url, $question)->assertForbidden();
+        Http::assertNothingSent();
+
+        $this->actingAs($student)->postJson("/api/student/courses/{$course->id}/enroll")->assertCreated();
+        $this->actingAs($student)->postJson($url, ['messages' => []])->assertUnprocessable();
+        $this->actingAs($student)->postJson($url, ['messages' => [['role' => 'assistant', 'text' => 'Hello']]])->assertUnprocessable();
+
+        $this->actingAs($student)->postJson($url, $question)->assertOk()->assertJsonPath('reply', 'Wedge the clay thirty times.');
+
+        // The key goes in a header, and the model gets the lesson notes and the question
+        Http::assertSent(function (SentRequest $request) {
+            return str_contains($request->url(), '/models/test-model:generateContent')
+                && $request->hasHeader('x-goog-api-key', 'test-key')
+                && str_contains($request['system_instruction']['parts'][0]['text'], 'Wedge the clay before centering.')
+                && $request['contents'][0] === ['role' => 'user', 'parts' => [['text' => 'How long do I wedge?']]];
+        });
+
+        // Six questions a minute, then the student has to wait
+        for ($i = 0; $i < 5; $i++) {
+            $this->actingAs($student)->postJson($url, $question)->assertOk();
+        }
+        $this->actingAs($student)->postJson($url, $question)->assertStatus(429);
+
+        // A failure at the AI is reported without its details
+        $other = User::factory()->create(['role' => 'student']);
+        $this->actingAs($other)->postJson("/api/student/courses/{$course->id}/enroll")->assertCreated();
+        $this->actingAs($other)->postJson($url, $question)->assertStatus(502)->assertJsonMissing(['error']);
     }
 }

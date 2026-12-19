@@ -18,6 +18,9 @@ export default function AuthShell({ mode, role, children }) {
 
       <section className="auth-content">
         <div className="auth-inner">
+          {/* The admin page has no register tab and no account types to switch between. */}
+          {role !== 'admin' && (
+            <>
           <nav className="auth-tabs" aria-label="Account action">
             <Link to={loginPath} className={mode === 'login' ? 'is-current' : ''} aria-current={mode === 'login' ? 'page' : undefined}>Login</Link>
             <Link to={registerPath} className={mode === 'register' ? 'is-current' : ''} aria-current={mode === 'register' ? 'page' : undefined}>Register</Link>
@@ -26,6 +29,9 @@ export default function AuthShell({ mode, role, children }) {
             <Link to={mode === 'login' ? '/login' : '/register'} className={role === 'student' ? 'is-current' : ''} aria-current={role === 'student' ? 'page' : undefined}>Student <span>Learn crafts</span></Link>
             <Link to={mode === 'login' ? '/instructor/login' : '/instructor/register'} className={role === 'instructor' ? 'is-current' : ''} aria-current={role === 'instructor' ? 'page' : undefined}>Instructor <span>Teach crafts</span></Link>
           </nav>
+            </>
+          )}
+          {role === 'admin' && <p className="auth-admin-tag">Admin area</p>}
           {children}
         </div>
       </section>
