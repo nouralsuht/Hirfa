@@ -52,6 +52,7 @@ class CoachController extends Controller
             'messages.*.text' => ['required', 'string', 'max:2000'],
         ]);
 
+        // Keep the newest turns so the current question survives the history limit.
         $messages = array_slice($data['messages'], -self::HISTORY);
 
         if (end($messages)['role'] !== 'user') {
