@@ -49,12 +49,16 @@ class LoginRequest extends FormRequest
     {
         $this->ensureIsNotRateLimited();
 
-        // The account decides where the user lands, not the form they used:
-        // a student, instructor or admin can sign in from any login form and is
-        // then sent to their own area. "role" only says which form was used.
+        // Each role has its own login page: "role" says which page was used, and
+        // the account must have that role. A student cannot sign in from the
+        // instructor or admin page, and the same for the others. The error is
+        // the usual "wrong email or password", so it does not reveal the role.
+        // A pending instructor can sign in (to send or follow the application);
+        // only a suspended account cannot.
         $signedIn = Auth::attempt([
             ...$this->only('email', 'password'),
-            'status' => 'active',
+            'role' => $this->input('role'),
+            fn ($query) => $query->where('status', '!=', 'suspended'),
         ], $this->boolean('remember'));
 
         if (! $signedIn) {

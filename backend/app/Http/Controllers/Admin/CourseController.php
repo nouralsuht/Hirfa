@@ -37,7 +37,7 @@ class CourseController extends Controller
             $courses->where('title', 'like', '%'.$request->input('search').'%');
         }
 
-        return $courses->latest()->paginate(20);
+        return $courses->latest()->paginate(8);
     }
 
     /**

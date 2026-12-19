@@ -15,6 +15,36 @@ use Illuminate\Validation\ValidationException;
 class ProjectController extends Controller
 {
     /**
+     * GET /api/instructor/projects
+     * Every project of the instructor's courses, with how many stage photos
+     * students sent in and how many of them still wait for a review.
+     */
+    public function index(Request $request)
+    {
+        $courseIds = $request->user()->courses()->pluck('id');
+
+        return Project::whereIn('course_id', $courseIds)
+            ->with('course:id,title')
+            ->withCount('submissions')
+            ->withCount(['submissions as waiting_count' => function ($query) {
+                $query->where('status', 'submitted');
+            }])
+            ->latest()
+            ->get();
+    }
+
+    /**
+     * GET /api/instructor/projects/{project}
+     * One project with its course, for the edit page.
+     */
+    public function show(Request $request, Project $project)
+    {
+        $this->ownCourseOrFail($request, $project->course);
+
+        return $project->load('course:id,title');
+    }
+
+    /**
      * POST /api/instructor/courses/{course}/projects
      */
     public function store(Request $request, Course $course)

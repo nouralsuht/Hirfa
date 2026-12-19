@@ -38,7 +38,7 @@ class AuthorizationTest extends TestCase
 
     public function test_instructor_session_recovery_returns_approval_from_database(): void
     {
-        $instructor = User::factory()->create(['role' => 'instructor']);
+        $instructor = User::factory()->create(['role' => 'instructor', 'status' => 'pending']);
         $instructor->instructorProfile()->create(['specialization' => 'Pottery', 'approval_status' => 'rejected']);
 
         $this->actingAs($instructor)->getJson('/api/user')
@@ -66,20 +66,24 @@ class AuthorizationTest extends TestCase
         $this->actingAs($admin)->getJson('/api/test/courses')->assertForbidden();
     }
 
-    public function test_only_approved_instructors_can_manage_courses(): void
+    public function test_only_active_instructors_can_manage_courses(): void
     {
-        $instructor = User::factory()->create(['role' => 'instructor']);
+        $instructor = User::factory()->create(['role' => 'instructor', 'status' => 'pending']);
         $profile = $instructor->instructorProfile()->create(['specialization' => 'Pottery']);
 
         $this->actingAs($instructor)->getJson('/api/test/courses')->assertForbidden();
+        $this->assertSame('/instructor/pending', $instructor->redirectPath());
 
-        $profile->update(['approval_status' => 'approved']);
+        // Active: the dashboard opens, with or without an approved application
+        $instructor->update(['status' => 'active']);
 
         $this->actingAs($instructor->fresh())->getJson('/api/test/courses')->assertOk();
         $this->assertSame('/instructor/dashboard', $instructor->fresh()->redirectPath());
 
+        $instructor->update(['status' => 'pending']);
         $profile->update(['approval_status' => 'rejected']);
 
+        $this->actingAs($instructor->fresh())->getJson('/api/test/courses')->assertForbidden();
         $this->assertSame('/instructor/rejected', $instructor->fresh()->redirectPath());
     }
 }

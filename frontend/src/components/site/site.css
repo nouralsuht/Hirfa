@@ -70,9 +70,9 @@
 /* type */
 .site .headline {
   font-family: var(--headline);
-  font-size: 44px;
+  font-size: 32px;
   font-weight: 700;
-  line-height: 48px;
+  line-height: 40px;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -529,8 +529,8 @@
   }
 
   .site .headline {
-    font-size: 28px;
-    line-height: 32px;
+    font-size: 24px;
+    line-height: 30px;
   }
 
   .site-nav-left {
@@ -563,4 +563,31 @@
   .site .site-nav .pill-button {
     padding: 10px 16px;
   }
+}
+
+/* the signed-in visitor's link back to their own pages */
+.site .site-nav-account {
+  gap: 8px;
+  white-space: nowrap;
+}
+
+/* the cart in the top bar, with the number of courses in it */
+.site-nav-cart {
+  position: relative;
+}
+
+.site-nav-cart span {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--card);
+  font-size: 12px;
+  font-weight: 700;
 }

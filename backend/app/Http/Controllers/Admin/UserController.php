@@ -13,14 +13,14 @@ class UserController extends Controller
 {
     /**
      * GET /api/admin/users
-     * Optional filters: ?search=sara  ?role=student  ?status=suspended
+     * Optional filters: ?search=sara  ?role=student  ?status=pending
      */
     public function index(Request $request)
     {
         $request->validate([
             'search' => ['nullable', 'string', 'max:100'],
             'role' => ['nullable', 'in:admin,instructor,student'],
-            'status' => ['nullable', 'in:active,suspended'],
+            'status' => ['nullable', 'in:active,pending,suspended'],
         ]);
 
         $users = User::query()->select('id', 'name', 'email', 'role', 'status', 'created_at');
@@ -42,7 +42,7 @@ class UserController extends Controller
             $users->where('status', $request->input('status'));
         }
 
-        return $users->latest()->paginate(20);
+        return $users->latest()->paginate(8);
     }
 
     /**
@@ -79,6 +79,8 @@ class UserController extends Controller
 
     /**
      * POST /api/admin/users/{user}/reactivate
+     * Makes the account active: a suspended user can sign in again, and a
+     * pending instructor gets the dashboard without the application review.
      */
     public function reactivate(User $user)
     {

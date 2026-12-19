@@ -62,21 +62,28 @@ class AuthenticationTest extends TestCase
         $response->assertNoContent();
     }
 
-    public function test_any_login_form_signs_the_user_in_to_their_own_area(): void
+    public function test_each_role_signs_in_only_from_its_own_login_page(): void
     {
-        $student = User::factory()->create(['role' => 'student']);
+        $users = [
+            'student' => User::factory()->create(['role' => 'student']),
+            'instructor' => User::factory()->create(['role' => 'instructor']),
+            'admin' => User::factory()->create(['role' => 'admin']),
+        ];
+        $users['instructor']->instructorProfile()->create(['approval_status' => 'approved', 'specialization' => 'Pottery']);
 
-        $this->postJson('/login', ['email' => $student->email, 'password' => 'password', 'role' => 'instructor'])
-            ->assertOk()->assertJsonPath('user.role', 'student')
-            ->assertJsonPath('redirect_to', '/student/dashboard');
-        $this->post('/logout')->assertNoContent();
+        foreach ($users as $ownRole => $user) {
+            foreach (array_keys($users) as $formRole) {
+                $response = $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => $formRole]);
 
-        $instructor = User::factory()->create(['role' => 'instructor']);
-        $instructor->instructorProfile()->create(['approval_status' => 'approved', 'specialization' => 'Pottery']);
-
-        $this->postJson('/login', ['email' => $instructor->email, 'password' => 'password', 'role' => 'student'])
-            ->assertOk()->assertJsonPath('user.role', 'instructor')
-            ->assertJsonPath('redirect_to', '/instructor/dashboard');
+                if ($formRole === $ownRole) {
+                    $response->assertOk()->assertJsonPath('user.role', $ownRole);
+                    $this->post('/logout')->assertNoContent();
+                } else {
+                    $response->assertUnprocessable()->assertJsonValidationErrors('email');
+                    $this->assertGuest();
+                }
+            }
+        }
     }
 
     public function test_role_is_required_and_valid(): void
@@ -90,10 +97,11 @@ class AuthenticationTest extends TestCase
         }
     }
 
-    public function test_instructor_redirects_follow_database_approval_status(): void
+    public function test_instructor_redirects_follow_the_account_status(): void
     {
         foreach (['pending', 'approved', 'rejected'] as $status) {
-            $user = User::factory()->create(['role' => 'instructor']);
+            // An approved instructor is active; the others wait as pending accounts.
+            $user = User::factory()->create(['role' => 'instructor', 'status' => $status === 'approved' ? 'active' : 'pending']);
             $user->instructorProfile()->create(['approval_status' => $status, 'specialization' => 'Pottery']);
 
             $path = $status === 'approved' ? '/instructor/dashboard' : '/instructor/'.$status;
@@ -102,6 +110,12 @@ class AuthenticationTest extends TestCase
                 ->assertJsonPath('redirect_to', $path);
             $this->post('/logout')->assertNoContent();
         }
+
+        // An active instructor has the dashboard, also without an approved application
+        $active = User::factory()->create(['role' => 'instructor', 'status' => 'active']);
+        $active->instructorProfile()->create(['approval_status' => 'pending', 'specialization' => 'Pottery']);
+        $this->postJson('/login', ['email' => $active->email, 'password' => 'password', 'role' => 'instructor'])
+            ->assertOk()->assertJsonPath('user.status', 'active')->assertJsonPath('redirect_to', '/instructor/dashboard');
     }
 
     public function test_admin_login(): void
@@ -111,17 +125,5 @@ class AuthenticationTest extends TestCase
         $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => 'admin'])
             ->assertOk()->assertJsonPath('redirect_to', '/admin/dashboard')
             ->assertJsonMissingPath('user.password');
-    }
-
-    public function test_admin_can_sign_in_from_the_student_and_instructor_forms(): void
-    {
-        $user = User::factory()->create(['role' => 'admin']);
-
-        foreach (['student', 'instructor'] as $role) {
-            $this->postJson('/login', ['email' => $user->email, 'password' => 'password', 'role' => $role])
-                ->assertOk()->assertJsonPath('user.role', 'admin')
-                ->assertJsonPath('redirect_to', '/admin/dashboard');
-            $this->post('/logout')->assertNoContent();
-        }
     }
 }

@@ -13,6 +13,42 @@ use Illuminate\Http\Request;
 class QuizController extends Controller
 {
     /**
+     * GET /api/instructor/quizzes
+     * Every quiz of the instructor's courses, with how students did in it.
+     */
+    public function index(Request $request)
+    {
+        $courseIds = $request->user()->courses()->pluck('id');
+
+        // Only graded attempts have a final score.
+        $graded = function ($query) {
+            $query->where('status', 'graded');
+        };
+
+        return Quiz::whereIn('course_id', $courseIds)
+            ->with('course:id,title')
+            ->withCount('questions')
+            ->withCount(['quizAttempts as attempts_count' => $graded])
+            ->withCount(['quizAttempts as passed_count' => function ($query) {
+                $query->where('status', 'graded')->where('is_passed', true);
+            }])
+            ->withAvg(['quizAttempts as average_score' => $graded], 'score')
+            ->latest()
+            ->get();
+    }
+
+    /**
+     * GET /api/instructor/quizzes/{quiz}
+     * One quiz with its course and its questions.
+     */
+    public function show(Request $request, Quiz $quiz)
+    {
+        $this->ownCourseOrFail($request, $quiz->course);
+
+        return $quiz->load(['course:id,title', 'questions.questionOptions']);
+    }
+
+    /**
      * POST /api/instructor/courses/{course}/quizzes
      */
     public function store(Request $request, Course $course)

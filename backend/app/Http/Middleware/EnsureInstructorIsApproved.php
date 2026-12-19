@@ -9,14 +9,14 @@ use Symfony\Component\HttpFoundation\Response;
 class EnsureInstructorIsApproved
 {
     /**
-     * Allow the request only if the instructor was approved by an admin.
+     * Allow the request only if the instructor's account is active.
      * Use it on routes that create, edit or publish courses.
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $profile = $request->user()->instructorProfile;
-
-        if (! $profile || $profile->approval_status !== 'approved') {
+        // The account status decides: an active instructor has the dashboard.
+        // A new instructor is 'pending' until an admin approves or activates them.
+        if ($request->user()->status !== 'active') {
             return response()->json(['message' => 'Your instructor account is not approved yet.'], 403);
         }
 

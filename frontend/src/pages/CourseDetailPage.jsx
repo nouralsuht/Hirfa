@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useSelector } from 'react-redux'
+import { useDispatch, useSelector } from 'react-redux'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import CraftIcon from '../components/landing/CraftIcon'
 import { priceLabel } from '../components/landing/price'
@@ -7,6 +7,7 @@ import SiteFooter from '../components/site/SiteFooter'
 import SiteHeader from '../components/site/SiteHeader'
 import Icon from '../components/student/Icon'
 import { selectUser } from '../features/auth/authSelectors'
+import { addToCart, selectInCart } from '../features/cart/cartSlice'
 import { catalogService } from '../features/catalog/catalogService'
 import { clock, duration, levelNames, number, shortDate, youtubeId } from '../features/learning/format'
 import { fileUrl, learningService, messageOf } from '../features/learning/learningService'
@@ -67,7 +68,9 @@ function useCourse(courseId) {
 export default function CourseDetailPage() {
   const { courseId } = useParams()
   const navigate = useNavigate()
+  const dispatch = useDispatch()
   const user = useSelector(selectUser)
+  const inCart = useSelector(selectInCart(courseId))
   const { data, related, loading, error, reload } = useCourse(courseId)
   const [allOpen, setAllOpen] = useState(false)
   const [playing, setPlaying] = useState(false)
@@ -89,6 +92,12 @@ export default function CourseDetailPage() {
       setEnrollError(messageOf(requestError))
       setEnrolling(false)
     }
+  }
+
+  // Puts the course in the cart and opens the cart, where the purchase is finished.
+  function buyNow() {
+    dispatch(addToCart(data.course))
+    navigate('/cart')
   }
 
   if (!data) {
@@ -402,19 +411,27 @@ export default function CourseDetailPage() {
 
               {isEnrolled ? (
                 <Link to={`/student/courses/${course.id}/learn`} className="pill-button is-large">Continue learning</Link>
-              ) : !user ? (
-                <>
-                  <Link to="/register" className="pill-button is-large">{isFree ? 'Sign up to enroll for free' : 'Sign up to enroll'}</Link>
-                  <p className="cd-note">Already have an account? <Link to="/login">Sign in</Link></p>
-                </>
-              ) : user.role !== 'student' ? (
+              ) : user && user.role !== 'student' ? (
                 <p className="cd-note">Only student accounts can enroll in courses.</p>
-              ) : isFree ? (
-                <button type="button" className="pill-button is-large" onClick={enroll} disabled={enrolling}>
-                  {enrolling ? 'Enrolling…' : 'Enroll for free'}
-                </button>
               ) : (
-                <p className="cd-note">Online checkout is not available yet, so paid courses cannot be bought from the site.</p>
+                <>
+                  {/* A signed-in student takes a free course right away; everything else goes through the cart. */}
+                  {user && isFree ? (
+                    <button type="button" className="pill-button is-large" onClick={enroll} disabled={enrolling}>
+                      {enrolling ? 'Enrolling…' : 'Enroll for free'}
+                    </button>
+                  ) : (
+                    <button type="button" className="pill-button is-large" onClick={buyNow}>
+                      {isFree ? 'Get this course' : 'Buy now'}
+                    </button>
+                  )}
+                  {inCart ? (
+                    <Link to="/cart" className="pill-button is-outline is-large">In your cart · View cart</Link>
+                  ) : (
+                    <button type="button" className="pill-button is-outline is-large" onClick={() => dispatch(addToCart(course))}>Add to cart</button>
+                  )}
+                  {!user && <p className="cd-note">Already have an account? <Link to="/login">Sign in</Link></p>}
+                </>
               )}
 
               {enrollError && <p className="cd-error" role="alert">{enrollError}</p>}

@@ -62,13 +62,13 @@ class User extends Authenticatable
         }
 
         if ($this->role === 'instructor') {
-            $approvalStatus = $this->instructorProfile()->value('approval_status');
+            $access = $this->instructorAccess();
 
-            if ($approvalStatus === 'approved') {
+            if ($access === 'approved') {
                 return '/instructor/dashboard';
             }
 
-            if ($approvalStatus === 'rejected') {
+            if ($access === 'rejected') {
                 return '/instructor/rejected';
             }
 
@@ -78,12 +78,30 @@ class User extends Authenticatable
         return '/student/dashboard';
     }
 
+    /**
+     * Where an instructor stands: 'approved', 'rejected' or 'pending'.
+     *
+     * The account status decides: an ACTIVE instructor has the dashboard, also
+     * when no application was approved (an admin can activate an account
+     * directly). An instructor who is not active waits, and sees the rejection
+     * when the last application was rejected.
+     */
+    public function instructorAccess(): string
+    {
+        if ($this->status === 'active') {
+            return 'approved';
+        }
+
+        return $this->instructorProfile()->value('approval_status') === 'rejected' ? 'rejected' : 'pending';
+    }
+
     public function authPayload(): array
     {
         $payload = $this->only(['id', 'name', 'email', 'role', 'status']);
 
         if ($this->role === 'instructor') {
-            $payload['approval_status'] = $this->instructorProfile()->value('approval_status');
+            // 'approved' for every active instructor: see instructorAccess().
+            $payload['approval_status'] = $this->instructorAccess();
         }
 
         return $payload;

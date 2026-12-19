@@ -20,11 +20,20 @@ export const learningService = {
   // enrolling (free courses)
   enroll: (courseId) => send('post', `/api/student/courses/${courseId}/enroll`),
 
+  // buying paid courses with Stripe: startCheckout answers { url }, the Stripe page to go to.
+  // Back on the site, confirmCheckout asks if it was paid and answers { courses } (now enrolled).
+  startCheckout: (courseIds) => send('post', '/api/student/checkout', { course_ids: courseIds }),
+  confirmCheckout: (sessionId) => send('post', '/api/student/checkout/confirm', { session_id: sessionId }),
+
   // course player
   outline: (courseId) => get(`/api/student/courses/${courseId}/learn`),
   lesson: (lessonId) => get(`/api/student/lessons/${lessonId}`),
   saveProgress: (lessonId, seconds) => send('put', `/api/student/lessons/${lessonId}/progress`, { last_position: seconds }),
   completeLesson: (lessonId) => send('post', `/api/student/lessons/${lessonId}/complete`),
+
+  // AI helper of a course. messages: [{ role: 'user' | 'assistant', text }], the whole conversation.
+  // Answers { reply }. The backend route does not exist yet.
+  askCoach: (courseId, lessonId, messages) => send('post', `/api/student/courses/${courseId}/chat`, { lesson_id: lessonId, messages }),
 
   // quizzes
   quizzes: (courseId) => get(`/api/student/courses/${courseId}/quizzes`),

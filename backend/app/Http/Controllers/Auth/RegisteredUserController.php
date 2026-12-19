@@ -37,7 +37,8 @@ class RegisteredUserController extends Controller
                 'email' => $request->email,
                 'password' => Hash::make($request->string('password')),
                 'role' => $request->role,
-                'status' => 'active',
+                // A student can start right away; an instructor waits for an admin.
+                'status' => $request->role === 'instructor' ? 'pending' : 'active',
                 'terms_accepted_at' => now(),
             ]);
 
