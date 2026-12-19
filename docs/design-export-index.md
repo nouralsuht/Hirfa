@@ -56,3 +56,8 @@ Use this index to find the desktop HTML exports by feature.
 - [Instructor Course Detail](../stitch/screens/instructor-dashboard/CraftoraInstructorCourseDetailDesktop.html)
 - [Instructor Courses](../stitch/screens/instructor-dashboard/CraftoraInstructorCoursesDesktop.html)
 - [Instructor Dashboard](../stitch/screens/instructor-dashboard/CraftoraInstructorDashboardDesktop.html)
+
+## Instructor projects
+
+- [Instructor Create Project](../stitch/screens/instructor-dashboard/CraftoraInstructorCreateProjectDesktop.html)
+- [Instructor Projects](../stitch/screens/instructor-dashboard/CraftoraInstructorProjectsDesktop.html)
