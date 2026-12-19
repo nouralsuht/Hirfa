@@ -20,3 +20,7 @@ Use this index to find the desktop HTML exports by feature.
 
 - [Admin Instructors](../stitch/screens/admin-dashboard/CraftoraAdminInstructorsDesktop.html)
 - [Admin Users](../stitch/screens/admin-dashboard/CraftoraAdminUsersDesktop.html)
+
+## AI quiz generator
+
+- [AIQuiz Generator](../stitch/screens/ai-quiz-generator/CraftoraAIQuizGeneratorDesktop.html)
