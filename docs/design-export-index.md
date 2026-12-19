@@ -70,3 +70,7 @@ Use this index to find the desktop HTML exports by feature.
 
 - [Grading Overview](../stitch/screens/instructor-students/CraftoraGradingOverviewDesktop.html)
 - [Submission Grading](../stitch/screens/instructor-students/CraftoraSubmissionGradingDesktop.html)
+
+## Lesson player
+
+- [Lesson Player](../stitch/screens/lesson-player/CraftoraLessonPlayerDesktop.html)
