@@ -68,4 +68,28 @@ class ImportScrapedPlaylistTest extends TestCase
         $this->assertDatabaseCount('lessons', 14);
         $this->assertSame($lessonId, Lesson::query()->orderBy('order')->firstOrFail()->id);
     }
+
+    public function test_channel_import_creates_one_demo_instructor_and_updates_price_without_duplicates(): void
+    {
+        $arguments = [
+            'file' => 'database/imports/youtube_PLCnU7Cv_Qpv9n3ykfqUiKTRzbqExS_P7A.json',
+            '--channel-instructor' => true,
+            '--price' => '20',
+            '--publish' => true,
+        ];
+
+        $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
+        $course = Course::query()->firstOrFail();
+        $this->assertSame('published', $course->status);
+        $this->assertEquals(20, $course->price);
+        $this->assertSame('Crochetbear', $course->instructor->name);
+        $this->assertSame('pending', $course->instructor->instructorProfile->approval_status);
+        $this->assertDatabaseCount('lessons', 18);
+
+        $this->assertSame(0, Artisan::call('hirfa:import-playlist', $arguments));
+        $this->assertDatabaseCount('users', 1);
+        $this->assertDatabaseCount('instructor_profiles', 1);
+        $this->assertDatabaseCount('courses', 1);
+        $this->assertDatabaseCount('lessons', 18);
+    }
 }

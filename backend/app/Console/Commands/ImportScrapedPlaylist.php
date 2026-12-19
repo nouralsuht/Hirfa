@@ -4,15 +4,22 @@ namespace App\Console\Commands;
 
 use App\Models\Category;
 use App\Models\Course;
+use App\Models\InstructorProfile;
 use App\Models\Lesson;
 use App\Models\User;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use JsonException;
 
 class ImportScrapedPlaylist extends Command
 {
-    protected $signature = 'hirfa:import-playlist {file} {--instructor= : Email of the instructor who owns the draft course}';
+    protected $signature = 'hirfa:import-playlist {file}
+        {--instructor= : Existing instructor email}
+        {--channel-instructor : Create or reuse a local demo instructor for the source channel}
+        {--price= : Course price in app currency}
+        {--publish : Publish the course}
+        {--reassign-instructor : Allow an existing course to move to the selected instructor}';
 
     protected $description = 'Import a scraped playlist as one draft course with ordered lessons';
 
@@ -28,10 +35,14 @@ class ImportScrapedPlaylist extends Command
             return self::FAILURE;
         }
 
-        $instructor = User::query()->where('email', $this->option('instructor'))
-            ->where('role', 'instructor')->first();
-        if (! $instructor) {
-            $this->error('Choose an existing instructor with --instructor=email.');
+        if ((bool) $this->option('channel-instructor') === (bool) $this->option('instructor')) {
+            $this->error('Choose either --channel-instructor or --instructor=email.');
+
+            return self::FAILURE;
+        }
+        $price = $this->option('price');
+        if ($price !== null && (! is_numeric($price) || (float) $price < 0 || (float) $price > 999999.99)) {
+            $this->error('Price must be between 0 and 999999.99.');
 
             return self::FAILURE;
         }
@@ -59,6 +70,13 @@ class ImportScrapedPlaylist extends Command
             || ! is_string($categoryName) || trim($categoryName) === '' || strlen($categoryName) > 255
             || (isset($playlist['description']) && ! is_string($playlist['description']))) {
             $this->error('The playlist category or description is invalid.');
+
+            return self::FAILURE;
+        }
+        if ($this->option('channel-instructor') && (! is_string($playlist['channel_id'] ?? null)
+            || ! preg_match('/^UC[A-Za-z0-9_-]+$/', $playlist['channel_id'])
+            || ! is_string($playlist['channel'] ?? null) || trim($playlist['channel']) === '')) {
+            $this->error('A source channel ID and name are required for a demo instructor.');
 
             return self::FAILURE;
         }
@@ -110,7 +128,31 @@ class ImportScrapedPlaylist extends Command
         }
 
         $created = 0;
-        DB::transaction(function () use ($playlist, $instructor, $lessons, $firstVideoId, $categorySlug, $categoryName, &$created): void {
+        DB::transaction(function () use ($playlist, $lessons, $firstVideoId, $categorySlug, $categoryName, $price, &$created): void {
+            if ($this->option('channel-instructor')) {
+                $email = 'youtube-'.strtolower($playlist['channel_id']).'@example.test';
+                $instructor = User::firstOrCreate(['email' => $email], [
+                    'name' => $playlist['channel'],
+                    'password' => Str::random(64),
+                    'role' => 'instructor',
+                    'status' => 'active',
+                ]);
+                if ($instructor->role !== 'instructor') {
+                    throw new \RuntimeException('The source channel email belongs to a non-instructor account.');
+                }
+                InstructorProfile::firstOrCreate(['user_id' => $instructor->id], [
+                    'bio' => 'Demo profile for a public YouTube channel. This account is not claimed by the channel owner.',
+                    'specialization' => $categoryName,
+                    'portfolio_url' => $playlist['channel_url'] ?? null,
+                    'approval_status' => 'pending',
+                ]);
+            } else {
+                $instructor = User::query()->where('email', $this->option('instructor'))
+                    ->where('role', 'instructor')->first();
+                if (! $instructor) {
+                    throw new \RuntimeException('Choose an existing instructor with --instructor=email.');
+                }
+            }
             $category = Category::firstOrCreate(['slug' => $categorySlug], ['name' => $categoryName]);
             $course = Course::firstOrCreate(
                 ['slug' => 'youtube-playlist-'.strtolower($playlist['playlist_id'])],
@@ -123,13 +165,24 @@ class ImportScrapedPlaylist extends Command
                         : 'Imported from the '.($playlist['channel'] ?? 'YouTube').' playlist.',
                     'thumbnail' => $lessons[$firstVideoId]['thumbnail'],
                     'preview_video' => 'https://www.youtube.com/watch?v='.$firstVideoId,
-                    'price' => 0,
+                    'price' => $price ?? 0,
                     'level' => 'beginner',
                     'status' => 'draft',
                 ],
             );
             if ($course->instructor_id !== $instructor->id) {
-                throw new \RuntimeException('This playlist already belongs to a different instructor.');
+                if (! $this->option('reassign-instructor')) {
+                    throw new \RuntimeException('This playlist already belongs to a different instructor.');
+                }
+                $course->instructor_id = $instructor->id;
+            }
+            $course->category_id = $category->id;
+            if ($price !== null) {
+                $course->price = $price;
+            }
+            if ($this->option('publish')) {
+                $course->status = 'published';
+                $course->published_at ??= now();
             }
             if (! empty($playlist['description'])) {
                 $course->description = $playlist['description'];
