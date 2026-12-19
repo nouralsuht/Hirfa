@@ -88,3 +88,7 @@ Use this index to find the desktop HTML exports by feature.
 ## Student dashboard
 
 - [Student Dashboard](../stitch/screens/student-dashboard/CraftoraStudentDashboardDesktop.html)
+
+## Student project
+
+- [Student Project](../stitch/screens/student-project/CraftoraStudentProjectDesktop.html)
