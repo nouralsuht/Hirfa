@@ -59,6 +59,7 @@ const authSlice = createSlice({
         state.initializationError = null
       })
       .addCase(fetchCurrentUser.fulfilled, (state, action) => {
+        // A slow session response must not overwrite a newer sign-in attempt.
         if (state.requestId !== action.meta.requestId) return
         state.user = action.payload.user
         state.redirectTo = destinationFor(action.payload.user)
