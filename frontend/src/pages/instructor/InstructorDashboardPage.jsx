@@ -166,7 +166,7 @@ export default function InstructorDashboardPage() {
           <div className="ad-card-head">
             <div>
               <h2>Students by Course</h2>
-              <p>Enrollments in each of your courses</p>
+              <p>Enrollments in your 10 newest courses</p>
             </div>
           </div>
           {courses.length === 0 ? (
@@ -212,7 +212,7 @@ export default function InstructorDashboardPage() {
         <div className="ad-card-head">
           <div>
             <h2>Your Courses</h2>
-            <p>Students, rating and catalog status of each course</p>
+            <p>Students, rating and status of your 10 newest courses</p>
           </div>
         </div>
         {courses.length === 0 ? (
