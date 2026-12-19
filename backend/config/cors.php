@@ -27,7 +27,9 @@ return [
 
     'exposed_headers' => [],
 
-    'max_age' => 0,
+    // The browser may remember for two hours that this site is allowed to call
+    // the API, instead of asking again (an extra request) before every call.
+    'max_age' => 7200,
 
     'supports_credentials' => true,
 

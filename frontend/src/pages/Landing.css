@@ -69,11 +69,10 @@
 
 .site .hero h1 {
   font-family: var(--headline);
-  font-size: clamp(28px, 3.6vw, 48px);
+  font-size: clamp(24px, 3.06vw, 41px);
   font-weight: 700;
   line-height: 1.07;
   letter-spacing: -0.5px;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -182,6 +181,101 @@
   text-underline-offset: 3px;
 }
 
+/* On a computer screen the hero fills exactly one screen under the top bar
+   (80px + its border), so the headline, the sign-up card and the whole
+   collage are visible without scrolling. The collage stretches to that height. */
+@media (min-width: 1024px) {
+  .hero {
+    box-sizing: border-box;
+    height: calc(100svh - 81px);
+    min-height: 500px;
+    max-height: 860px;
+    padding-top: clamp(16px, 4vh, 48px);
+    padding-bottom: clamp(16px, 4vh, 48px);
+  }
+
+  .site .hero h1 {
+    font-size: clamp(24px, min(3.06vw, 5.44vh), 41px);
+  }
+
+  .hero .mosaic {
+    align-self: stretch;
+    min-height: 0;
+  }
+
+  .hero .mosaic-tile {
+    height: auto;
+    min-height: 0;
+  }
+
+  /* left column: the video takes more room than the two photos under it */
+  .hero .mosaic-tile.is-wide {
+    flex: 3;
+  }
+
+  .hero .mosaic-pair {
+    flex: 2;
+    min-height: 0;
+  }
+
+  /* right column */
+  .hero .mosaic-tile.is-short {
+    flex: 2;
+  }
+
+  .hero .mosaic-tile.is-feature {
+    flex: 3;
+  }
+}
+
+/* A short screen (a laptop, or a zoomed browser): tighten the text and the
+   sign-up card so they still fit in one screen. */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .hero-text {
+    gap: 16px;
+  }
+
+  .hero-copy {
+    gap: 8px;
+  }
+
+  .hero-lead {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .signup-card {
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .signup-card form {
+    gap: 8px;
+  }
+
+  .site .signup-option,
+  .signup-card input {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .signup-or {
+    margin: 0;
+  }
+
+  .site .signup-card .pill-button {
+    min-height: 40px;
+    padding-top: 9px;
+    padding-bottom: 9px;
+  }
+
+  .signup-terms {
+    padding-top: 0;
+    font-size: 12px;
+    line-height: 16px;
+  }
+}
+
 /* photo collage */
 .mosaic {
   display: grid;
@@ -226,12 +320,19 @@
   min-height: 200px;
 }
 
-.mosaic-tile img {
+.mosaic-tile img,
+.mosaic-tile video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-tile video {
+    display: none;
+  }
 }
 
 .mosaic-tile figcaption {
@@ -292,13 +393,59 @@
   border-bottom: 1px solid var(--beige);
 }
 
+/* One line of categories that moves by itself, from right to left, in a loop.
+   It stops while the mouse is on it or a category has the keyboard focus. */
+.category-strip {
+  overflow: hidden;
+  /* the categories fade out at both ends */
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}
+
+.category-track {
+  display: flex;
+  width: max-content;
+  animation: category-move var(--strip-time, 40s) linear infinite;
+}
+
+.category-strip:hover .category-track,
+.category-track:focus-within {
+  animation-play-state: paused;
+}
+
+/* the track holds the list twice, so half of its width is one full round */
+@keyframes category-move {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 .category-strip ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  display: flex;
+  flex: none;
   gap: 10px;
   margin: 0;
-  padding: 0;
+  padding: 2px 10px 2px 0;
   list-style: none;
+}
+
+.category-strip li {
+  flex: none;
+}
+
+/* Visitors who asked for less motion get a still line they can swipe. */
+@media (prefers-reduced-motion: reduce) {
+  .category-strip {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .category-track {
+    animation: none;
+  }
+
+  .category-track ul[aria-hidden] {
+    display: none;
+  }
 }
 
 .category-strip button {
@@ -307,7 +454,7 @@
   gap: 10px;
   width: 100%;
   height: 100%;
-  padding: 10px;
+  padding: 10px 20px 10px 10px;
   border: 1px solid var(--beige);
   border-radius: 32px;
   background: var(--card);
@@ -316,6 +463,7 @@
   font-weight: 600;
   line-height: 20px;
   text-align: left;
+  white-space: nowrap;
   transition: border-color 0.15s ease-out, color 0.15s ease-out;
 }
 
@@ -382,8 +530,8 @@
   width: 28px;
   height: 28px;
   border-radius: 50%;
-  background: var(--beige);
-  color: var(--primary-hover);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .stat-grid {
@@ -409,7 +557,7 @@
   font-size: 44px;
   font-weight: 700;
   line-height: 48px;
-  color: var(--primary-hover);
+  color: var(--accent);
   font-variant-numeric: tabular-nums;
 }
 
@@ -601,6 +749,7 @@
 
 .dark-panel {
   padding: 56px;
+  background: var(--accent);
 }
 
 .dark-panel .section-head {
@@ -645,11 +794,10 @@
 
 .site .journey-grid h3 {
   font-family: var(--headline);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 28px;
   letter-spacing: 0.25px;
-  text-transform: uppercase;
 }
 
 .journey-grid p {
@@ -705,11 +853,10 @@
 
 .craft-card strong {
   font-family: var(--headline);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 600;
   line-height: 34px;
   letter-spacing: 0.25px;
-  text-transform: uppercase;
   color: var(--cream);
 }
 
@@ -891,10 +1038,6 @@
     padding: 24px 20px;
   }
 
-  .category-strip ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .class-grid,
   .reason-grid {
     grid-template-columns: 1fr;
@@ -935,4 +1078,14 @@
     font-size: 16px;
     line-height: 24px;
   }
+}
+
+/* The landing page has no visible scroll bar. It still scrolls with the
+   mouse wheel, the keyboard and touch. */
+html:has(.site.landing) {
+  scrollbar-width: none;
+}
+
+html:has(.site.landing)::-webkit-scrollbar {
+  display: none;
 }

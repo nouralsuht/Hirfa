@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux'
+import BrandMark from './BrandMark'
 import { Link, useNavigate } from 'react-router-dom'
 import { logout } from '../../features/auth/authSlice'
 import { destinationFor, loginFor } from '../../features/auth/authSelectors'
@@ -19,8 +20,8 @@ export default function AppHeader() {
     <header className="site-header">
       <div className="site-header-inner">
         <Link className="brand-mark" to={destinationFor(user)}>
-          <span className="brand-initial">H</span>
-          <span>HIRFA</span>
+          <BrandMark size={40} />
+          <span className="brand-word">Hirfa</span>
         </Link>
         <div className="site-header-actions">
           <span className="header-user">{user.name}</span>

@@ -2,8 +2,9 @@
    Colours and the pill buttons come from components/site/site.css. */
 
 .site.admin {
-  --good: #2f6b3f;
-  --good-soft: #e3efe2;
+  /* "good" (active, published, approved) uses the olive accent of the site */
+  --good: var(--accent);
+  --good-soft: var(--accent-soft);
   --warn: #8a5a00;
   --warn-soft: #f6e9c8;
   --bad: #9b2c1f;
@@ -95,6 +96,15 @@
   align-items: center;
   gap: 10px;
   padding: 4px 0;
+  /* the sidebar is dark, so the palette is light */
+  --mark-ball: #f8f5f0;
+  --mark-strand: #3b281b;
+  --mark-thread: #d9a074;
+  --mark-dab: #455230;
+}
+
+.ad-brand .brand-symbol {
+  flex: none;
 }
 
 .ad-brand-mark {
@@ -111,11 +121,11 @@
 
 .ad-brand strong {
   display: block;
-  font-family: var(--headline);
-  font-size: 20px;
-  letter-spacing: 0.8px;
-  line-height: 20px;
-  text-transform: uppercase;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 600;
+  line-height: 24px;
 }
 
 .ad-brand small {
@@ -261,7 +271,7 @@
 }
 
 .ad-eyebrow {
-  color: var(--primary-hover);
+  color: var(--accent);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1.2px;
@@ -271,7 +281,7 @@
 
 .admin .ad-head h1 {
   margin-top: 4px;
-  font-size: 28px;
+  font-size: 24px;
   line-height: 36px;
 }
 
@@ -380,7 +390,7 @@
 
 .admin .ad-card-head h2,
 .admin .ad-dialog h2 {
-  font-size: 20px;
+  font-size: 17px;
   line-height: 28px;
 }
 
@@ -1314,7 +1324,7 @@
   }
 
   .admin .ad-head h1 {
-    font-size: 28px;
+    font-size: 24px;
     line-height: 36px;
   }
 

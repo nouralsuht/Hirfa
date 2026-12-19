@@ -200,6 +200,8 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->getJson("$base/courses/$courseId")->assertOk()
             ->assertJsonCount(2, 'sections.0.lessons')->assertJsonCount(2, 'quizzes.0.questions');
         $this->actingAs($instructor)->postJson("$base/courses/$courseId/publish")->assertOk();
+        // It had no thumbnail, so it got one when it was published
+        $this->assertNotEmpty(Course::find($courseId)->thumbnail);
         $this->getJson("/api/courses/$courseId")->assertOk();
 
         // Another instructor cannot touch this course

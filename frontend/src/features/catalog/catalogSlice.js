@@ -43,7 +43,8 @@ export const fetchGallery = createAsyncThunk('catalog/gallery', async (_, { reje
 
 const initialState = {
   categories: { items: [], status: 'idle' },
-  courses: { items: [], total: 0, lastPage: 1, status: 'idle', error: null, requestId: null },
+  // query / loadedQuery: the filters and page that are being loaded, and the ones the items belong to
+  courses: { items: [], total: 0, lastPage: 1, status: 'idle', error: null, requestId: null, query: null, loadedQuery: null },
   gallery: { items: [], status: 'idle' },
   filters: emptyFilters,
   page: 1,
@@ -70,7 +71,8 @@ const catalogSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCategories.pending, (state) => { state.categories.status = 'loading' })
+      // Loaded before: keep showing them while they are refreshed.
+      .addCase(fetchCategories.pending, (state) => { if (state.categories.status !== 'succeeded') state.categories.status = 'loading' })
       .addCase(fetchCategories.fulfilled, (state, action) => {
         state.categories.items = action.payload
         state.categories.status = 'succeeded'
@@ -79,7 +81,10 @@ const catalogSlice = createSlice({
 
       .addCase(fetchCourses.pending, (state, action) => {
         state.courses.requestId = action.meta.requestId
-        state.courses.status = 'loading'
+        state.courses.query = JSON.stringify([state.filters, state.page])
+        // Coming back to the same list: keep it on screen while it is refreshed.
+        const same = state.courses.status === 'succeeded' && state.courses.query === state.courses.loadedQuery
+        if (!same) state.courses.status = 'loading'
         state.courses.error = null
       })
       .addCase(fetchCourses.fulfilled, (state, action) => {
@@ -89,6 +94,7 @@ const catalogSlice = createSlice({
         state.courses.total = action.payload.total
         state.courses.lastPage = action.payload.lastPage
         state.courses.status = 'succeeded'
+        state.courses.loadedQuery = state.courses.query
         if (action.payload.unfiltered && action.payload.total === 0) state.isSample = true
       })
       .addCase(fetchCourses.rejected, (state, action) => {

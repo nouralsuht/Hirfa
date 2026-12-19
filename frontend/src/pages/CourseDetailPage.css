@@ -13,7 +13,7 @@
 }
 
 .cd h2 {
-  font-size: 26px;
+  font-size: 22px;
   line-height: 34px;
 }
 
@@ -58,7 +58,7 @@
 }
 
 .cd-hero h1 {
-  font-size: 32px;
+  font-size: 27px;
   line-height: 40px;
   text-wrap: balance;
 }
@@ -578,11 +578,17 @@
 /* ---------- enroll card ---------- */
 
 .cd-card {
+  /* stays in view while the page scrolls; on a short screen the card scrolls
+     inside itself so its lower part can still be reached */
   position: sticky;
-  top: 104px;
+  top: 96px;
   z-index: 2;
+  max-height: calc(100vh - 112px);
+  max-height: calc(100svh - 112px);
   margin-top: -300px;
-  overflow: hidden;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
   border: 1px solid var(--beige);
   border-radius: 24px;
   background: var(--card);
@@ -703,6 +709,58 @@
   color: var(--primary);
 }
 
+/* On a short window the card gets tighter so all of it fits under the
+   navbar without scrolling inside the card. */
+@media (min-width: 861px) and (max-height: 820px) {
+  .cd-cover {
+    aspect-ratio: auto;
+    height: 120px;
+    overflow: hidden;
+  }
+
+  .cd-cover img,
+  .cd-cover iframe {
+    height: 120px;
+  }
+
+  .cd-cover button {
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .cd-cover button span {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cd-card-body {
+    gap: 10px;
+    padding: 14px 20px 16px;
+  }
+
+  .cd-price strong {
+    font-size: 26px;
+    line-height: 30px;
+  }
+
+  .site .cd-card .pill-button.is-large {
+    min-height: 42px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 15px;
+  }
+
+  .cd-includes {
+    gap: 6px;
+    padding-top: 10px;
+  }
+
+  .cd-includes ul {
+    gap: 5px;
+    font-size: 13px;
+  }
+}
+
 /* loading and "not found" */
 .cd-state {
   display: grid;
@@ -724,7 +782,20 @@
 
 /* ---------- smaller screens ---------- */
 
+/* a narrower window keeps the sticky card, in a slimmer column */
 @media (max-width: 1100px) {
+  .cd-columns {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 32px;
+  }
+
+  .cd-hero h1 {
+    font-size: 22px;
+    line-height: 34px;
+  }
+}
+
+@media (max-width: 860px) {
   .cd-columns {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -733,17 +804,14 @@
     padding-top: 24px;
   }
 
-  /* the card goes above the sections and stops floating */
+  /* one column: the card goes above the sections and stops floating */
   .cd-card {
     position: static;
     order: -1;
     max-width: 520px;
+    max-height: none;
     margin-top: 0;
-  }
-
-  .cd-hero h1 {
-    font-size: 26px;
-    line-height: 34px;
+    overflow: hidden;
   }
 }
 

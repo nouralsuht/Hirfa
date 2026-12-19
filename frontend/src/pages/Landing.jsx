@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import ceramicsPhoto from '../assets/hero-ceramics.jpg'
+import craftsVideo from '../assets/hero-crafts.mp4'
 import crochetPhoto from '../assets/hero-crochet.jpg'
 import paintingPhoto from '../assets/hero-painting.jpg'
 import potteryPhoto from '../assets/hero-pottery.jpg'
@@ -157,7 +158,7 @@ function Landing() {
   }
 
   return (
-    <div className="site">
+    <div className="site landing">
       <SiteHeader />
 
       <main>
@@ -217,8 +218,11 @@ function Landing() {
           <div className="mosaic">
             <div className="mosaic-column">
               <figure className="mosaic-tile is-wide">
+                {/* The photo stays under the video: it shows while the video loads,
+                    and instead of it for visitors who asked for less motion. */}
                 <img src={workbenchPhoto} alt="A crocheted bag, yarn, embroidery hoops and pottery on a workbench" />
-                <figcaption>Crochet &amp; Fiber</figcaption>
+                <video src={craftsVideo} poster={workbenchPhoto} autoPlay muted loop playsInline preload="metadata" aria-label="Hands crocheting, then shaping a clay bowl on a pottery wheel" />
+                <figcaption>Made by Hand</figcaption>
               </figure>
               <div className="mosaic-pair">
                 <figure className="mosaic-tile">
@@ -250,16 +254,23 @@ function Landing() {
         {/* 2. category strip */}
         {ready && categories.length > 0 && (
           <section className="site-container category-strip" aria-label="Craft categories">
-            <ul>
-              {categories.slice(0, 8).map((item) => (
-                <li key={item.id}>
-                  <button type="button" onClick={() => browse(item.slug)}>
-                    <span>{item.image ? <img src={item.image} alt="" /> : <CraftIcon slug={item.slug} size={22} />}</span>
-                    {item.name}
-                  </button>
-                </li>
+            {/* The line moves by itself. The list is there twice, one after the other,
+                so the movement can loop without a jump; the copy is hidden from
+                screen readers and from the Tab key. */}
+            <div className="category-track" style={{ '--strip-time': `${categories.length * 5}s` }}>
+              {[false, true].map((copy) => (
+                <ul key={String(copy)} aria-hidden={copy || undefined}>
+                  {categories.map((item) => (
+                    <li key={item.id}>
+                      <button type="button" tabIndex={copy ? -1 : undefined} onClick={() => browse(item.slug)}>
+                        <span>{item.image ? <img src={item.image} alt="" /> : <CraftIcon slug={item.slug} size={22} />}</span>
+                        {item.name}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
               ))}
-            </ul>
+            </div>
           </section>
         )}
 

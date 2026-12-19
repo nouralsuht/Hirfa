@@ -10,7 +10,11 @@
   --taupe: #bba38d;
   --ink: #211b17;
   --muted: #6b615a;
-  --headline: 'Oswald', sans-serif;
+  /* the pop of colour: an olive green, used in small doses next to the browns */
+  --accent: #455230;
+  --accent-soft: #e6ead9;
+  /* the headings are set in Lora, a serif, in normal case */
+  --headline: 'Lora', Georgia, serif;
 
   display: flex;
   flex-direction: column;
@@ -70,10 +74,9 @@
 /* type */
 .site .headline {
   font-family: var(--headline);
-  font-size: 32px;
+  font-size: 27px;
   font-weight: 700;
   line-height: 40px;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -83,7 +86,7 @@
   line-height: 16px;
   letter-spacing: 1.6px;
   text-transform: uppercase;
-  color: var(--primary-hover);
+  color: var(--accent);
 }
 
 /* buttons */
@@ -160,7 +163,7 @@
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
 }
 
 .logo-mark {
@@ -174,18 +177,22 @@
   color: var(--cream);
 }
 
+/* the name, in a soft italic serif */
 .logo-name {
-  font-family: var(--headline);
-  font-size: 22px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 27px;
+  font-style: italic;
   font-weight: 600;
   line-height: 28px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+  letter-spacing: -0.2px;
 }
 
-.logo-light .logo-mark {
-  background: var(--cream);
-  color: var(--brown);
+/* on a dark background the palette turns light */
+.logo-light {
+  --mark-ball: #f8f5f0;
+  --mark-strand: #3b281b;
+  --mark-thread: #d9a074;
+  --mark-dab: #455230;
 }
 
 /* top bar */
@@ -335,7 +342,7 @@
 }
 
 .site .course-body h3 {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 28px;
   text-wrap: balance;
@@ -456,11 +463,10 @@
 .site .site-footer h3 {
   margin-bottom: 12px;
   font-family: var(--headline);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 28px;
   letter-spacing: 0.25px;
-  text-transform: uppercase;
 }
 
 .site-footer ul {
@@ -529,7 +535,7 @@
   }
 
   .site .headline {
-    font-size: 24px;
+    font-size: 20px;
     line-height: 30px;
   }
 
@@ -574,6 +580,14 @@
 /* the cart in the top bar, with the number of courses in it */
 .site-nav-cart {
   position: relative;
+  /* a plain icon: no circle behind it */
+  border-color: transparent;
+  background: none;
+}
+
+.site-nav-cart:hover {
+  background: none;
+  color: var(--primary);
 }
 
 .site-nav-cart span {
