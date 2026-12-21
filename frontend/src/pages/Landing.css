@@ -198,6 +198,11 @@
     font-size: clamp(24px, min(3.06vw, 5.44vh), 41px);
   }
 
+  /* the text sits a little above the middle of the collage */
+  .hero > .hero-text {
+    margin-bottom: clamp(40px, 9vh, 96px);
+  }
+
   .hero .mosaic {
     align-self: stretch;
     min-height: 0;

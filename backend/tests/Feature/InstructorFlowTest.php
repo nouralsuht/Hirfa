@@ -375,6 +375,29 @@ class InstructorFlowTest extends TestCase
         $this->actingAs($instructor)->postJson($url, $wish)->assertStatus(429);
     }
 
+    public function test_ai_refuses_topics_that_are_not_about_the_course(): void
+    {
+        config(['services.gemini.key' => 'test-key', 'services.gemini.model' => 'test-model', 'services.gemini.fallback_model' => null]);
+        $refusal = ['fits_course' => false, 'title' => '', 'questions' => []];
+        Http::fake(['generativelanguage.googleapis.com/*' => Http::response(['candidates' => [['content' => ['parts' => [['text' => json_encode($refusal)]]]]]])]);
+
+        $instructor = $this->approvedInstructor();
+        $category = Category::create(['name' => 'Resin Art', 'slug' => 'resin-art']);
+        $course = $instructor->courses()->create(['category_id' => $category->id, 'title' => 'Resin trays', 'slug' => 'resin-trays', 'description' => 'Pour a tray.', 'level' => 'beginner', 'price' => 0, 'status' => 'draft']);
+        $wish = ['topics' => 'Crochet stitches', 'question_count' => 3, 'difficulty' => 'easy', 'question_types' => ['multiple_choice']];
+
+        // A resin course only gets resin quizzes: the instructor is told, and no quiz is saved
+        $this->actingAs($instructor)->postJson("/api/instructor/courses/{$course->id}/quizzes/generate", $wish)
+            ->assertStatus(422)->assertJsonPath('message', 'These topics do not fit this course (Resin Art). Write topics about what "Resin trays" teaches.');
+        $this->assertDatabaseCount('quizzes', 0);
+
+        // The model is told the craft of the course and has to decide first
+        Http::assertSent(function (SentRequest $request) {
+            return str_contains($request['system_instruction']['parts'][0]['text'], 'Craft (category) of the course: Resin Art')
+                && in_array('fits_course', $request['generationConfig']['responseSchema']['required']);
+        });
+    }
+
     public function test_profile_update_and_access_rules(): void
     {
         $instructor = $this->approvedInstructor();

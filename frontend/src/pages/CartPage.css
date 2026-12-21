@@ -399,3 +399,24 @@
   justify-content: center;
   gap: 12px;
 }
+
+/* the arrow above the title on the "payment complete" page */
+.site .cart-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  justify-self: start;
+  width: max-content;
+  margin-bottom: 12px;
+  color: var(--primary-hover);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.site .cart-back svg {
+  transition: transform 0.15s ease-out;
+}
+
+.site .cart-back:hover svg {
+  transform: translateX(-3px);
+}

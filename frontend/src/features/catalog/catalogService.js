@@ -7,13 +7,14 @@ export const catalogService = {
     return data
   },
 
-  // filters: { category, level, search, free }. Empty ones are left out.
+  // filters: { category, level, search, price, rating }. Empty ones are left out.
   async courses(filters, page = 1) {
     const params = { page }
     if (filters.category) params.category = filters.category
     if (filters.level) params.level = filters.level
     if (filters.search) params.search = filters.search
-    if (filters.free) params.free = 1
+    if (filters.price) params.price = filters.price
+    if (filters.rating) params.min_rating = filters.rating
 
     const { data } = await api.get('/api/courses', { params })
     return data // a Laravel paginator: { data, total, ... }
