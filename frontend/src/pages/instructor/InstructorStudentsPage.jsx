@@ -1,25 +1,12 @@
 import { useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
-import AdminIcon from '../../components/admin/AdminIcon'
+import { Link } from 'react-router-dom'
+import InstructorFilters from '../../components/instructor/InstructorFilters'
 import { Badge, Facts, ListState, Overlay, PageHead, Pager, Person, StatCard } from '../../components/admin/ui'
 import { count } from '../../features/admin/format'
 import { useLoad } from '../../features/admin/useLoad'
-import { usePages } from '../../features/admin/usePages'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useInstructorListParams } from '../../features/instructor/useInstructorListParams'
 import { number, shortDate } from '../../features/learning/format'
-
-// Every student of every course: the course list first, then the students of each course.
-async function loadStudents() {
-  const courses = await instructorService.courses()
-  const lists = await Promise.all(courses.map((course) => instructorService.courseStudents(course.id)))
-
-  return {
-    courses,
-    rows: lists
-      .flatMap((list, index) => list.map((entry) => ({ ...entry, course: courses[index] })))
-      .sort((a, b) => new Date(b.enrolled_at) - new Date(a.enrolled_at)),
-  }
-}
 
 const submissionLabels = { submitted: 'Waiting for review', graded: 'Approved', rejected: 'Revision requested' }
 const submissionTones = { submitted: 'pending', graded: 'approved', rejected: 'rejected' }
@@ -108,51 +95,50 @@ function StudentPanel({ row, onClose }) {
 
 // All the students of the instructor, one row per student in a course.
 export default function InstructorStudentsPage() {
-  const [params] = useSearchParams()
-  const list = useLoad('students', loadStudents)
-  const [search, setSearch] = useState('')
-  const [courseId, setCourseId] = useState(params.get('course') || '')
-  const [status, setStatus] = useState('')
+  const filters = useInstructorListParams()
+  const list = useLoad(`students-${filters.params}`, () => instructorService.studentList(Object.fromEntries(filters.params)))
   const [viewing, setViewing] = useState(null)
 
-  const rows = list.data?.rows || []
-  const courses = list.data?.courses || []
-
-  const wanted = search.trim().toLowerCase()
-  const shown = rows
-    .filter((row) => !courseId || String(row.course.id) === courseId)
-    .filter((row) => !status || row.status === status)
-    .filter((row) => row.student.name.toLowerCase().includes(wanted) || row.student.email.toLowerCase().includes(wanted))
-
-  const people = new Set(rows.map((row) => row.student.id)).size
-  const finished = rows.filter((row) => row.status === 'completed').length
-  const average = rows.length ? Math.round(rows.reduce((sum, row) => sum + row.progress.percent, 0) / rows.length) : null
-
-  const { visible, pages, setPage } = usePages(shown, `${status}|${search}|${courseId}`)
+  const response = list.loading ? null : list.data
+  const rows = response?.items.data || []
+  const courses = response?.courses || []
+  const summary = response?.summary
+  const search = filters.get('search')
+  const courseId = filters.get('course') || filters.get('course_id')
+  const status = filters.get('status')
+  const sort = filters.get('sort', 'recent')
 
   return (
     <div className="ad-page">
       <PageHead eyebrow="Instructor Studio" heading="Students" lead="Everyone enrolled in your courses, with how far they are. Open a student to see their quizzes and project stages." />
 
-      {!list.data ? (
+      {!response ? (
         <ListState loading={list.loading} error={list.error} onRetry={list.reload} />
       ) : (
         <>
           <section className="ad-stats is-four" aria-label="Student numbers">
-            <StatCard label="Students" icon="users" value={count(people)} note={`${count(rows.length)} ${rows.length === 1 ? 'enrollment' : 'enrollments'}`} />
-            <StatCard label="Learning Now" icon="book" value={count(rows.length - finished)} note="Enrollments in progress" />
-            <StatCard label="Completed" icon="check" value={count(finished)} note="Finished a course" />
-            <StatCard label="Average Progress" icon="chart" value={average === null ? '—' : `${average}%`} note="Across all enrollments" />
+            <StatCard label="Students" icon="users" value={count(summary.people)} note={`${count(summary.enrollments)} enrollments`} />
+            <StatCard label="Learning Now" icon="book" value={count(summary.active)} note="Enrollments in progress" />
+            <StatCard label="Completed" icon="check" value={count(summary.completed)} note="Finished a course" />
+            <StatCard label="Courses" icon="chart" value={count(summary.courses)} note="With enrolled students" />
           </section>
 
-          <section className="ad-toolbar">
-            <label className="ad-search in-search">
-              <AdminIcon name="search" size={18} />
-              <input type="search" value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search students…" aria-label="Search students" />
-            </label>
+          <InstructorFilters
+            label="Student filters"
+            search={search}
+            onSearch={(value) => filters.set('search', value)}
+            placeholder="Search students…"
+            shown={response.items.total}
+            total={summary.enrollments}
+            noun="enrollments"
+            onClear={filters.clear}
+            debounce
+            perPage={filters.get('per_page', '10')}
+            onPerPageChange={(value) => filters.set('per_page', value)}
+          >
             <label className="ad-select">
               <span className="visually-hidden">Course</span>
-              <select value={courseId} onChange={(event) => setCourseId(event.target.value)}>
+              <select value={courseId} onChange={(event) => filters.set('course_id', event.target.value)}>
                 <option value="">All Courses ({courses.length})</option>
                 {courses.map((course) => (
                   <option key={course.id} value={course.id}>{course.title}</option>
@@ -161,17 +147,25 @@ export default function InstructorStudentsPage() {
             </label>
             <label className="ad-select">
               <span className="visually-hidden">Status</span>
-              <select value={status} onChange={(event) => setStatus(event.target.value)}>
+              <select value={status} onChange={(event) => filters.set('status', event.target.value)}>
                 <option value="">All Statuses</option>
                 <option value="active">Active</option>
                 <option value="completed">Completed</option>
               </select>
             </label>
-          </section>
+            <label className="ad-select">
+              <span className="visually-hidden">Sort students</span>
+              <select value={sort} onChange={(event) => filters.set('sort', event.target.value)}>
+                <option value="recent">Sort: Recently enrolled</option>
+                <option value="oldest">Sort: Earliest enrolled</option>
+                <option value="student">Sort: Student name</option>
+              </select>
+            </label>
+          </InstructorFilters>
 
           <section className="ad-card is-table">
-            {shown.length === 0 ? (
-              <ListState empty={rows.length === 0 ? 'No students have enrolled in your courses yet.' : 'No students match these filters.'} />
+            {response.items.total === 0 ? (
+              <ListState empty={summary.enrollments === 0 ? 'No students have enrolled in your courses yet.' : 'No students match these filters.'} />
             ) : (
               <div className="ad-table-wrap">
                 <table className="ad-table">
@@ -186,7 +180,7 @@ export default function InstructorStudentsPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.map((row) => (
+                    {rows.map((row) => (
                       <tr key={`${row.student.id}-${row.course.id}`}>
                         <td><Person name={row.student.name} detail={row.student.email} /></td>
                         <td>{row.course.title}</td>
@@ -209,7 +203,7 @@ export default function InstructorStudentsPage() {
                 </table>
               </div>
             )}
-            <Pager list={pages} noun="students" onChange={setPage} />
+            <Pager list={response.items} noun="students" onChange={(page) => filters.set('page', page)} />
           </section>
         </>
       )}

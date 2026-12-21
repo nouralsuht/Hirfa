@@ -37,6 +37,7 @@ export default function CheckoutSuccessPage() {
     }
   }, [dispatch, sessionId, attempt])
 
+  // A retry hides the previous result until its own confirmation arrives.
   const checking = Boolean(sessionId) && result.attempt !== attempt
   const courses = checking ? null : result.courses
 

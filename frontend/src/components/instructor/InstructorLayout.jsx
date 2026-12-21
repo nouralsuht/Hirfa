@@ -27,6 +27,7 @@ const links = [
 export default function InstructorLayout() {
   const dispatch = useDispatch()
   const navigate = useNavigate()
+  const location = useLocation()
   const { user, isLoading } = useSelector((state) => state.auth)
   const dashboard = useLoad('dashboard', instructorService.dashboard)
 
@@ -39,7 +40,8 @@ export default function InstructorLayout() {
   }
 
   return (
-    <div className="site admin">
+    <div className="site admin instructor">
+      <a className="in-skip-link" href={`${location.pathname}${location.search}#instructor-main`}>Skip to main content</a>
       <aside className="ad-sidebar" aria-label="Instructor sidebar">
         <Link to="/instructor/dashboard" className="ad-brand">
           <BrandMark size={40} />
@@ -88,7 +90,7 @@ export default function InstructorLayout() {
         </div>
       </aside>
 
-      <main className="ad-main">
+      <main className="ad-main" id="instructor-main" tabIndex={-1}>
         <Outlet context={dashboard} />
       </main>
     </div>

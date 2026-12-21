@@ -109,6 +109,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::put('/sections/{section}', [Instructor\SectionController::class, 'update']);
             Route::delete('/sections/{section}', [Instructor\SectionController::class, 'destroy']);
             Route::post('/sections/{section}/lessons', [Instructor\LessonController::class, 'store']);
+            Route::put('/sections/{section}/lessons/order', [Instructor\LessonController::class, 'reorder']);
             Route::put('/lessons/{lesson}', [Instructor\LessonController::class, 'update']);
             Route::delete('/lessons/{lesson}', [Instructor\LessonController::class, 'destroy']);
 
@@ -132,6 +133,7 @@ Route::middleware(['auth:sanctum', 'active'])->group(function () {
             Route::delete('/projects/{project}', [Instructor\ProjectController::class, 'destroy']);
 
             // Students of a course
+            Route::get('/students', [Instructor\StudentController::class, 'all']);
             Route::get('/courses/{course}/students', [Instructor\StudentController::class, 'index']);
             Route::get('/courses/{course}/students/{student}', [Instructor\StudentController::class, 'show']);
 

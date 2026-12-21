@@ -1,6 +1,21 @@
 /* The instructor pages. They reuse the sidebar, cards and tables of the admin
    area (components/admin/admin.css). */
 
+.in-skip-link {
+  position: fixed;
+  z-index: 1000;
+  inset-inline-start: 16px;
+  top: -60px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: var(--brown);
+  color: #fff;
+}
+
+.in-skip-link:focus {
+  top: 12px;
+}
+
 /* a sidebar entry whose page is not built yet */
 .ad-nav-soon {
   display: flex;
@@ -94,6 +109,63 @@
   padding-right: 16px;
 }
 
+.in-filters {
+  display: grid;
+  gap: 8px;
+}
+
+.in-filter-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.in-filters .ad-toolbar {
+  align-items: stretch;
+}
+
+.in-filters .ad-select {
+  flex: 0 1 240px;
+  min-width: 0;
+}
+
+.in-filters .ad-select select {
+  width: 100%;
+}
+
+.in-clear-filters {
+  min-height: 48px;
+}
+
+.in-filter-count {
+  margin: 0;
+  font-size: 13px;
+}
+
+.in-settings-content {
+  width: 100%;
+  max-width: 860px;
+}
+
+.ad-field .ad-field-error {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.ad-required {
+  color: var(--bad);
+  text-decoration: none;
+}
+
+@media (max-width: 620px) {
+  .in-filters .ad-search,
+  .in-filters .ad-select,
+  .in-clear-filters {
+    flex: 1 1 100%;
+    width: 100%;
+    max-width: none;
+  }
+}
+
 .in-courses {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -110,12 +182,16 @@
   position: relative;
   display: grid;
   place-items: center;
-  height: 160px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
   background: var(--beige);
   color: var(--primary);
 }
 
 .in-course-cover img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -129,22 +205,30 @@
 
 .in-course-body {
   display: grid;
+  grid-template-rows: auto 52px 44px auto auto;
   gap: 8px;
   justify-items: start;
+  min-width: 0;
   padding: 20px;
 }
 
 .admin .in-course-body h2 {
+  display: -webkit-box;
+  overflow: hidden;
   font-family: inherit;
   font-size: 18px;
   font-weight: 600;
   line-height: 26px;
   text-transform: none;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .in-course-text {
   display: -webkit-box;
   overflow: hidden;
+  width: 100%;
+  min-width: 0;
   color: var(--muted);
   font-size: 14px;
   line-height: 22px;
@@ -408,6 +492,50 @@
   font-weight: 600;
 }
 
+.cb-section-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--beige);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--primary-hover);
+  cursor: pointer;
+}
+
+.cb-section-toggle::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+
+.cb-section-toggle.is-expanded::before {
+  transform: rotate(45deg);
+}
+
+.cb-section-toggle:hover {
+  background: #fbf7f2;
+}
+
+.cb-section-toggle:focus-visible {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: 2px;
+}
+
+.cb-section-content {
+  display: grid;
+  gap: 14px;
+}
+
+.cb-section-content[hidden] {
+  display: none;
+}
+
 .cb-number {
   flex: none;
   color: var(--primary-hover);
@@ -433,6 +561,41 @@
 
 .cb-lessons li.is-open {
   border-color: var(--taupe);
+}
+
+.cb-lessons li.is-drop-target {
+  border-color: var(--primary-hover);
+  box-shadow: 0 0 0 2px var(--primary-hover);
+}
+
+.cb-lesson-line {
+  display: flex;
+  align-items: stretch;
+}
+
+.cb-drag-handle {
+  flex: none;
+  width: 36px;
+  border: 0;
+  border-radius: 12px 0 0 12px;
+  background: none;
+  color: var(--primary-hover);
+  cursor: grab;
+  font-size: 22px;
+}
+
+.cb-drag-handle:active {
+  cursor: grabbing;
+}
+
+.cb-drag-handle:focus-visible {
+  outline: 2px solid var(--primary-hover);
+  outline-offset: -2px;
+}
+
+.cb-reorder-hint {
+  margin: 0;
+  font-size: 13px;
 }
 
 .cb-lesson-row {
@@ -731,6 +894,21 @@ button.cb-lesson-row:hover {
   font-size: 14px;
 }
 
+.in-module-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.in-module-head .cb-section-toggle {
+  width: 30px;
+  height: 30px;
+}
+
+.in-module ul[hidden] {
+  display: none;
+}
+
 .in-module ul {
   margin: 0;
   padding: 0;
@@ -754,6 +932,29 @@ button.cb-lesson-row:hover {
 .in-module li > span:first-of-type {
   flex: 1;
   min-width: 0;
+}
+
+/* Follow the document direction when the application is displayed in Arabic. */
+.site.instructor:dir(rtl) .ad-table th,
+.site.instructor:dir(rtl) .ad-quick button,
+.site.instructor:dir(rtl) .cb-steps li button,
+.site.instructor:dir(rtl) .cb-lesson-row {
+  text-align: right;
+}
+
+.site.instructor:dir(rtl) .in-course-cover .ad-badge {
+  left: auto;
+  right: 12px;
+}
+
+.site.instructor:dir(rtl) .qe-question-head .ad-actions {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.site.instructor:dir(rtl) .ad-icon[data-icon="arrowLeft"],
+.site.instructor:dir(rtl) .ad-icon[data-icon="arrowRight"] {
+  transform: rotate(180deg);
 }
 
 .in-pending {

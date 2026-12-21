@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import AdminIcon from '../../components/admin/AdminIcon'
 import { Badge, Facts, ListState, Person, StatCard } from '../../components/admin/ui'
@@ -22,10 +23,17 @@ const plural = (amount, word, many = `${word}s`) => `${count(amount)} ${amount =
 // Editing happens in the course builder.
 export default function InstructorCourseDetailPage() {
   const { courseId } = useParams()
+  const [collapsedSections, setCollapsedSections] = useState([])
+
+  function toggleSection(sectionId) {
+    setCollapsedSections((current) => current.includes(sectionId)
+      ? current.filter((id) => id !== sectionId)
+      : [...current, sectionId])
+  }
 
   const details = useLoad(`course-${courseId}`, () => instructorService.course(courseId))
   const numbers = useLoad(`course-stats-${courseId}`, () => instructorService.courseStats(courseId))
-  const learners = useLoad(`course-students-${courseId}`, () => instructorService.courseStudents(courseId))
+  const learners = useLoad(`course-students-${courseId}`, () => instructorService.courseStudents(courseId, 6))
   const waiting = useLoad(`course-submissions-${courseId}`, () => instructorService.courseSubmissions(courseId))
 
   const course = details.data
@@ -104,10 +112,22 @@ export default function InstructorCourseDetailPage() {
               <div className="in-module" key={section.id}>
                 <div className="in-module-head">
                   <strong>Section {index + 1}: {section.title}</strong>
-                  <span className="ad-muted">{plural(section.lessons.length, 'lesson')} · {duration(seconds(section.lessons))}</span>
+                  <div className="in-module-head-actions">
+                    <span className="ad-muted">{plural(section.lessons.length, 'lesson')} · {duration(seconds(section.lessons))}</span>
+                    <button
+                      type="button"
+                      className={`cb-section-toggle${collapsedSections.includes(section.id) ? '' : ' is-expanded'}`}
+                      aria-label={`${collapsedSections.includes(section.id) ? 'Expand' : 'Collapse'} section ${index + 1}`}
+                      aria-expanded={!collapsedSections.includes(section.id)}
+                      aria-controls={`in-module-lessons-${section.id}`}
+                      title={collapsedSections.includes(section.id) ? 'Show lessons' : 'Hide lessons'}
+                      disabled={section.lessons.length === 0}
+                      onClick={() => toggleSection(section.id)}
+                    />
+                  </div>
                 </div>
                 {section.lessons.length > 0 && (
-                  <ul>
+                  <ul id={`in-module-lessons-${section.id}`} hidden={collapsedSections.includes(section.id)}>
                     {section.lessons.map((lesson) => (
                       <li key={lesson.id}>
                         <AdminIcon name="file" size={18} />
@@ -205,7 +225,7 @@ export default function InstructorCourseDetailPage() {
           <section className="ad-card">
             <div className="ad-card-head">
               <h2>Students</h2>
-              <Link to={`/instructor/students?course=${course.id}`} className="ad-link">View all ({count(students.length)})</Link>
+              <Link to={`/instructor/students?course_id=${course.id}`} className="ad-link">View all ({count(students.length)})</Link>
             </div>
 
             {pending > 0 && (
@@ -224,7 +244,7 @@ export default function InstructorCourseDetailPage() {
               <p className="ad-muted">No students have enrolled yet.</p>
             ) : (
               <ul className="ad-queue">
-                {students.slice(0, 6).map((entry) => (
+                {students.map((entry) => (
                   <li key={entry.student.id}>
                     <Person name={entry.student.name} detail={`Joined ${shortDate(entry.enrolled_at)}`} />
                     <span className="ad-chip">{entry.progress.percent}%</span>

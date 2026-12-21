@@ -5,6 +5,7 @@ import { messageOf } from '../../features/admin/adminService'
 import { Confirm, ListState, Notice } from '../../components/admin/ui'
 import { useLoad } from '../../features/admin/useLoad'
 import { instructorService } from '../../features/instructor/instructorService'
+import { useUnsavedWarning } from '../../features/instructor/useUnsavedWarning'
 import { fileUrl } from '../../features/learning/learningService'
 import { Check, Field, FormError } from './builder/parts'
 import { useSave } from './builder/useSave'
@@ -121,6 +122,7 @@ function Editor({ project, courses }) {
   const [notice, setNotice] = useState(null)
   const [asking, setAsking] = useState(null) // 'leave' or 'delete'
   const [changed, setChanged] = useState(false)
+  useUnsavedWarning(changed && !save.busy)
   const [form, setForm] = useState({
     course_id: params.get('course') || '',
     title: project?.title || '',
@@ -215,7 +217,7 @@ function Editor({ project, courses }) {
                   <input value={project.course.title} readOnly />
                 </Field>
               ) : (
-                <Field label="Course" hint={courses.length === 0 ? 'Create a course first.' : ''}>
+                <Field label="Course" required error={save.errors.course_id?.[0]} hint={courses.length === 0 ? 'Create a course first.' : ''}>
                   <select value={form.course_id} onChange={set('course_id')} required>
                     <option value="">Select one of your courses…</option>
                     {courses.map((course) => (
@@ -225,13 +227,13 @@ function Editor({ project, courses }) {
                 </Field>
               )}
 
-              <Field label="Project title" hint={`${form.title.length} / 255`}>
+              <Field label="Project title" required error={save.errors.title?.[0]} hint={`${form.title.length} / 255`}>
                 <input value={form.title} onChange={set('title')} maxLength={255} required placeholder="For example: Pulled-Handle Stoneware Mug" />
               </Field>
-              <Field label="Short description">
+              <Field label="Short description" required error={save.errors.description?.[0]}>
                 <textarea rows={3} value={form.description} onChange={set('description')} maxLength={5000} required placeholder="Briefly summarize what students will make…" />
               </Field>
-              <Field label="Instructions" hint="Explain what students should do in each stage. Tip: start each stage on a new line, for example “Stage 1: Shape the base”.">
+              <Field label="Instructions" required error={save.errors.instructions?.[0]} hint="Explain what students should do in each stage. Tip: start each stage on a new line, for example “Stage 1: Shape the base”.">
                 <textarea rows={9} value={form.instructions} onChange={set('instructions')} maxLength={10000} required placeholder={'Stage 1: Shape the base\nCenter the clay and pull an even wall.\n\nStage 2: …'} />
               </Field>
             </section>
@@ -258,13 +260,14 @@ function Editor({ project, courses }) {
                   <button type="button" onClick={() => stages(form.total_stages + 1)} disabled={form.total_stages >= MAX_STAGES} aria-label="One stage more">+</button>
                 </div>
                 <small>From 1 to {MAX_STAGES}, done in order.</small>
+                {save.errors.total_stages?.[0] && <small className="ad-field-error" role="alert">{save.errors.total_stages[0]}</small>}
               </div>
 
               <div className="cb-row is-two">
-                <Field label="Max grade">
+                <Field label="Max grade" required error={save.errors.max_grade?.[0]}>
                   <input type="number" min="1" max="100" value={form.max_grade} onChange={set('max_grade')} required />
                 </Field>
-                <Field label="Passing grade">
+                <Field label="Passing grade" required error={save.errors.passing_grade?.[0]}>
                   <input type="number" min="0" max="100" value={form.passing_grade} onChange={set('passing_grade')} required />
                 </Field>
               </div>

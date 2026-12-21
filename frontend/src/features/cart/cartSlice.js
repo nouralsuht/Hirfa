@@ -6,6 +6,7 @@ const STORAGE_KEY = 'hirfa-cart'
 
 function readSaved() {
   try {
+    // Storage access can fail in restricted browsers, and older entries may contain invalid JSON.
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY))
     return Array.isArray(saved) ? saved : []
   } catch {

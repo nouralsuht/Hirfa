@@ -96,6 +96,7 @@ export default function AdminIcon({ name, size = 20 }) {
   return (
     <svg
       className="ad-icon"
+      data-icon={name}
       viewBox="0 0 24 24"
       width={size}
       height={size}

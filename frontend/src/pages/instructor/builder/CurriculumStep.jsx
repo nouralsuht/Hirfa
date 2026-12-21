@@ -66,10 +66,35 @@ function LessonForm({ lesson, onSaved, onDelete }) {
   )
 }
 
-function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
+function Section({ section, index, collapsed, onToggle, openLesson, setOpenLesson, reload, ask }) {
   const save = useSave()
   const [title, setTitle] = useState(section.title)
-  const seconds = section.lessons.reduce((sum, lesson) => sum + (lesson.duration || 0), 0)
+  const [lessons, setLessons] = useState(section.lessons)
+  const [draggedId, setDraggedId] = useState(null)
+  const [targetId, setTargetId] = useState(null)
+  const seconds = lessons.reduce((sum, lesson) => sum + (lesson.duration || 0), 0)
+
+  async function moveLesson(lessonId, targetIndex) {
+    if (save.busy) return
+    const oldIndex = lessons.findIndex((lesson) => lesson.id === lessonId)
+    if (oldIndex < 0 || oldIndex === targetIndex) return
+
+    const reordered = [...lessons]
+    const [moved] = reordered.splice(oldIndex, 1)
+    reordered.splice(targetIndex, 0, moved)
+    setLessons(reordered)
+    const result = await save.run(() => instructorService.reorderLessons(section.id, reordered.map((lesson) => lesson.id)))
+    if (result) reload()
+    else setLessons(lessons)
+  }
+
+  function dropLesson(event, targetIndex) {
+    event.preventDefault()
+    const lessonId = Number(event.dataTransfer.getData('text/plain'))
+    setDraggedId(null)
+    setTargetId(null)
+    if (lessons.some((lesson) => lesson.id === lessonId)) moveLesson(lessonId, targetIndex)
+  }
 
   async function rename(event) {
     event.preventDefault()
@@ -93,9 +118,18 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
           <button type="submit" className="pill-button is-small" disabled={save.busy || !title.trim()}>Save</button>
         )}
         <span className="ad-muted">
-          {section.lessons.length} {section.lessons.length === 1 ? 'lesson' : 'lessons'}
+          {lessons.length} {lessons.length === 1 ? 'lesson' : 'lessons'}
           {seconds > 0 && ` · ${duration(seconds)}`}
         </span>
+        <button
+          type="button"
+          className={`cb-section-toggle${collapsed ? '' : ' is-expanded'}`}
+          aria-label={`${collapsed ? 'Expand' : 'Collapse'} section ${index + 1}`}
+          aria-expanded={!collapsed}
+          aria-controls={`cb-section-content-${section.id}`}
+          title={collapsed ? 'Show lessons' : 'Hide lessons'}
+          onClick={onToggle}
+        />
         <button
           type="button"
           className="ad-icon-button is-bad"
@@ -112,19 +146,53 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
         </button>
       </form>
 
+      <div id={`cb-section-content-${section.id}`} className="cb-section-content" hidden={collapsed}>
       <ul className="cb-lessons">
-        {section.lessons.map((lesson, lessonIndex) => {
+        {lessons.map((lesson, lessonIndex) => {
           const open = openLesson === lesson.id
           return (
-            <li key={lesson.id} className={open ? 'is-open' : ''}>
-              <button type="button" className="cb-lesson-row" aria-expanded={open} onClick={() => setOpenLesson(open ? null : lesson.id)}>
-                <span className="cb-number">{index + 1}.{lessonIndex + 1}</span>
-                <strong>{lesson.title}</strong>
-                {lesson.is_preview && <span className="ad-chip">Free Preview</span>}
-                {!lesson.video_url && !lesson.content && <span className="ad-badge is-warn">No content yet</span>}
-                {lesson.duration > 0 && <span className="ad-muted">{clock(lesson.duration)}</span>}
-                <AdminIcon name={open ? 'close' : 'edit'} size={18} />
-              </button>
+            <li
+              key={lesson.id}
+              className={`${open ? 'is-open ' : ''}${targetId === lesson.id ? 'is-drop-target' : ''}`}
+              onDragOver={(event) => {
+                if (draggedId === null || draggedId === lesson.id || save.busy) return
+                event.preventDefault()
+                setTargetId(lesson.id)
+              }}
+              onDragLeave={() => setTargetId(null)}
+              onDrop={(event) => dropLesson(event, lessonIndex)}
+            >
+              <div className="cb-lesson-line">
+                <button
+                  type="button"
+                  className="cb-drag-handle"
+                  draggable={!save.busy}
+                  aria-label={`Move ${lesson.title}. Use arrow keys or drag to change position`}
+                  title="Drag to reorder, or use arrow keys"
+                  onDragStart={(event) => {
+                    event.dataTransfer.setData('text/plain', String(lesson.id))
+                    event.dataTransfer.effectAllowed = 'move'
+                    setDraggedId(lesson.id)
+                  }}
+                  onDragEnd={() => { setDraggedId(null); setTargetId(null) }}
+                  onKeyDown={(event) => {
+                    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
+                    event.preventDefault()
+                    const nextIndex = lessonIndex + (event.key === 'ArrowUp' ? -1 : 1)
+                    if (nextIndex >= 0 && nextIndex < lessons.length) moveLesson(lesson.id, nextIndex)
+                  }}
+                >
+                  <span aria-hidden="true">⠿</span>
+                </button>
+                <button type="button" className="cb-lesson-row" aria-expanded={open} onClick={() => setOpenLesson(open ? null : lesson.id)}>
+                  <span className="cb-number">{index + 1}.{lessonIndex + 1}</span>
+                  <strong>{lesson.title}</strong>
+                  {lesson.is_preview && <span className="ad-chip">Free Preview</span>}
+                  {!lesson.video_url && !lesson.content && <span className="ad-badge is-warn">No content yet</span>}
+                  {lesson.duration > 0 && <span className="ad-muted">{clock(lesson.duration)}</span>}
+                  <AdminIcon name={open ? 'close' : 'edit'} size={18} />
+                </button>
+              </div>
               {open && (
                 <LessonForm
                   lesson={lesson}
@@ -145,8 +213,11 @@ function Section({ section, index, openLesson, setOpenLesson, reload, ask }) {
         })}
       </ul>
 
+      <p className="ad-muted cb-reorder-hint">Drag a lesson onto another lesson to change its position. You can also focus the handle and use the arrow keys.</p>
+
       <AddRow placeholder={`New lesson title for section ${index + 1}`} action="Add Lesson" busy={save.busy} onAdd={addLesson} />
       <FormError error={save.error} />
+      </div>
     </article>
   )
 }
@@ -156,6 +227,13 @@ export default function CurriculumStep({ course, reload }) {
   const save = useSave()
   const [openLesson, setOpenLesson] = useState(null)
   const [asking, setAsking] = useState(null)
+  const [collapsedSections, setCollapsedSections] = useState([])
+
+  function toggleSection(sectionId) {
+    setCollapsedSections((current) => current.includes(sectionId)
+      ? current.filter((id) => id !== sectionId)
+      : [...current, sectionId])
+  }
 
   async function addSection(title) {
     const result = await save.run(() => instructorService.createSection(course.id, { title }))
@@ -176,7 +254,7 @@ export default function CurriculumStep({ course, reload }) {
       {course.sections.length === 0 && <p className="ad-card ad-muted">No sections yet. Add the first one below, then add lessons to it.</p>}
 
       {course.sections.map((section, index) => (
-        <Section key={section.id} section={section} index={index} openLesson={openLesson} setOpenLesson={setOpenLesson} reload={reload} ask={setAsking} />
+        <Section key={`${section.id}:${section.lessons.map((lesson) => `${lesson.id}-${lesson.order}-${lesson.updated_at}`).join(',')}`} section={section} index={index} collapsed={collapsedSections.includes(section.id)} onToggle={() => toggleSection(section.id)} openLesson={openLesson} setOpenLesson={setOpenLesson} reload={reload} ask={setAsking} />
       ))}
 
       <div className="ad-card">

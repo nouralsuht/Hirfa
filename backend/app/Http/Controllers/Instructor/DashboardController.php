@@ -23,8 +23,8 @@ class DashboardController extends Controller
     {
         $instructor = $request->user();
 
-        // The ids of this instructor's courses. Every number below is limited to them.
-        $courseIds = $instructor->courses()->pluck('id');
+        // Keep the course scope in SQL instead of loading every course id into PHP.
+        $courseIds = Course::query()->select('id')->where('instructor_id', $instructor->id);
 
         $pendingSubmissions = Submission::where('status', 'submitted')
             ->whereHas('project', function ($query) use ($courseIds) {
@@ -42,7 +42,7 @@ class DashboardController extends Controller
 
         return [
             'stats' => [
-                'courses' => $courseIds->count(),
+                'courses' => $instructor->courses()->count(),
                 'published_courses' => $instructor->courses()->where('status', 'published')->count(),
                 'learners' => Enrollment::whereIn('course_id', $courseIds)->distinct()->count('student_id'),
                 'pending_submissions' => $pendingSubmissions,
@@ -55,6 +55,7 @@ class DashboardController extends Controller
                 ->withCount('enrollments')
                 ->withAvg('reviews', 'course_rating')
                 ->latest()
+                ->take(10)
                 ->get(),
             // Recent activity: the latest students who joined a course.
             'recent_enrollments' => Enrollment::whereIn('course_id', $courseIds)

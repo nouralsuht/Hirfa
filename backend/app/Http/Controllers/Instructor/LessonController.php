@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\Lesson;
 use App\Models\Section;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * The lessons inside a section: a video, text content and a downloadable resource.
@@ -41,6 +43,35 @@ class LessonController extends Controller
         $lesson->update($request->validate($this->rules()));
 
         return ['lesson' => $lesson->withoutRelations()];
+    }
+
+    /** Save every lesson's position in this section in one request. */
+    public function reorder(Request $request, Section $section)
+    {
+        $this->ownCourseOrFail($request, $section->course);
+
+        $data = $request->validate([
+            'lesson_ids' => ['required', 'array'],
+            'lesson_ids.*' => ['integer', 'distinct'],
+        ]);
+
+        DB::transaction(function () use ($section, $data) {
+            $lessons = $section->lessons()->lockForUpdate()->get();
+            $currentIds = $lessons->pluck('id')->sort()->values()->all();
+            $requestedIds = collect($data['lesson_ids'])->sort()->values()->all();
+
+            if ($currentIds !== $requestedIds) {
+                throw ValidationException::withMessages([
+                    'lesson_ids' => 'Include every lesson in this section exactly once.',
+                ]);
+            }
+
+            foreach ($data['lesson_ids'] as $index => $id) {
+                $lessons->firstWhere('id', $id)->update(['order' => $index + 1]);
+            }
+        });
+
+        return ['message' => 'Lesson order saved.'];
     }
 
     /**

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Instructor;
 use App\Http\Controllers\Controller;
 use App\Models\Course;
 use App\Models\Project;
+use App\Models\Submission;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -21,16 +22,52 @@ class ProjectController extends Controller
      */
     public function index(Request $request)
     {
-        $courseIds = $request->user()->courses()->pluck('id');
-
-        return Project::whereIn('course_id', $courseIds)
+        $query = Project::whereIn('course_id', $request->user()->courses()->select('id'))
             ->with('course:id,title')
             ->withCount('submissions')
             ->withCount(['submissions as waiting_count' => function ($query) {
                 $query->where('status', 'submitted');
-            }])
-            ->latest()
-            ->get();
+            }]);
+
+        if (! $request->boolean('paginated')) {
+            return $query->latest()->get();
+        }
+
+        $filters = $request->validate([
+            'search' => ['nullable', 'string', 'max:100'],
+            'course_id' => ['nullable', 'integer'],
+            'sort' => ['nullable', 'in:recent,title,submissions'],
+            'per_page' => ['nullable', 'integer', 'in:10,25,50,100'],
+            'page' => ['nullable', 'integer', 'min:1'],
+        ]);
+        $ownedProjects = Project::whereIn('course_id', $request->user()->courses()->select('id'));
+        if (! empty($filters['course_id'])) {
+            $query->where('course_id', $filters['course_id']);
+        }
+        if (! empty($filters['search'])) {
+            $term = '%'.trim($filters['search']).'%';
+            $query->where(fn ($search) => $search->where('title', 'like', $term)
+                ->orWhereHas('course', fn ($course) => $course->where('title', 'like', $term)));
+        }
+
+        match ($filters['sort'] ?? 'recent') {
+            'title' => $query->orderBy('title')->orderBy('id'),
+            'submissions' => $query->orderByDesc('submissions_count')->orderByDesc('id'),
+            default => $query->latest(),
+        };
+
+        $submissions = Submission::whereIn('project_id', (clone $ownedProjects)->select('id'));
+
+        return [
+            'items' => $query->paginate($filters['per_page'] ?? 10),
+            'summary' => [
+                'total' => (clone $ownedProjects)->count(),
+                'courses' => (clone $ownedProjects)->distinct()->count('course_id'),
+                'submissions' => (clone $submissions)->count(),
+                'waiting' => (clone $submissions)->where('status', 'submitted')->count(),
+            ],
+            'courses' => Course::whereIn('id', (clone $ownedProjects)->select('course_id'))->orderBy('title')->get(['id', 'title']),
+        ];
     }
 
     /**
