@@ -26,5 +26,8 @@ php artisan route:cache
 
 # Files created above as root must stay writable by the web server.
 chown -R www-data:www-data storage bootstrap/cache
-
+# Apache refuses to start with two MPMs loaded, which happens on some hosts
+# (Railway): keep only prefork, the one mod_php needs.
+rm -f /etc/apache2/mods-enabled/mpm_event.* /etc/apache2/mods-enabled/mpm_worker.*
+a2enmod -q mpm_prefork
 exec apache2-foreground
