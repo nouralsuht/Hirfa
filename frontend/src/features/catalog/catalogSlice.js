@@ -2,9 +2,19 @@ import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
 import { catalogService } from './catalogService'
 import { sampleCategories, sampleCourses } from './sampleCatalog'
 
-const emptyFilters = { category: '', level: '', search: '', free: false }
+// price: '' | 'free' | 'under-20' | '20-40' | 'over-40' (JOD).  rating: '' | '3' | '4' | '4.5' (at least).
+const emptyFilters = { category: '', level: '', search: '', price: '', rating: '' }
 
-const hasFilters = (filters) => Boolean(filters.category || filters.level || filters.search || filters.free)
+export function inPriceBand(price, band) {
+  const value = Number(price) || 0
+  if (band === 'free') return value === 0
+  if (band === 'under-20') return value > 0 && value < 20
+  if (band === '20-40') return value >= 20 && value <= 40
+  if (band === 'over-40') return value > 40
+  return true
+}
+
+const hasFilters = (filters) => Boolean(filters.category || filters.level || filters.search || filters.price || filters.rating)
 
 const failure = (error) =>
   error.response ? 'The server could not load this right now.' : 'Could not connect to the server.'
@@ -56,7 +66,7 @@ const catalogSlice = createSlice({
   name: 'catalog',
   initialState,
   reducers: {
-    // payload: { name: 'category' | 'level' | 'search' | 'free', value }
+    // payload: { name: 'category' | 'level' | 'search' | 'price' | 'rating', value }
     setFilter(state, action) {
       state.filters[action.payload.name] = action.payload.value
       state.page = 1
@@ -146,7 +156,8 @@ export const selectCourses = createSelector(
     return sampleCourses.filter((course) => {
       if (filters.category && course.category.slug !== filters.category) return false
       if (filters.level && course.level !== filters.level) return false
-      if (filters.free && Number(course.price) !== 0) return false
+      if (!inPriceBand(course.price, filters.price)) return false
+      if (filters.rating && Number(course.reviews_avg_course_rating || 0) < Number(filters.rating)) return false
       return !search || course.title.toLowerCase().includes(search)
     })
   },

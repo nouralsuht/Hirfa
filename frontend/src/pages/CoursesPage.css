@@ -232,9 +232,21 @@
 }
 
 .filters label span {
+  /* equal-width digits in a fixed column, so the counts line up */
+  flex: none;
+  min-width: 20px;
   margin-left: auto;
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
   color: var(--muted);
+}
+
+/* the star in front of a rating choice */
+.filters .filters-star {
+  flex: none;
+  margin-right: -4px;
+  color: #e0a25f;
 }
 
 .filters input {

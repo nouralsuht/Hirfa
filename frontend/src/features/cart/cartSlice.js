@@ -41,6 +41,23 @@ const cartSlice = createSlice({
       state.items = []
     },
   },
+  extraReducers: (builder) => {
+    builder
+      // Signing out empties the cart, so the next person on this browser (or
+      // the home page after signing out) does not see someone else's count.
+      .addCase('auth/logout/fulfilled', (state) => {
+        state.items = []
+      })
+      // A course the student already owns cannot be bought again: it leaves
+      // the cart when their list of courses loads.
+      .addCase('learning/fetchMyCourses/fulfilled', (state, action) => {
+        const enrollments = Array.isArray(action.payload) ? action.payload : []
+        const owned = new Set(enrollments.filter((e) => e.status !== 'cancelled').map((e) => String(e.course?.id)))
+        if (state.items.some((item) => owned.has(String(item.id)))) {
+          state.items = state.items.filter((item) => !owned.has(String(item.id)))
+        }
+      })
+  },
 })
 
 export const { addToCart, removeFromCart, clearCart } = cartSlice.actions

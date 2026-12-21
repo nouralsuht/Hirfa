@@ -30,7 +30,7 @@ export async function getUser() {
     const response = await api.get('/api/user')
     return response.data
   } catch (error) {
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401) { //unauthenticated
       return null
     }
     throw error
