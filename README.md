@@ -1,30 +1,81 @@
-<h1 align="center">Hirfa &nbsp; حِرفة</h1>
-
-<p align="center"><strong>تعلّم حرفة، واصنع أول قطعة بإيدك.</strong><br>
-Learn a craft. Make your first piece.</p>
-
 <p align="center">
-  <a href="#run-locally">Quick start</a> ·
-  <a href="docs/demo-accounts.md">Demo accounts</a> ·
-  <a href="#inside-the-repository">Code map</a> ·
-  <a href="https://stitch.google.com/projects/13831523762394488200">Designs</a>
+  <img src="docs/media/hirfa.svg" width="100%" alt="Hirfa — Learn a craft. Make it yours.">
 </p>
 
-<img src="frontend/src/assets/auth-craft-table-wide.jpg" width="100%" alt="A handmade clay bowl on a crocheted mat beside a lit candle">
+<p align="center"><strong>حِرفة &nbsp; · &nbsp; من أول غرزة لآخر لمسة</strong></p>
 
-## From a lesson to a finished piece
+<p align="center">
+  <img alt="React 19" src="https://img.shields.io/badge/React_19-312522?style=for-the-badge&amp;logo=react&amp;logoColor=F7EFE4">
+  <img alt="Redux Toolkit" src="https://img.shields.io/badge/Redux_Toolkit-5F6B45?style=for-the-badge&amp;logo=redux&amp;logoColor=white">
+  <img alt="Laravel 12" src="https://img.shields.io/badge/Laravel_12-A8472D?style=for-the-badge&amp;logo=laravel&amp;logoColor=white">
+  <img alt="MySQL" src="https://img.shields.io/badge/MySQL-571B14?style=for-the-badge&amp;logo=mysql&amp;logoColor=white">
+  <img alt="Gemini" src="https://img.shields.io/badge/Gemini-ECDCC8?style=for-the-badge&amp;logo=googlegemini&amp;logoColor=571B14">
+</p>
 
-Hirfa connects craft instructors with students who want to make something by hand. Students follow lessons, check their understanding with quizzes, and submit a project that shows what they can do.
+<p align="center">
+  <a href="#the-studio">Preview</a> &nbsp; ✦ &nbsp;
+  <a href="#ai-quiz-builder">AI quiz builder</a> &nbsp; ✦ &nbsp;
+  <a href="#architecture">Architecture</a> &nbsp; ✦ &nbsp;
+  <a href="#quick-start">Quick start</a> &nbsp; ✦ &nbsp;
+  <a href="docs/demo-accounts.md">Demo accounts</a>
+</p>
 
-| Role | What you can do |
-| --- | --- |
-| **Student** | Explore courses, track lesson progress, submit projects, and earn certificates. |
-| **Instructor** | Build a course, set project briefs, and write quizzes or generate a first draft with AI. |
-| **Administrator** | Review instructor applications, manage users, and oversee courses. |
+## The studio
 
-## Run locally
+**Hirfa** is a place to learn crafts by making things. Follow a pottery lesson, test what you learned, then submit a piece of your own.
 
-You'll need **PHP 8.2+**, **Composer**, **Node.js with npm**, and **MySQL or MariaDB**. Start both terminals at the repository root.
+[![Hirfa homepage featuring crochet, painting, pottery and candle making](docs/media/home.png)](docs/media/home.png)
+
+| [![Student sign-in](docs/media/login.png)](docs/media/login.png) | [![Student registration](docs/media/register.png)](docs/media/register.png) |
+| :---: | :---: |
+| **Welcome back** · Sign in | **Join the studio** · Create an account |
+
+### Who uses Hirfa?
+
+| Students | Instructors | Administrators |
+| --- | --- | --- |
+| Find a craft and enroll | Organize lessons into courses | Review instructor applications |
+| Track progress and take quizzes | Write questions or draft them with AI | Manage users and courses |
+| Submit projects and earn certificates | Set projects and review submissions | Monitor platform activity |
+
+## AI quiz builder
+
+An instructor teaching crochet might ask for five questions on reading a stitch chart. They choose the topics, question types, and count. Gemini drafts the quiz, and Laravel checks that the response fits the course and contains usable questions.
+
+**The instructor decides what goes live.** Hirfa saves the quiz and its questions together as a draft for review.
+
+<details>
+<summary><strong>Configure Gemini and explore the implementation</strong></summary>
+
+Set `GEMINI_API_KEY` in `backend/.env` to enable generation. Keep the key on the server. Instructors can also write quizzes manually.
+
+[Quiz generator controller](backend/app/Http/Controllers/Instructor/QuizGeneratorController.php) · [Model configuration](backend/config/services.php)
+
+</details>
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI["React 19 · Redux Toolkit"] -->|Axios| API["Laravel 12 · Sanctum"]
+  API --> DB[("MySQL")]
+  API -->|Quiz drafts| AI["Gemini"]
+  classDef clay fill:#a8472d,color:#fff,stroke:#8a3721
+  classDef cream fill:#f7efe4,color:#361813,stroke:#cf9483
+  classDef olive fill:#5f6b45,color:#fff,stroke:#485434
+  class UI,DB cream
+  class API clay
+  class AI olive
+```
+
+[Frontend](frontend/src) · [API routes](backend/routes/api.php) · [Database](backend/database) · [Design exports](stitch/screens) · [Google Stitch](https://stitch.google.com/projects/13831523762394488200)
+
+## Quick start
+
+Install **PHP 8.2+**, **Composer**, **Node.js with npm**, and **MySQL or MariaDB**. Open two terminals at the repository root.
+
+<details open>
+<summary><strong>Run Hirfa locally</strong></summary>
 
 ### 1. Prepare the API
 
@@ -57,7 +108,7 @@ php artisan serve --host=127.0.0.1 --port=8000
 
 ### 2. Start the web app
 
-In the second terminal, run
+Set `VITE_API_URL=/backend` in `frontend/.env.local` so the browser uses the Vite proxy. In the second terminal, run
 
 ```sh
 cd frontend
@@ -69,20 +120,21 @@ Open **[Hirfa on localhost](http://127.0.0.1:5173/)**. Vite forwards requests un
 
 For an existing demo database, see the [sign-in pages and account identifiers](docs/demo-accounts.md).
 
-## Inside the repository
+</details>
 
-| Directory | What's inside |
-| --- | --- |
-| [frontend/src](frontend/src) | React 19 views, React Router, Redux Toolkit state, and Axios requests |
-| [backend/routes/api.php](backend/routes/api.php) | Laravel 12 API routes grouped by role |
-| [backend/database](backend/database) | Migrations, factories, and seeders |
-| [stitch/screens](stitch/screens) | HTML design exports for the course builder, lesson player, dashboards, and more |
-| [docs](docs) | [Local setup](docs/local-setup.md) and [demo access](docs/demo-accounts.md) |
-
-## Development checks
+<details>
+<summary><strong>Lint, build and test</strong></summary>
 
 | Working directory | Command | Purpose |
 | --- | --- | --- |
 | `frontend/` | `npm run lint` | Check JavaScript and JSX with Oxlint |
 | `frontend/` | `npm run build` | Build the production frontend with Vite |
 | `backend/` | `php artisan test` | Run the Laravel test suite |
+
+</details>
+
+---
+
+<p align="center"><strong>شكراً لفريق حِرفة 🤎</strong></p>
+<p align="center">From the first sketches to the final code review, thank you to everyone who designed, built, tested, and refined Hirfa together.</p>
+<p align="center"><a href="https://github.com/nouralsuht/Hirfa/graphs/contributors">Meet the contributors</a></p>

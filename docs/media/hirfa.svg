@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+<title>Hirfa — Learn a craft. Make it yours.</title>
+<rect width="1200" height="320" rx="22" fill="#361813"/>
+<defs>
+<pattern id="stitch" width="36" height="16" patternUnits="userSpaceOnUse"><path d="M0 8 9 1 18 8 9 15Z M18 8h18" stroke="#c88661" fill="none"/></pattern>
+<path id="leaf" d="M0 0Q-56-3-61-44Q-13-44 0 0" fill="#a7a77b"/>
+</defs>
+<path fill="url(#stitch)" d="M76 48h396v16H76z"/>
+<text x="67" y="200" font-family="Georgia,serif" font-size="152" letter-spacing="10" fill="#f7efe4">HIRFA</text>
+<text x="80" y="262" font-family="Georgia,serif" font-style="italic" font-size="33" fill="#efbe99">Learn a craft. Make it yours.</text>
+<circle cx="918" cy="160" r="134" fill="#713122"/>
+<circle cx="918" cy="160" r="147" stroke="#cb8668" stroke-dasharray="2 7" fill="none"/>
+<path d="M934 159Q918 91 841 69M935 161Q941 85 991 44" fill="none" stroke="#c8bb8d" stroke-width="4"/>
+<use href="#leaf" transform="translate(900 101) rotate(-13)"/><use href="#leaf" transform="translate(917 118) rotate(40) scale(.74)"/><use href="#leaf" transform="translate(950 104) scale(-1 1)"/><use href="#leaf" transform="translate(969 69) scale(-.74 .68)"/>
+<path d="M889 133h92v9c-28 28 58 45 31 101l-19 24H878l-19-24c-27-56 59-73 30-101Z" fill="#dc8058"/>
+<path d="M889 140h92M854 212h163M857 229h157" stroke="#ffd4a9" stroke-width="6"/>
+<path d="M755 201h163q-7 46-56 60v7h-52v-7q-48-14-55-60" fill="#f3d7b6"/>
+<path d="M766 220h140" stroke="#b14f32" stroke-width="6" stroke-dasharray="3 7"/>
+<path d="M735 269h333" stroke="#efbe99" stroke-width="3"/>
+</svg>
