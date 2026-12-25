@@ -132,3 +132,9 @@ For an existing demo database, see the [sign-in pages and account identifiers](d
 | `backend/` | `php artisan test` | Run the Laravel test suite |
 
 </details>
+
+---
+
+<p align="center"><strong>شكراً لفريق حِرفة 🤎</strong></p>
+<p align="center">From the first sketches to the final code review, thank you to everyone who designed, built, tested, and refined Hirfa together.</p>
+<p align="center"><a href="https://github.com/nouralsuht/Hirfa/graphs/contributors">Meet the contributors</a></p>
