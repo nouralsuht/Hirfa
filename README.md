@@ -26,10 +26,6 @@
 
 [![Hirfa homepage featuring crochet, painting, pottery and candle making](docs/media/home.png)](docs/media/home.png)
 
-| [![Student sign-in](docs/media/login.png)](docs/media/login.png) | [![Student registration](docs/media/register.png)](docs/media/register.png) |
-| :---: | :---: |
-| **Welcome back** · Sign in | **Join the studio** · Create an account |
-
 ### Who uses Hirfa?
 
 | Students | Instructors | Administrators |
@@ -132,9 +128,3 @@ For an existing demo database, see the [sign-in pages and account identifiers](d
 | `backend/` | `php artisan test` | Run the Laravel test suite |
 
 </details>
-
----
-
-<p align="center"><strong>شكراً لفريق حِرفة 🤎</strong></p>
-<p align="center">From the first sketches to the final code review, thank you to everyone who designed, built, tested, and refined Hirfa together.</p>
-<p align="center"><a href="https://github.com/nouralsuht/Hirfa/graphs/contributors">Meet the contributors</a></p>
