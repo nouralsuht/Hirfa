@@ -45,7 +45,7 @@ export default function RegisterForm({ role }) {
         {fields.map(({ name, label, type }) => (
           <div className="form-field" key={name}>
             <label htmlFor={`register-${name}`}>{label}</label>
-            <input id={`register-${name}`} name={name} type={type} value={details[name]} onChange={update} autoComplete={type === 'password' ? 'new-password' : undefined} required />
+            <input id={`register-${name}`} name={name} type={type} placeholder={label} value={details[name]} onChange={update} autoComplete={type === 'password' ? 'new-password' : undefined} required />
             {validationErrors[name] && <p className="field-error">{validationErrors[name][0]}</p>}
           </div>
         ))}

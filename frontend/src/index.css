@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap');
 
 :root {
   /* colours */
@@ -32,15 +32,14 @@ a:where(:not(.landing *)):hover { color: #6c3617; }
 :focus-visible { outline: 3px solid #a66032; outline-offset: 3px; }
 ::selection { background: #e8ddd1; color: #211b17; }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2 { font-family: Oswald, sans-serif; font-weight: 600; text-transform: uppercase; }
+h1, h2 { font-family: Lora, Georgia, serif; font-weight: 600; }
 p { line-height: 1.6; }
 
-.auth-shell { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
 .auth-visual { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: 100vh; padding: 32px; background: #3b281b; color: #fffcf9; overflow: hidden; }
 .auth-visual::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(35, 22, 13, .45), rgba(35, 22, 13, .05) 42%, rgba(35, 22, 13, .78)); pointer-events: none; }
 .auth-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .auth-visual .brand-mark, .auth-visual-message { position: relative; z-index: 1; }
-.auth-visual-message { max-width: 24ch; margin: 0; font: 600 clamp(1.7rem, 2.7vw, 2.6rem)/1.18 Oswald, sans-serif; text-transform: uppercase; }
+.auth-visual-message { max-width: 24ch; margin: 0; font: 600 clamp(1.7rem, 2.7vw, 2.6rem)/1.18 Lora, Georgia, serif;}
 .auth-content { display: flex; align-items: center; justify-content: center; padding: 48px clamp(24px, 5vw, 80px); }
 .auth-inner { width: min(100%, 520px); }
 .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; background: #e8ddd1; border-radius: 100px; }
@@ -51,7 +50,7 @@ p { line-height: 1.6; }
 .role-links a.is-current { border: 2px solid #a66032; background: #f2e9df; }
 .role-links span { color: #6b615a; font-size: .8rem; font-weight: 400; }
 .auth-heading { margin: 28px 0 22px; }
-.auth-heading h1 { margin: 0 0 6px; font-size: clamp(1.75rem, 3vw, 2.2rem); line-height: 1.08; }
+.auth-heading h1 { margin: 0 0 6px; font-size: clamp(1.49rem, 2.55vw, 1.87rem); line-height: 1.08; }
 .auth-heading p { margin: 0; color: #625951; }
 .auth-form { display: grid; gap: 16px; }
 .form-field { display: grid; gap: 6px; }
@@ -75,31 +74,31 @@ p { line-height: 1.6; }
 .app-page { min-height: 100vh; }
 .site-header { background: #f8f5f0; border-bottom: 1px solid #e8ddd1; }
 .site-header-inner { max-width: 1440px; min-height: 80px; margin: auto; padding: 12px clamp(20px, 4.5vw, 64px); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand-mark { display: inline-flex; align-items: center; gap: 10px; color: #211b17; font: 600 1.35rem Oswald, sans-serif; letter-spacing: .025em; text-decoration: none; }
+.brand-mark { display: inline-flex; align-items: center; gap: 10px; color: #211b17; font: 600 1.35rem Lora, Georgia, serif; letter-spacing: .025em; text-decoration: none; }
 .brand-mark:hover { color: #211b17; }
 .brand-mark-light { width: max-content; padding: 7px 14px; border-radius: 100px; background: #3b281b; color: #fff; }
 .brand-mark-light:hover { color: #fff; }
-.brand-initial { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #a66032; color: #fff; font: 600 1rem Oswald, sans-serif; }
+.brand-initial { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #a66032; color: #fff; font: 600 1rem Lora, Georgia, serif; }
 .site-header-actions { display: flex; align-items: center; gap: 20px; }
 .header-user { font-weight: 600; }
 .header-error { max-width: 1312px; margin: 0 auto; padding: 0 20px 12px; color: #a21c1c; }
 .page-container { max-width: 1440px; margin: auto; padding: 48px clamp(20px, 4.5vw, 64px) 80px; }
 .dashboard-hero { padding: clamp(30px, 5vw, 64px); border-radius: 24px; background: #3b281b; color: #fffcf9; }
-.dashboard-hero h1 { max-width: 16ch; margin: 0 0 12px; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.08; }
+.dashboard-hero h1 { max-width: 16ch; margin: 0 0 12px; font-size: clamp(1.7rem, 3.4vw, 2.38rem); line-height: 1.08; }
 .dashboard-hero p:last-child { margin: 0; color: #f0e6dc; }
 .role-label { margin-bottom: 18px; color: #e5b18b; font-weight: 700; text-transform: capitalize; }
 .dashboard-section { margin-top: 50px; }
-.dashboard-section h2 { margin-bottom: 18px; font-size: 1.8rem; }
+.dashboard-section h2 { margin-bottom: 18px; font-size: 1.53rem; }
 .empty-panel, .detail-panel { padding: clamp(24px, 4vw, 48px); border: 1px solid #e8ddd1; border-radius: 24px; background: #fffcf9; }
 .empty-panel p { max-width: 65ch; }
 .empty-panel .button-link { margin-top: 8px; }
 .center-page { min-height: 100vh; display: grid; place-content: center; justify-items: center; padding: 24px; text-align: center; }
-.center-page h1 { font-size: 2rem; }
+.center-page h1 { font-size: 1.7rem; }
 .center-page button { margin-top: 16px; }
 
 .status-main { max-width: 900px; }
 .status-panel { padding: clamp(24px, 5vw, 48px); border: 1px solid #e8ddd1; border-radius: 24px; background: #fffcf9; text-align: center; }
-.status-panel h1 { margin: 18px auto 12px; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.15; }
+.status-panel h1 { margin: 18px auto 12px; font-size: clamp(1.36rem, 2.55vw, 1.78rem); line-height: 1.15; }
 .status-panel > p:not(.status-tag) { max-width: 56ch; margin: 0 auto; color: #625951; }
 .status-tag { display: inline-block; width: max-content; max-width: 100%; margin: 0; padding: 7px 13px; border-radius: 100px; background: #e8ddd1; color: #3b281b; font-size: .78rem; font-weight: 700; text-transform: capitalize; }
 .status-tag-error { background: #fce8e8; color: #a21c1c; }
@@ -109,7 +108,7 @@ p { line-height: 1.6; }
 .review-note p { margin: 6px 0 0; }
 .application-content { margin-top: 28px; }
 .content-card { padding: clamp(24px, 4vw, 40px); border: 1px solid #e8ddd1; border-radius: 24px; background: #fffcf9; }
-.content-card h2 { font-size: 1.8rem; }
+.content-card h2 { font-size: 1.53rem; }
 .application-form { display: grid; gap: 18px; }
 .application-form label:not(.remember) { display: grid; gap: 6px; }
 .application-form textarea, .review-actions textarea { min-height: 115px; resize: vertical; }
@@ -147,7 +146,7 @@ p { line-height: 1.6; }
 .content-page { max-width: 1120px; }
 .back-link { display: inline-block; margin-bottom: 26px; font-weight: 700; }
 .page-title-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; margin-bottom: 28px; }
-.page-title-row h1, .terms-page h1 { margin-bottom: 8px; font-size: clamp(1.75rem, 3vw, 2.2rem); }
+.page-title-row h1, .terms-page h1 { margin-bottom: 8px; font-size: clamp(1.49rem, 2.55vw, 1.87rem); }
 .page-title-row p { margin: 0; color: #625951; }
 .filter-control { min-width: 200px; display: grid; gap: 6px; }
 .application-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid #e8ddd1; }
@@ -157,7 +156,7 @@ p { line-height: 1.6; }
 .pagination { display: flex; align-items: center; gap: 14px; margin-top: 28px; }
 .pagination button { padding: 8px 16px; border: 1px solid #bba38d; border-radius: 100px; background: transparent; }
 .detail-panel section { margin-top: 32px; }
-.detail-panel h2 { margin-bottom: 8px; font-size: 1.4rem; }
+.detail-panel h2 { margin-bottom: 8px; font-size: 1.19rem; }
 .application-facts { display: flex; gap: 56px; margin: 30px 0; }
 .application-facts dt { color: #625951; font-size: .86rem; }
 .application-facts dd { margin: 4px 0 0; font-weight: 700; }
@@ -168,7 +167,6 @@ p { line-height: 1.6; }
 .terms-page .back-link { margin: 12px 0 0; }
 
 @media (max-width: 700px) {
-  .auth-shell { display: block; }
   .auth-visual { min-height: 180px; padding: 20px; }
   .auth-visual-message { font-size: 1.45rem; }
   .auth-content { padding: 28px 20px 48px; }
@@ -269,3 +267,68 @@ p { line-height: 1.6; }
   background: #fff;
 }
 .auth-admin-tag { display: inline-block; margin: 0 0 20px; padding: 6px 14px; border-radius: 999px; background: #3b281b; color: #fffcf9; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+
+/* ---------- sign in and register pages: a photo on the whole screen, the form in a frosted glass card ---------- */
+.auth-shell { position: relative; display: grid; grid-template-columns: 1fr; grid-template-rows: auto 1fr; justify-items: center; min-height: 100vh; min-height: 100svh; padding: 0 16px 24px; background: #e8ddd1; }
+.auth-shell.is-login { height: 100vh; height: 100svh; overflow: hidden; }
+.auth-photo { position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* a soft light veil, like morning light, so the card and the logo read well */
+.auth-shell::before { content: ''; position: fixed; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(248, 245, 240, .38), rgba(248, 245, 240, .12) 40%, rgba(59, 40, 27, .18)); pointer-events: none; }
+
+.auth-top { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 20px clamp(4px, 2vw, 24px) 12px; }
+.auth-top .brand-mark { font-size: 1.1rem; padding: 5px 12px 5px 6px; }
+.auth-top .brand-initial { width: 28px; height: 28px; font-size: .85rem; }
+
+.auth-card { position: relative; z-index: 2; align-self: center; width: min(100%, 380px); padding: 22px 26px 20px; border: 1px solid rgba(255, 252, 249, .7); border-radius: 22px; background: rgba(255, 252, 249, .62); -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1); box-shadow: 0 20px 50px rgba(59, 40, 27, .22); font-size: .85rem; text-align: center; }
+
+/* Student / Instructor: a small switch */
+.auth-card .role-links { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; width: max-content; margin: 0 auto 12px; padding: 3px; border-radius: 100px; background: rgba(232, 221, 209, .8); }
+.auth-card .role-links a { min-height: 0; display: block; padding: 5px 16px; border: 0; border-radius: 100px; background: transparent; color: #6b615a; font-size: .78rem; font-weight: 700; }
+.auth-card .role-links a.is-current { border: 0; background: #455230; color: #fffcf9; }
+.auth-card .auth-admin-tag { margin: 0 0 8px; background: #455230; }
+
+.auth-card .auth-heading { margin: 0 0 14px; }
+.auth-card .auth-heading h1 { margin: 0 0 4px; font-size: 1.44rem; line-height: 1.1; color: #3b281b; }
+.auth-card .auth-heading p { color: #4f463f; font-size: .85rem; line-height: 1.4; }
+
+.auth-card .auth-form { gap: 10px; text-align: left; }
+.auth-card .form-field { gap: 3px; }
+/* The placeholder names the field; the label stays for screen readers. */
+.auth-card .form-field label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.auth-card .form-field input { min-height: 42px; padding: 8px 12px 8px 40px; border: 1px solid rgba(255, 252, 249, .9); border-radius: 12px; background-color: rgba(255, 252, 249, .82); background-repeat: no-repeat; background-position: 13px center; background-size: 17px; font-size: .85rem; }
+.auth-card .form-field input:focus { border-color: #a66032; outline: 2px solid rgba(166, 96, 50, .35); outline-offset: 0; }
+.auth-card .form-field input[type=text] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f4d21' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.500' r='3.500'/%3E%3Cpath d='M5 19.500c1-3.300 3.700-5 7-5s6 1.700 7 5'/%3E%3C/svg%3E"); }
+.auth-card .form-field input[type=email] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f4d21' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v12H4zM4 7l8 6 8-6'/%3E%3C/svg%3E"); }
+.auth-card .form-field input[type=password], .auth-card .form-field input.is-password { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f4d21' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 14.500v2'/%3E%3C/svg%3E"); }
+.auth-card .password-field input { padding-right: 60px; }
+.auth-card .password-field button { color: #455230; font-size: .78rem; }
+.auth-card .check-row { font-size: .8rem; color: #3b281b; }
+.auth-card .check-row input { accent-color: #455230; }
+.auth-card .check-row a, .auth-card .auth-switch a { color: #455230; font-weight: 700; }
+.auth-card .check-row a:hover, .auth-card .auth-switch a:hover { color: #2f3a20; }
+.auth-card .notice { margin: 0 0 12px; padding: 8px 12px; background: rgba(230, 234, 217, .85); border-color: rgba(69, 82, 48, .3); color: #2f3a20; font-size: .78rem; line-height: 1.4; text-align: left; }
+.auth-card .field-error, .auth-card .form-error { font-size: .78rem; }
+.auth-card .primary-button { min-height: 44px; margin-top: 2px; font-size: .9rem; box-shadow: 0 8px 18px rgba(143, 77, 33, .28); }
+.auth-card .primary-button::after { content: '→'; margin-left: 10px; font-size: 1.05rem; line-height: 1; }
+.auth-card .auth-switch { margin: 14px 0 0; color: #4f463f; font-size: .8rem; }
+
+@media (max-width: 700px) {
+  .auth-card { padding: 20px 18px 18px; }
+}
+/* a very short window: let the sign in page scroll rather than cut the card */
+@media (max-height: 560px) {
+  .auth-shell.is-login { height: auto; overflow: visible; }
+}
+/* the tick box and its sentence as normal text, so the link sits inside the sentence */
+.auth-card .check-row { display: block; }
+.auth-card .check-row input { margin: 0 8px 0 2px; vertical-align: -2px; }
+
+/* ---------- the logo: the palette and brush, and the name in a soft italic serif ---------- */
+.brand-symbol { flex: none; display: block; }
+.brand-word { font: italic 600 1.55rem/1 'Fraunces', Georgia, serif; letter-spacing: -.01em; }
+.brand-mark { gap: 8px; }
+/* on the dark pill (sign in and register pages) the mark is light */
+.brand-mark-light { --mark-ball: #f8f5f0; --mark-strand: #3b281b; --mark-thread: #d9a074; --mark-dab: #455230; }
+/* on the sign-in pages the logo sits straight on the photo, with no pill behind it */
+.auth-top .brand-mark { padding: 0; background: none; filter: drop-shadow(0 1px 6px rgba(33, 27, 23, .55)); }
+.auth-top .brand-word { font-size: 1.5rem; }

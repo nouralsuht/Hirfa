@@ -32,6 +32,21 @@ const levels = [
   { value: 'advanced', label: 'Advanced' },
 ]
 
+const prices = [
+  { value: '', label: 'Any price' },
+  { value: 'free', label: 'Free' },
+  { value: 'under-20', label: 'Under 20 JOD' },
+  { value: '20-40', label: '20 – 40 JOD' },
+  { value: 'over-40', label: 'Over 40 JOD' },
+]
+
+const ratings = [
+  { value: '', label: 'Any rating' },
+  { value: '4.5', label: '4.5 & up' },
+  { value: '4', label: '4.0 & up' },
+  { value: '3', label: '3.0 & up' },
+]
+
 function FilterIcon() {
   return (
     <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -114,7 +129,8 @@ export default function CoursesPage() {
   if (filters.search) chips.push({ label: `“${filters.search}”`, name: 'search', value: '' })
   if (activeCategory) chips.push({ label: activeCategory.name, name: 'category', value: '' })
   if (filters.level) chips.push({ label: levels.find((level) => level.value === filters.level).label, name: 'level', value: '' })
-  if (filters.free) chips.push({ label: 'Free', name: 'free', value: false })
+  if (filters.price) chips.push({ label: prices.find((price) => price.value === filters.price).label, name: 'price', value: '' })
+  if (filters.rating) chips.push({ label: `${ratings.find((rating) => rating.value === filters.rating).label} stars`, name: 'rating', value: '' })
 
   return (
     <div className="site">
@@ -197,10 +213,32 @@ export default function CoursesPage() {
                 <Chevron />
               </summary>
               <div role="group" aria-label="Price">
-              <label>
-                <input type="checkbox" checked={filters.free} onChange={(event) => change('free', event.target.checked)} />
-                Free courses only
-              </label>
+              {prices.map((price) => (
+                <label key={price.value}>
+                  <input type="radio" name="price" checked={filters.price === price.value} onChange={() => change('price', price.value)} />
+                  {price.label}
+                </label>
+              ))}
+              </div>
+            </details>
+
+            <details open>
+              <summary>
+                Rating
+                <Chevron />
+              </summary>
+              <div role="group" aria-label="Rating">
+              {ratings.map((rating) => (
+                <label key={rating.value}>
+                  <input type="radio" name="rating" checked={filters.rating === rating.value} onChange={() => change('rating', rating.value)} />
+                  {rating.value && (
+                    <svg className="filters-star" viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true">
+                      <path d="M10 1.8l2.5 5.2 5.7.8-4.100 4 1 5.700L10 14.800 4.900 17.500l1-5.700-4.100-4 5.700-.8z" />
+                    </svg>
+                  )}
+                  {rating.label}
+                </label>
+              ))}
               </div>
             </details>
           </aside>

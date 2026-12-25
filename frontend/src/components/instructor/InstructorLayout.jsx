@@ -1,5 +1,6 @@
 import { useDispatch, useSelector } from 'react-redux'
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
+import BrandMark from '../common/BrandMark'
+import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import AdminIcon from '../admin/AdminIcon'
 import { Avatar } from '../admin/ui'
 import { useLoad } from '../../features/admin/useLoad'
@@ -43,7 +44,7 @@ export default function InstructorLayout() {
       <a className="in-skip-link" href={`${location.pathname}${location.search}#instructor-main`}>Skip to main content</a>
       <aside className="ad-sidebar" aria-label="Instructor sidebar">
         <Link to="/instructor/dashboard" className="ad-brand">
-          <span className="ad-brand-mark">H</span>
+          <BrandMark size={40} />
           <span>
             <strong>Hirfa</strong>
             <small>Instructor Studio</small>

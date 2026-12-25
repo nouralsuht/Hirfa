@@ -28,6 +28,7 @@ class CourseCatalogController extends Controller
     /**
      * GET /api/courses
      * Optional filters: ?category=pottery  ?level=beginner  ?search=clay  ?free=1
+     *   ?price=free|under-20|20-40|over-40 (JOD)   ?min_rating=4 (average course rating)
      */
     public function index(Request $request)
     {
@@ -36,6 +37,8 @@ class CourseCatalogController extends Controller
             'level' => ['nullable', 'in:beginner,intermediate,advanced'],
             'search' => ['nullable', 'string', 'max:100'],
             'free' => ['nullable', 'boolean'],
+            'price' => ['nullable', 'in:free,under-20,20-40,over-40'],
+            'min_rating' => ['nullable', 'numeric', 'min:1', 'max:5'],
         ]);
 
         $courses = Course::query()
@@ -64,6 +67,23 @@ class CourseCatalogController extends Controller
 
         if ($request->boolean('free')) {
             $courses->where('price', 0);
+        }
+
+        // Price bands in JOD. "Under 20" leaves the free courses out.
+        match ($request->input('price')) {
+            'free' => $courses->where('price', 0),
+            'under-20' => $courses->where('price', '>', 0)->where('price', '<', 20),
+            '20-40' => $courses->whereBetween('price', [20, 40]),
+            'over-40' => $courses->where('price', '>', 40),
+            default => null,
+        };
+
+        // Courses rated at least this much on average; unrated courses are left out.
+        if ($request->filled('min_rating')) {
+            $courses->whereRaw(
+                '(select avg(reviews.course_rating) from reviews where reviews.course_id = courses.id) >= ?',
+                [(float) $request->input('min_rating')]
+            );
         }
 
         return $courses->latest('published_at')->paginate(12);

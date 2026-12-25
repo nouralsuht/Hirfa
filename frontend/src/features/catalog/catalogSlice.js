@@ -2,9 +2,19 @@ import { createAsyncThunk, createSelector, createSlice } from '@reduxjs/toolkit'
 import { catalogService } from './catalogService'
 import { sampleCategories, sampleCourses } from './sampleCatalog'
 
-const emptyFilters = { category: '', level: '', search: '', free: false }
+// price: '' | 'free' | 'under-20' | '20-40' | 'over-40' (JOD).  rating: '' | '3' | '4' | '4.5' (at least).
+const emptyFilters = { category: '', level: '', search: '', price: '', rating: '' }
 
-const hasFilters = (filters) => Boolean(filters.category || filters.level || filters.search || filters.free)
+export function inPriceBand(price, band) {
+  const value = Number(price) || 0
+  if (band === 'free') return value === 0
+  if (band === 'under-20') return value > 0 && value < 20
+  if (band === '20-40') return value >= 20 && value <= 40
+  if (band === 'over-40') return value > 40
+  return true
+}
+
+const hasFilters = (filters) => Boolean(filters.category || filters.level || filters.search || filters.price || filters.rating)
 
 const failure = (error) =>
   error.response ? 'The server could not load this right now.' : 'Could not connect to the server.'
@@ -43,7 +53,8 @@ export const fetchGallery = createAsyncThunk('catalog/gallery', async (_, { reje
 
 const initialState = {
   categories: { items: [], status: 'idle' },
-  courses: { items: [], total: 0, lastPage: 1, status: 'idle', error: null, requestId: null },
+  // query / loadedQuery: the filters and page that are being loaded, and the ones the items belong to
+  courses: { items: [], total: 0, lastPage: 1, status: 'idle', error: null, requestId: null, query: null, loadedQuery: null },
   gallery: { items: [], status: 'idle' },
   filters: emptyFilters,
   page: 1,
@@ -55,7 +66,7 @@ const catalogSlice = createSlice({
   name: 'catalog',
   initialState,
   reducers: {
-    // payload: { name: 'category' | 'level' | 'search' | 'free', value }
+    // payload: { name: 'category' | 'level' | 'search' | 'price' | 'rating', value }
     setFilter(state, action) {
       state.filters[action.payload.name] = action.payload.value
       state.page = 1
@@ -70,7 +81,8 @@ const catalogSlice = createSlice({
   },
   extraReducers: (builder) => {
     builder
-      .addCase(fetchCategories.pending, (state) => { state.categories.status = 'loading' })
+      // Loaded before: keep showing them while they are refreshed.
+      .addCase(fetchCategories.pending, (state) => { if (state.categories.status !== 'succeeded') state.categories.status = 'loading' })
       .addCase(fetchCategories.fulfilled, (state, action) => {
         state.categories.items = action.payload
         state.categories.status = 'succeeded'
@@ -79,7 +91,10 @@ const catalogSlice = createSlice({
 
       .addCase(fetchCourses.pending, (state, action) => {
         state.courses.requestId = action.meta.requestId
-        state.courses.status = 'loading'
+        state.courses.query = JSON.stringify([state.filters, state.page])
+        // Coming back to the same list: keep it on screen while it is refreshed.
+        const same = state.courses.status === 'succeeded' && state.courses.query === state.courses.loadedQuery
+        if (!same) state.courses.status = 'loading'
         state.courses.error = null
       })
       .addCase(fetchCourses.fulfilled, (state, action) => {
@@ -89,6 +104,7 @@ const catalogSlice = createSlice({
         state.courses.total = action.payload.total
         state.courses.lastPage = action.payload.lastPage
         state.courses.status = 'succeeded'
+        state.courses.loadedQuery = state.courses.query
         if (action.payload.unfiltered && action.payload.total === 0) state.isSample = true
       })
       .addCase(fetchCourses.rejected, (state, action) => {
@@ -140,7 +156,8 @@ export const selectCourses = createSelector(
     return sampleCourses.filter((course) => {
       if (filters.category && course.category.slug !== filters.category) return false
       if (filters.level && course.level !== filters.level) return false
-      if (filters.free && Number(course.price) !== 0) return false
+      if (!inPriceBand(course.price, filters.price)) return false
+      if (filters.rating && Number(course.reviews_avg_course_rating || 0) < Number(filters.rating)) return false
       return !search || course.title.toLowerCase().includes(search)
     })
   },

@@ -86,16 +86,15 @@
 
 .site .st-title {
   font-family: var(--headline);
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 600;
   line-height: 32px;
   letter-spacing: 0.25px;
-  text-transform: uppercase;
   text-wrap: balance;
 }
 
 .site .st-title.is-small {
-  font-size: 22px;
+  font-size: 19px;
   line-height: 28px;
 }
 
@@ -296,7 +295,7 @@
 }
 
 .site .st-empty h3 {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 28px;
 }
@@ -807,7 +806,7 @@
 }
 
 .site .st-continue h3 {
-  font-size: 20px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 28px;
 }
@@ -1220,7 +1219,6 @@
   font-size: 30px;
   font-weight: 700;
   line-height: 34px;
-  text-transform: uppercase;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1347,7 +1345,7 @@
 
 .site .st-question h1 {
   font-family: var(--headline);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: 0.25px;
@@ -1390,7 +1388,6 @@
   font-family: var(--headline);
   font-size: 22px;
   font-weight: 600;
-  text-transform: uppercase;
 }
 
 .st-options button:hover {
@@ -1816,7 +1813,6 @@
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: 1px;
-  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 
@@ -1831,7 +1827,6 @@
   font-weight: 600;
   line-height: 34px;
   letter-spacing: 0.5px;
-  text-transform: uppercase;
   color: var(--brown);
 }
 
@@ -2178,7 +2173,7 @@
   }
 
   .site .st-question h1 {
-    font-size: 24px;
+    font-size: 20px;
   }
 
   .st-signout {

@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { loadCache } from '../features/admin/loadCache'
 
 // One Axios instance for every request to the Laravel backend.
 const api = axios.create({
@@ -12,7 +13,12 @@ const api = axios.create({
 
 // If the session ended or the account got suspended, go back to the login page.
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    // Something was changed on the backend: what the pages loaded before may be old.
+    if (response.config.method !== 'get') loadCache.clear()
+
+    return response
+  },
   (error) => {
     const status = error.response?.status
     const loggedOut = status === 401 && error.config?.url !== '/api/user'

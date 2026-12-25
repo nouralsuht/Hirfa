@@ -108,11 +108,10 @@
 
 .site .filters-head h2 {
   font-family: var(--headline);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 600;
   line-height: 28px;
   letter-spacing: 0.25px;
-  text-transform: uppercase;
 }
 
 .filters-head button {
@@ -233,9 +232,21 @@
 }
 
 .filters label span {
+  /* equal-width digits in a fixed column, so the counts line up */
+  flex: none;
+  min-width: 20px;
   margin-left: auto;
   font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
   color: var(--muted);
+}
+
+/* the star in front of a rating choice */
+.filters .filters-star {
+  flex: none;
+  margin-right: -4px;
+  color: #e0a25f;
 }
 
 .filters input {
@@ -307,10 +318,9 @@
 
 .site .empty-state h3 {
   font-family: var(--headline);
-  font-size: 24px;
+  font-size: 20px;
   font-weight: 600;
   line-height: 30px;
-  text-transform: uppercase;
 }
 
 .empty-state p {

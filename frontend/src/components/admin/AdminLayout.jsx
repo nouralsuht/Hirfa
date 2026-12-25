@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import BrandMark from '../common/BrandMark'
 import { useDispatch, useSelector } from 'react-redux'
 import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom'
 import AdminIcon from './AdminIcon'
@@ -39,7 +40,7 @@ export default function AdminLayout() {
     <div className="site admin">
       <aside className="ad-sidebar" aria-label="Admin sidebar">
         <Link to="/admin/dashboard" className="ad-brand">
-          <span className="ad-brand-mark">H</span>
+          <BrandMark size={40} />
           <span>
             <strong>Hirfa</strong>
             <small>Admin Console</small>

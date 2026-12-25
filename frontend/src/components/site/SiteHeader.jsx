@@ -2,19 +2,14 @@ import { useSelector } from 'react-redux'
 import { Link } from 'react-router-dom'
 import { destinationFor, selectUser } from '../../features/auth/authSelectors'
 import { selectCartCount } from '../../features/cart/cartSlice'
+import BrandMark from '../common/BrandMark'
 import './site.css'
 
+// The mark (a painter's palette and a brush) with the name next to it.
 export function Logo() {
   return (
     <>
-      <span className="logo-mark">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="8" />
-          <path d="M7.5 8.5c3.5 1 6.5 4 7.5 7.5" />
-          <path d="M16.5 7.5c-1 3.5-4 6.5-7.5 7.5" />
-          <path d="M18 4l-3 3" />
-        </svg>
-      </span>
+      <BrandMark size={46} />
       <span className="logo-name">Hirfa</span>
     </>
   )
